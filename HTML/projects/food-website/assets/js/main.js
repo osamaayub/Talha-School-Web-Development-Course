@@ -66,66 +66,82 @@
   }
   window.showToast = toast;
 
-  /* ---------- Menu category filter ---------- */
+  /* ---------- Menu filtering (chips + sidebar + search query) ---------- */
   var chips = document.querySelectorAll("[data-filter]");
   var cards = document.querySelectorAll("[data-category]");
+  var vegToggle = document.getElementById("vegOnly");
+  var spiceToggles = document.querySelectorAll("[data-spice-filter]");
+  var priceRange = document.getElementById("priceRange");
+  var priceOut = document.getElementById("priceOut");
+  var searchNote = document.getElementById("searchNote");
+  var searchQuery = searchNote
+    ? (new URLSearchParams(window.location.search).get("q") || "")
+    : "";
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function applyFilters() {
+    if (!cards.length) return;
+    var activeChip = document.querySelector(".chip.active");
+    var catFilter = activeChip ? activeChip.getAttribute("data-filter") : "all";
+    var vegOnly = vegToggle && vegToggle.checked;
+    var activeSpices = Array.prototype.filter.call(spiceToggles, function (t) { return t.checked; })
+      .map(function (t) { return t.getAttribute("data-spice-filter"); });
+    var maxPrice = priceRange ? parseFloat(priceRange.value) : Infinity;
+    var q = searchQuery.toLowerCase();
+
+    var visible = 0;
+    cards.forEach(function (card) {
+      var show = true;
+      if (catFilter !== "all" && card.getAttribute("data-category") !== catFilter) show = false;
+      if (show && vegOnly && card.getAttribute("data-veg") !== "true") show = false;
+      if (show && activeSpices.length) {
+        var spice = card.getAttribute("data-spice") || "";
+        show = !!(spice && spice.split(" ").some(function (s) { return activeSpices.indexOf(s) !== -1; }));
+      }
+      if (show && parseFloat(card.getAttribute("data-price") || "0") > maxPrice) show = false;
+      if (show && q && (card.textContent || "").toLowerCase().indexOf(q) === -1) show = false;
+      card.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+
+    var empty = document.querySelector(".menu-empty");
+    if (empty) empty.style.display = visible ? "none" : "";
+
+    if (searchNote) {
+      if (q) {
+        searchNote.hidden = false;
+        searchNote.innerHTML = "Showing <strong>" + visible + "</strong> result" +
+          (visible === 1 ? "" : "s") + " for \u201c" + escapeHtml(searchQuery) +
+          "\u201d &mdash; <a href=\"menu.html\">clear search</a>";
+      } else {
+        searchNote.hidden = true;
+      }
+    }
+  }
+
   if (chips.length && cards.length) {
     chips.forEach(function (chip) {
       chip.addEventListener("click", function () {
         chips.forEach(function (c) { c.classList.remove("active"); });
         chip.classList.add("active");
-        var filter = chip.getAttribute("data-filter");
-        var visible = 0;
-        cards.forEach(function (card) {
-          var show = filter === "all" || card.getAttribute("data-category") === filter;
-          card.style.display = show ? "" : "none";
-          if (show) visible++;
-        });
-        var empty = document.querySelector(".menu-empty");
-        if (empty) empty.style.display = visible ? "none" : "";
-        applySidebarFilters();
+        applyFilters();
       });
     });
   }
-
-  /* ---------- Sidebar filters (menu page) ---------- */
-  var vegToggle = document.getElementById("vegOnly");
-  var spiceToggles = document.querySelectorAll("[data-spice-filter]");
-  var priceRange = document.getElementById("priceRange");
-  var priceOut = document.getElementById("priceOut");
-
-  function applySidebarFilters() {
-    if (!cards.length) return;
-    var vegOnly = vegToggle && vegToggle.checked;
-    var activeSpices = Array.prototype.filter.call(spiceToggles, function (t) { return t.checked; })
-      .map(function (t) { return t.getAttribute("data-spice-filter"); });
-    var activeChip = document.querySelector(".chip.active");
-    var catFilter = activeChip ? activeChip.getAttribute("data-filter") : "all";
-    var maxPrice = priceRange ? parseFloat(priceRange.value) : Infinity;
-
-    var visible = 0;
-    cards.forEach(function (card) {
-      var cat = card.getAttribute("data-category");
-      var catOk = catFilter === "all" || cat === catFilter;
-      var vegOk = !vegOnly || card.getAttribute("data-veg") === "true";
-      var spice = card.getAttribute("data-spice") || "";
-      var spiceOk = !activeSpices.length || (spice && spice.split(" ").some(function (s) { return activeSpices.indexOf(s) !== -1; }));
-      var priceOk = parseFloat(card.getAttribute("data-price") || "0") <= maxPrice;
-      var show = catOk && vegOk && spiceOk && priceOk;
-      card.style.display = show ? "" : "none";
-      if (show) visible++;
-    });
-    var empty = document.querySelector(".menu-empty");
-    if (empty) empty.style.display = visible ? "none" : "";
-  }
-  if (vegToggle) vegToggle.addEventListener("change", applySidebarFilters);
-  spiceToggles.forEach(function (t) { t.addEventListener("change", applySidebarFilters); });
+  if (vegToggle) vegToggle.addEventListener("change", applyFilters);
+  spiceToggles.forEach(function (t) { t.addEventListener("change", applyFilters); });
   if (priceRange && priceOut) {
     priceRange.addEventListener("input", function () {
       priceOut.textContent = "$" + priceRange.value;
-      applySidebarFilters();
+      applyFilters();
     });
   }
+  applyFilters();
 
   /* ---------- Reset filters ---------- */
   var resetBtn = document.getElementById("resetFilters");
@@ -134,8 +150,8 @@
       chips.forEach(function (c, i) { c.classList.toggle("active", i === 0); });
       if (vegToggle) vegToggle.checked = false;
       spiceToggles.forEach(function (t) { t.checked = false; });
-      if (priceRange) { priceRange.value = 30; priceOut.textContent = "$30"; }
-      applySidebarFilters();
+      if (priceRange) { priceRange.value = 70; priceOut.textContent = "$70"; }
+      applyFilters();
     });
   }
 
@@ -319,5 +335,30 @@
   var year = new Date().getFullYear();
   document.querySelectorAll(".footer-bottom span").forEach(function (el) {
     el.innerHTML = el.innerHTML.replace(/\b20\d{2}\b/, year);
+  });
+})();
+
+/* ---------- Expanding navbar search ---------- */
+(function () {
+  var navSearch = document.getElementById("navSearch");
+  if (!navSearch) return;
+  var toggle = navSearch.querySelector(".search-toggle");
+  var input = navSearch.querySelector("input[type=search]");
+
+  function setOpen(open) {
+    navSearch.classList.toggle("open", open);
+    toggle.textContent = open ? "✕" : "🔍";
+    toggle.setAttribute("aria-expanded", String(open));
+    if (open && input) input.focus();
+  }
+
+  toggle.addEventListener("click", function () {
+    setOpen(!navSearch.classList.contains("open"));
+  });
+  document.addEventListener("click", function (e) {
+    if (!navSearch.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") setOpen(false);
   });
 })();

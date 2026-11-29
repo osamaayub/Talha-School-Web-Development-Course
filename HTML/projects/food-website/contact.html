@@ -26,7 +26,13 @@
         <a href="contact.html" class="active" aria-current="page">Contact</a>
       </nav>
       <div class="nav-actions">
-        <button class="icon-btn" aria-label="Search">🔍</button>
+        <div class="nav-search" id="navSearch">
+          <form class="search-form" action="menu.html" method="get" role="search">
+            <input type="search" name="q" placeholder="Search dishes…" aria-label="Search dishes" autocomplete="off">
+            <button type="submit" class="search-go" aria-label="Search">→</button>
+          </form>
+          <button class="icon-btn search-toggle" aria-label="Search" aria-expanded="false">🔍</button>
+        </div>
         <button class="icon-btn" aria-label="Cart">
           🛒<span class="cart-badge hidden" id="cartCount">0</span>
         </button>
@@ -40,6 +46,10 @@
   </header>
 
   <nav class="mobile-menu" aria-label="Mobile">
+    <form class="mobile-search" action="menu.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Search the menu…" aria-label="Search dishes" autocomplete="off">
+      <button type="submit" aria-label="Search">🔍</button>
+    </form>
     <a href="index.html">Home</a>
     <a href="menu.html">Menu</a>
     <a href="about.html">About</a>

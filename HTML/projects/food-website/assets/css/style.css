@@ -926,3 +926,74 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 }
 .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
 .to-top:hover { background: var(--accent); }
+
+/* ============================================================
+   Search bar
+   ============================================================ */
+.nav-search { display: flex; align-items: center; gap: 6px; }
+.search-form {
+  display: flex; align-items: center;
+  width: 0; opacity: 0; overflow: hidden;
+  transition: width .35s cubic-bezier(.4,0,.2,1), opacity .25s ease;
+}
+.nav-search.open .search-form { width: 240px; opacity: 1; }
+.search-form input {
+  flex: 1; min-width: 0;
+  padding: 10px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-full);
+  background: #fff;
+  font-size: .9rem;
+  outline: none;
+  transition: var(--transition);
+}
+.search-form input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(234,88,12,.12); }
+.search-form input::-webkit-search-cancel-button { display: none; }
+.search-go {
+  flex-shrink: 0;
+  width: 36px; height: 36px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: var(--accent); color: #fff;
+  display: grid; place-items: center;
+  font-size: .95rem;
+  transition: var(--transition);
+}
+.search-go:hover { background: var(--accent-dark); transform: scale(1.06); }
+
+.mobile-search { display: flex; gap: 8px; margin-bottom: 12px; }
+.mobile-search input {
+  flex: 1; min-width: 0;
+  padding: 13px 20px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-full);
+  background: #fff;
+  font-size: 1rem;
+  outline: none;
+}
+.mobile-search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(234,88,12,.12); }
+.mobile-search button {
+  width: 48px; height: 48px; flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 1.05rem;
+  transition: var(--transition);
+}
+.mobile-search button:hover { background: var(--accent-dark); }
+
+.search-note {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--accent-soft);
+  border: 1px solid #fed7aa;
+  color: var(--accent-dark);
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  font-size: .92rem;
+  margin-bottom: 26px;
+}
+.search-note a { font-weight: 700; text-decoration: underline; }
+.search-note[hidden] { display: none; }
+
+@media (max-width: 860px) {
+  .nav-search { display: none; }
+}
