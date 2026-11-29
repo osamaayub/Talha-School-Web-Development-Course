@@ -80,7 +80,7 @@
           <span class="auth-avatar"><svg class="icon" aria-hidden="true"><use href="#i-user-plus"/></svg></span>
           <div>
             <h1>Create account</h1>
-            <p class="auth-sub">Free forever — no card needed.</p>
+            <p class="auth-sub">Free forever. No card needed.</p>
           </div>
         </div>
 
@@ -132,8 +132,8 @@
               <div class="bar"><div class="fill"></div></div>
               <span class="label"></span>
             </div>
-            <p class="pw-hint">Use at least 8 characters with a mix of letters, numbers &amp; symbols.</p>
             <p class="error-msg"></p>
+            <p class="pw-hint">Use at least 8 characters with a mix of letters, numbers &amp; symbols.</p>
           </div>
           <div class="form-group">
             <label for="reg-confirm">Confirm password</label>
@@ -144,9 +144,13 @@
             </div>
             <p class="error-msg"></p>
           </div>
-          <label class="check-inline">
-            <input type="checkbox" required>I agree to the <a href="#" style="color:var(--accent-dark);font-weight:600">Terms of Service</a> and <a href="#" style="color:var(--accent-dark);font-weight:600">Privacy Policy</a>
-          </label>
+          <div class="check-group">
+            <label class="check-inline terms-check">
+              <input type="checkbox" name="terms" data-required data-msg="Please accept the Terms and Privacy Policy">
+              <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+            </label>
+            <p class="error-msg"></p>
+          </div>
           <button type="submit" class="btn btn-primary btn-block">Create Account <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
           <p class="form-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Your credentials are encrypted in transit</p>
         </form>

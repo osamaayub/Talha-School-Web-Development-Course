@@ -16,6 +16,8 @@
   --gold: #d97706;
   --white: #ffffff;
   --line: #e7e0d4;
+  --card-bg: #ffffff;
+  --field-bg: #ffffff;
 
   /* Typography */
   --font-head: "Fraunces", Georgia, serif;
@@ -814,7 +816,7 @@ body.auth-page .auth-wrap { min-height: 100vh; }
 }
 
 @media (max-width: 860px) {
-  .nav-links, .nav-actions .btn, .nav-actions .icon-btn:nth-child(2) { display: none; }
+  .nav-links, .nav-actions .btn { display: none; }
   .nav-toggle { display: flex; }
 
   .hero-grid { grid-template-columns: 1fr; }
@@ -1470,4 +1472,129 @@ html { overflow-x: clip; }
   .theme-label { display: none; }
   .theme-toggle { padding: 0; }
   .nav-actions .btn-primary { display: none; }
+}
+
+/* ============================================================
+   Fixes & refinements (Nov 2026)
+   ============================================================ */
+
+/* Badges + favourite hearts were escaping their cards and stacking
+   in the page corner: the card needs to be the positioning context */
+.dish-card { position: relative; }
+.dish-badge, .dish-fav { z-index: 2; }
+.dish-fav { color: var(--ink); }
+[data-theme="dark"] .dish-fav,
+[data-theme="dark"] .dish-badge { background: rgba(33, 27, 20, .88); }
+[data-theme="dark"] .dish-badge.new { background: var(--accent-soft); }
+
+/* Closed cart drawer cast a grey shadow strip on the right edge */
+.cart-drawer { visibility: hidden; transition: transform .35s cubic-bezier(.32,.72,.35,1), visibility .35s; }
+.cart-drawer.open { visibility: visible; }
+
+/* Hero: float chip was hidden behind the card, add button invisible */
+.float-chip { z-index: 3; }
+.hero-card { min-height: 380px; z-index: 1; }
+.hero-card .add-btn { background: var(--accent); color: #fff; }
+.hero-card .add-btn:hover { background: #fff; color: var(--ink); }
+.hero-actions { margin: 34px 0 26px; }
+.rating-badge { margin-bottom: 30px; }
+.hero h1 .accent-word { z-index: 0; }
+
+/* Category cards: whole card is a link, show a hover cue */
+a.dish-card .dish-top h3::after {
+  content: " \2192"; color: var(--accent); opacity: 0;
+  transition: var(--transition); display: inline-block; transform: translateX(-6px);
+}
+a.dish-card:hover .dish-top h3::after { opacity: 1; transform: none; }
+
+/* Testimonials: quote mark accent */
+#reviews figure.dish-card::before {
+  content: "\201C"; position: absolute; top: 6px; right: 22px;
+  font-family: var(--font-head); font-size: 5rem; line-height: 1;
+  color: var(--accent); opacity: .18;
+}
+
+/* Contact hours rows were touching ("Thursday5pm") */
+.hours-list li { gap: 16px; }
+
+/* Footer contact rows had mixed sizes/colours */
+.footer-contact li { color: #a8a29e; font-size: .92rem; }
+.footer-contact li .icon { margin-top: 4px; }
+
+/* CTA band: warm orange so it is not a third dark block in a row */
+.cta-band {
+  position: relative; overflow: hidden; text-align: center; color: #fff;
+  border-radius: var(--radius-lg);
+  padding: clamp(40px, 6vw, 76px) clamp(24px, 5vw, 72px);
+  background:
+    radial-gradient(500px 300px at 15% 0%, rgba(255,255,255,.22), transparent 60%),
+    linear-gradient(135deg, #c2410c 0%, #ea580c 50%, #f59e0b 100%);
+  box-shadow: 0 24px 60px -24px rgba(234, 88, 12, .55);
+}
+.cta-band h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); margin-bottom: 12px; }
+.cta-band p { color: rgba(255,255,255,.88); max-width: 460px; margin: 0 auto 30px; font-size: 1.05rem; }
+.cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; }
+.cta-band .cta-wm { position: absolute; right: -20px; bottom: -40px; width: 220px; height: 220px; color: rgba(255,255,255,.14); transform: rotate(-12deg); }
+.btn-light { background: #fff; color: #9a3412; box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+.btn-light:hover { background: #1c1917; color: #fff; transform: translateY(-2px); }
+
+/* Mobile menu: sit under the real header bottom, scroll if tall */
+.mobile-menu { top: var(--menu-top, var(--header-h)); max-height: calc(100vh - var(--menu-top, var(--header-h))); overflow-y: auto; visibility: hidden; transition: transform .35s cubic-bezier(.4,0,.2,1), visibility .35s; }
+.mobile-menu.open { visibility: visible; }
+
+@media (max-width: 860px) {
+  .hero-visual { margin: 28px auto 0; width: 100%; }
+  .float-chip.chip-1 { top: -22px; }
+}
+@media (max-width: 560px) {
+  .hero-actions .btn { flex: 1 1 140px; }
+  .hero-stats { justify-content: space-between; gap: 16px; }
+  .stat strong { font-size: 1.45rem; }
+  .hero-card { min-height: 320px; padding: 28px; }
+  .float-chip { padding: 10px 14px; }
+  .dish-media { height: 170px; }
+}
+
+/* ---------- Register / login form fixes ---------- */
+.form-row { gap: 0 18px; }                 /* no double gap when stacked */
+.check-group { margin: 4px 0 22px; }
+.check-group .check-inline { margin: 0; align-items: flex-start; line-height: 1.5; }
+.check-group .check-inline input { margin-top: 2px; flex-shrink: 0; }
+.terms-check a { color: var(--accent-dark); font-weight: 600; }
+.terms-check a:hover { text-decoration: underline; }
+.check-inline input.invalid { outline: 2px solid #dc2626; outline-offset: 2px; }
+.pw-meter .bar { height: 5px; }
+.pw-meter .label:empty { display: none; }
+.pw-hint { margin-top: 8px; }
+.form-group .error-msg + .pw-hint { margin-top: 4px; }
+.btn.is-loading { opacity: .75; pointer-events: none; }
+.auth-card-head h1 { line-height: 1.15; }
+@media (max-width: 860px) {
+  .auth-main { padding: 76px 16px 32px; }
+  .auth-theme { top: 16px; right: 16px; }
+}
+@media (max-width: 560px) {
+  .auth-card { padding: 26px 20px; }
+  .auth-card-head { gap: 14px; }
+  .auth-avatar { width: 50px; height: 50px; border-radius: 14px; }
+  .auth-card-head h1 { font-size: 1.5rem; }
+  .social-row { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .social-btn { flex-direction: column; gap: 6px; padding: 12px 6px; font-size: .78rem; }
+  .social-btn .soc-badge { margin-right: 0; }
+}
+
+/* Toast + cart rows on small screens */
+.toast { width: max-content; max-width: calc(100vw - 32px); border-radius: 16px; line-height: 1.35; }
+@media (max-width: 560px) {
+  .cart-item { grid-template-columns: 40px 1fr auto auto; gap: 10px; }
+  .cart-remove { grid-column: auto; }
+  .cart-items { padding: 8px 18px; }
+}
+
+/* Keep hero add button clear of the floating chip; auth toggle scrolls with page on mobile */
+.float-chip.chip-2 { bottom: -44px; }
+.hero-visual { margin-bottom: 24px; }
+@media (max-width: 860px) {
+  .auth-main { position: relative; }
+  .auth-theme { position: absolute; }
 }

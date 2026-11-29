@@ -29,18 +29,26 @@
   var toggle = document.querySelector(".nav-toggle");
   var mobileMenu = document.querySelector(".mobile-menu");
   if (toggle && mobileMenu) {
-    toggle.addEventListener("click", function () {
-      var open = mobileMenu.classList.toggle("open");
+    function setMenu(open) {
+      if (open && header) {
+        mobileMenu.style.setProperty("--menu-top", Math.max(0, header.getBoundingClientRect().bottom) + "px");
+      }
+      mobileMenu.classList.toggle("open", open);
       toggle.classList.toggle("open", open);
       toggle.setAttribute("aria-expanded", String(open));
-      document.body.style.overflow = open ? "hidden" : "";
+      document.documentElement.style.overflow = open ? "hidden" : "";
+    }
+    toggle.addEventListener("click", function () {
+      setMenu(!mobileMenu.classList.contains("open"));
     });
     mobileMenu.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        mobileMenu.classList.remove("open");
-        toggle.classList.remove("open");
-        document.body.style.overflow = "";
-      });
+      link.addEventListener("click", function () { setMenu(false); });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && mobileMenu.classList.contains("open")) setMenu(false);
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 860 && mobileMenu.classList.contains("open")) setMenu(false);
     });
   }
 
@@ -117,7 +125,9 @@
         var spice = card.getAttribute("data-spice") || "";
         show = !!(spice && spice.split(" ").some(function (s) { return activeSpices.indexOf(s) !== -1; }));
       }
-      if (show && parseFloat(card.getAttribute("data-price") || "0") > maxPrice) show = false;
+      var priceTxt = card.querySelector(".dish-price");
+      var price = priceTxt ? parseFloat(priceTxt.textContent.replace(/[^0-9.]/g, "")) : parseFloat(card.getAttribute("data-price") || "0");
+      if (show && price > maxPrice) show = false;
       if (show && q && (card.textContent || "").toLowerCase().indexOf(q) === -1) show = false;
       card.style.display = show ? "" : "none";
       if (show) visible++;
@@ -177,6 +187,7 @@
     btn.addEventListener("click", function () {
       var liked = btn.classList.toggle("liked");
       btn.innerHTML = liked ? ICON.heartFill : ICON.heart;
+      btn.setAttribute("aria-pressed", String(liked));
       toast(liked ? "Added to favorites" : "Removed from favorites", liked ? "success" : "success");
     });
   });
@@ -247,7 +258,7 @@
       itemsEl.innerHTML = cart.map(function (item, i) {
         return '<div class="cart-item">' +
           '<span class="cart-emoji">' + item.emoji + "</span>" +
-          '<div class="cart-item-info"><strong>' + item.name + "</strong>" +
+          '<div class="cart-item-info"><strong>' + escapeHtml(String(item.name)) + "</strong>" +
           '<span class="cart-item-price">' + money(item.price) + " each</span></div>" +
           '<div class="cart-qty">' +
             '<button data-i="' + i + '" data-act="dec" aria-label="Decrease">' + ICON_MINUS + "</button>" +
@@ -264,12 +275,12 @@
     function openCart() {
       drawer.classList.add("open");
       overlay.classList.add("open");
-      document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
     }
     function closeCart() {
       drawer.classList.remove("open");
       overlay.classList.remove("open");
-      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
     }
 
     if (cartBtn) cartBtn.addEventListener("click", openCart);
@@ -307,10 +318,10 @@
 
     document.querySelectorAll(".add-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var card = btn.closest(".dish-card") || btn.closest(".rail-card") || btn.parentElement;
+        var card = btn.closest(".dish-card") || btn.closest(".hero-card") || btn.parentElement;
         var nameEl = card.querySelector("h3");
         var priceEl = card.querySelector(".dish-price");
-        var mediaEl = card.querySelector(".dish-media");
+        var mediaEl = card.querySelector(".dish-media, .dish-emoji");
         var name = nameEl ? nameEl.textContent.trim() : "Dish";
         var price = priceEl ? parseFloat(priceEl.textContent.replace(/[^0-9.]/g, "")) || 0 : 0;
         var emoji = mediaEl ? mediaEl.textContent.trim().slice(0, 4) : "🍽️";
@@ -338,20 +349,27 @@
   });
 
   /* ---------- Form validation ---------- */
+  /* Find the error message that belongs to THIS field (it used to pick
+     the first .error-msg in the form, so errors showed under the wrong input) */
+  function errorFor(input) {
+    var group = input.closest(".form-group, .check-group, .pw-wrap");
+    return group ? group.querySelector(".error-msg") : null;
+  }
   function setError(input, message) {
-    var group = input.closest(".form-group") || input.closest(".pw-wrap");
-    var errorEl = group && group.parentElement.querySelector(".error-msg");
+    var errorEl = errorFor(input);
     if (errorEl) {
       errorEl.textContent = message;
       errorEl.classList.add("show");
+      if (errorEl.id) input.setAttribute("aria-describedby", errorEl.id);
     }
     input.classList.add("invalid");
+    input.setAttribute("aria-invalid", "true");
   }
   function clearError(input) {
-    var group = input.closest(".form-group") || input.closest(".pw-wrap");
-    var errorEl = group && group.parentElement.querySelector(".error-msg");
+    var errorEl = errorFor(input);
     if (errorEl) errorEl.classList.remove("show");
     input.classList.remove("invalid");
+    input.removeAttribute("aria-invalid");
   }
   function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
 
@@ -359,10 +377,22 @@
     form.setAttribute("novalidate", "");
     var inputs = form.querySelectorAll("input[data-required], select[data-required], textarea[data-required]");
 
-    inputs.forEach(function (input) {
-      input.addEventListener("blur", function () { validateField(input); });
+    inputs.forEach(function (input, idx) {
+      var err = errorFor(input);
+      if (err && !err.id) err.id = (input.id || input.name || "field" + idx) + "-error";
+      if (err) err.setAttribute("aria-live", "polite");
+      if (input.type === "checkbox") {
+        input.addEventListener("change", function () { validateField(input); });
+        return;
+      }
+      input.addEventListener("blur", function () { if (input.value) validateField(input); });
       input.addEventListener("input", function () {
         if (input.classList.contains("invalid")) validateField(input);
+        /* changing the password re-checks the confirm field */
+        if (input.name === "password") {
+          var c = form.querySelector('input[name="confirm_password"]');
+          if (c && c.value) validateField(c);
+        }
       });
     });
 
@@ -382,16 +412,23 @@
       var successMsg = form.getAttribute("data-success") || "Form submitted successfully!";
       toast(successMsg, "success");
 
+      var submitBtn = form.querySelector('[type="submit"]');
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.classList.add("is-loading"); }
       var redirect = form.getAttribute("data-redirect");
       if (redirect) {
         setTimeout(function () { window.location.href = redirect; }, 900);
       } else {
         form.reset();
+        if (submitBtn) setTimeout(function () { submitBtn.disabled = false; submitBtn.classList.remove("is-loading"); }, 600);
       }
     });
   });
 
   function validateField(input) {
+    if (input.type === "checkbox") {
+      if (!input.checked) { setError(input, input.getAttribute("data-msg") || "Please tick this box to continue"); return false; }
+      clearError(input); return true;
+    }
     var value = (input.value || "").trim();
     var type = input.getAttribute("data-type") || input.type;
     var label = (input.getAttribute("aria-label") || input.name || "This field").replace(/_/g, " ");
