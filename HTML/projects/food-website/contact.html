@@ -153,8 +153,7 @@
 
           <!-- Booking -->
           <div class="ct-panel" id="panel-book" role="tabpanel" aria-labelledby="tab-book">
-            <h2>Reserve your table</h2>
-            <p class="muted ct-panel-sub">Tables for up to 8 online. For bigger groups, use the message tab.</p>
+            <p class="muted ct-panel-sub">Up to 8 guests. Bigger group? Use the message tab.</p>
             <form data-validate data-success="Table requested! We'll text you to confirm within the hour." novalidate>
               <div class="form-row ct-row-3">
                 <div class="form-group">
@@ -193,17 +192,8 @@
                 </div>
               </div>
               <div class="form-group">
-                <label>Occasion <span class="muted" style="font-weight:400">(optional)</span></label>
-                <div class="ct-chips">
-                  <label><input type="radio" name="occasion" value="none" checked><span>Just dinner</span></label>
-                  <label><input type="radio" name="occasion" value="birthday"><span>Birthday</span></label>
-                  <label><input type="radio" name="occasion" value="anniversary"><span>Anniversary</span></label>
-                  <label><input type="radio" name="occasion" value="business"><span>Business</span></label>
-                </div>
-              </div>
-              <div class="form-group">
-                <label for="b-notes">Notes for the kitchen</label>
-                <textarea class="form-control" id="b-notes" name="notes" rows="3" placeholder="Allergies, high chair, a table by the hearth…"></textarea>
+                <label for="b-notes">Note <span class="muted" style="font-weight:400">(optional)</span></label>
+                <input class="form-control" id="b-notes" name="notes" type="text" placeholder="Allergies, birthday, high chair…">
               </div>
               <button type="submit" class="btn btn-primary btn-block">Request table <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
               <p class="form-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> No card needed. Free cancellation anytime.</p>
@@ -212,8 +202,7 @@
 
           <!-- Message -->
           <div class="ct-panel" id="panel-msg" role="tabpanel" aria-labelledby="tab-msg" hidden>
-            <h2>Send us a message</h2>
-            <p class="muted ct-panel-sub">Questions, feedback, events or press. We reply within 24 hours.</p>
+            <p class="muted ct-panel-sub">Questions, events or feedback. We reply within 24 hours.</p>
             <form data-validate data-success="Thanks! Your message has been sent. We'll reply within 24 hours." novalidate>
               <div class="form-row">
                 <div class="form-group">
@@ -228,20 +217,8 @@
                 </div>
               </div>
               <div class="form-group">
-                <label for="c-topic">Topic</label>
-                <div class="input-wrap"><svg class="icon field-icon" aria-hidden="true"><use href="#i-tag"/></svg><select class="form-control" id="c-topic" name="topic">
-                  <option value="">Select a topic…</option>
-                  <option>Private event / catering</option>
-                  <option>Large group (9+)</option>
-                  <option>Menu or allergy question</option>
-                  <option>Feedback</option>
-                  <option>Press &amp; partnerships</option>
-                  <option>Other</option>
-                </select></div>
-              </div>
-              <div class="form-group">
                 <label for="c-msg">Message <span class="req">*</span></label>
-                <textarea class="form-control" id="c-msg" name="message" data-required placeholder="Tell us how we can help…" rows="5" maxlength="500" aria-label="Message"></textarea>
+                <textarea class="form-control" id="c-msg" name="message" data-required placeholder="Tell us how we can help…" rows="3" maxlength="500" aria-label="Message"></textarea>
                 <p class="error-msg"></p>
                 <p class="char-count"><b id="charCount">0</b> / 500</p>
               </div>

@@ -1924,3 +1924,16 @@ input[type="date"].form-control { cursor: pointer; }
   .ct-tile { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; }
 }
 @media (max-width: 460px) { .ct-tab .icon { display: none; } .ct-tab { white-space: nowrap; } }
+
+/* Compact contact form */
+.ct-form .ct-tabs { margin-bottom: 18px; }
+.ct-form .ct-panel-sub { margin-bottom: 18px; font-size: .9rem; }
+.ct-form .form-group { margin-bottom: 16px; }
+.ct-form .form-group label { margin-bottom: 7px; }
+.ct-form .form-control { min-height: 48px; padding-top: 12px; padding-bottom: 12px; }
+.ct-form textarea.form-control { min-height: 96px; }
+.ct-form .ct-stepper { min-height: 48px; }
+.ct-form .btn-block { margin-top: 4px; }
+.ct-form .form-note { margin-top: 12px; }
+.ct-form .char-count { margin-top: 4px; }
+.ct-form .ct-stepper { min-height: 52px; }

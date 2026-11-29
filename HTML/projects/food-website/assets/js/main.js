@@ -642,8 +642,8 @@
     var ev = document.getElementById("eventsTabBtn");
     if (ev) ev.addEventListener("click", function () {
       show("panel-msg");
-      var topic = document.getElementById("c-topic");
-      if (topic) topic.value = "Private event / catering";
+      var msg = document.getElementById("c-msg");
+      if (msg && !msg.value) msg.value = "Hi, I'd like to ask about a private event for ";
       document.querySelector(".ct-form").scrollIntoView({ behavior: "smooth", block: "start" });
     });
     if (location.hash === "#message") show("panel-msg");
