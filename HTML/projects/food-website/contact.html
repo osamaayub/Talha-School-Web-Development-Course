@@ -47,8 +47,17 @@
 <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+<symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
 </defs></svg>
 
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="topbar-item"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>(503) 555-0134</span>
+      <span class="topbar-item hours"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Open daily · 5pm – 11pm</span>
+      <a class="topbar-item topbar-cta" href="https://wa.me/15035550134" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg>WhatsApp us</a>
+    </div>
+  </div>
 
   <header class="site-header">
     <div class="container navbar">
@@ -123,7 +132,12 @@
             <div class="info-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></div>
             <div>
               <h4>Hours</h4>
-              <p>Tue – Thu · 5pm – 10pm<br>Fri – Sat · 5pm – 11pm<br>Sun · 4pm – 9pm · Mon closed</p>
+              <ul class="hours-list">
+                <li class="closed"><span>Monday</span><span>Closed</span></li>
+                <li><span>Tuesday – Thursday</span><span>5pm – 10pm</span></li>
+                <li><span>Friday – Saturday</span><span>5pm – 11pm</span></li>
+                <li><span>Sunday</span><span>4pm – 9pm</span></li>
+              </ul>
             </div>
           </div>
           <div class="info-card reveal reveal-delay-2">
@@ -182,10 +196,12 @@
             </div>
             <div class="form-group">
               <label for="c-msg">Message <span class="req">*</span></label>
-              <textarea class="form-control" id="c-msg" name="message" data-required placeholder="Tell us how we can help…" rows="5"></textarea>
+              <textarea class="form-control" id="c-msg" name="message" data-required placeholder="Tell us how we can help…" rows="5" maxlength="500"></textarea>
               <p class="error-msg"></p>
+              <p class="char-count"><b id="charCount">0</b> / 500</p>
             </div>
             <button type="submit" class="btn btn-primary btn-block">Send Message →</button>
+            <p class="form-note"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> We usually reply within 24 hours — faster on WhatsApp.</p>
           </form>
         </div>
       </div>
@@ -232,6 +248,7 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="menu.html">Menu</a></li>
             <li><a href="about.html">About Us</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
@@ -251,6 +268,7 @@
             <li><span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span> Tue–Sun · 5pm – 11pm</li>
             <li><span><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span> <a href="tel:+15035550134">(503) 555-0134</a></li>
             <li><span><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span> <a href="mailto:hello@emberandoak.com">hello@emberandoak.com</a></li>
+            <li><span><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg></span> <a href="https://wa.me/15035550134" target="_blank" rel="noopener">WhatsApp us</a></li>
           </ul>
         </div>
       </div>

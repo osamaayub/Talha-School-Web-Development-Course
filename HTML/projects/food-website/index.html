@@ -46,10 +46,19 @@
 <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+<symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
 </defs></svg>
 
 
   <!-- ================= Header ================= -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="topbar-item"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>(503) 555-0134</span>
+      <span class="topbar-item hours"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Open daily · 5pm – 11pm</span>
+      <a class="topbar-item topbar-cta" href="https://wa.me/15035550134" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg>WhatsApp us</a>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container navbar">
       <a href="index.html" class="logo" aria-label="Ember & Oak home">
@@ -113,6 +122,11 @@
             <a href="menu.html" class="btn btn-primary">Explore the Menu →</a>
             <a href="contact.html" class="btn btn-outline">Book a Table</a>
           </div>
+          <div style="margin-top:20px">
+            <a class="rating-badge reveal" href="contact.html">
+              <span class="stars">★★★★★</span> 4.9 · 1,200+ reviews on Google
+            </a>
+          </div>
           <div class="hero-stats">
             <div class="stat"><strong>12+</strong><span>Years of craft</span></div>
             <div class="stat"><strong>4.9★</strong><span>1,200+ reviews</span></div>
@@ -145,7 +159,15 @@
       </div>
     </section>
 
-    <!-- ================= Categories ================= -->
+    <!-- ================= Feature ticker ================= -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Farm fresh <i class="dot">✦</i></span><span>Wood-fired <i class="dot">✦</i></span><span>Freshly brewed coffee <i class="dot">✦</i></span><span>Open till 11 PM <i class="dot">✦</i></span><span>Craft cocktails <i class="dot">✦</i></span><span>Cooled terrace <i class="dot">✦</i></span><span>Seasonal menu <i class="dot">✦</i></span><span>Local ingredients <i class="dot">✦</i></span>
+      <span>Farm fresh <i class="dot">✦</i></span><span>Wood-fired <i class="dot">✦</i></span><span>Freshly brewed coffee <i class="dot">✦</i></span><span>Open till 11 PM <i class="dot">✦</i></span><span>Craft cocktails <i class="dot">✦</i></span><span>Cooled terrace <i class="dot">✦</i></span><span>Seasonal menu <i class="dot">✦</i></span><span>Local ingredients <i class="dot">✦</i></span>
+    </div>
+  </div>
+
+  <!-- ================= Categories ================= -->
     <section class="section">
       <div class="container">
         <div class="section-head center reveal">
@@ -290,7 +312,101 @@
       </div>
     </section>
 
-    <!-- ================= About teaser ================= -->
+    <!-- ================= Most ordered rail ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="rail-head reveal">
+        <div>
+          <span class="section-tag">Most ordered</span>
+          <h2 class="section-title">What people come back for</h2>
+          <p class="section-sub">The dishes regulars order again and again.</p>
+        </div>
+        <a href="menu.html" class="btn btn-outline">Full menu →</a>
+      </div>
+      <div class="dish-rail">
+          <article class="dish-card">
+            <div class="dish-media" style="background:linear-gradient(140deg,#fdba74,#fb923c)">🍗</div>
+            <span class="dish-badge new">Popular</span>
+            <button class="dish-fav" aria-label="Favorite"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+            <div class="dish-body">
+              <div class="dish-top"><h3>Fire-Roasted Chicken</h3><span class="dish-price">$24</span></div>
+              <p class="dish-desc">Half chicken, chili-honey glaze, charred lemon.</p>
+              <div class="dish-meta">
+                <span class="rating"><span class="stars">★★★★★</span> 4.9 (310)</span>
+                <button class="add-btn" aria-label="Add to order">+</button>
+              </div>
+            </div>
+          </article>
+          <article class="dish-card">
+            <div class="dish-media" style="background:linear-gradient(140deg,#d6d3d1,#a8a29e)">🥩</div>
+            <span class="dish-badge new">Chef's pick</span>
+            <button class="dish-fav" aria-label="Favorite"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+            <div class="dish-body">
+              <div class="dish-top"><h3>Tomahawk Steak</h3><span class="dish-price">$68</span></div>
+              <p class="dish-desc">45-day dry-aged ribeye, oak smoke, garlic butter.</p>
+              <div class="dish-meta">
+                <span class="rating"><span class="stars">★★★★★</span> 5.0 (186)</span>
+                <button class="add-btn" aria-label="Add to order">+</button>
+              </div>
+            </div>
+          </article>
+          <article class="dish-card">
+            <div class="dish-media" style="background:linear-gradient(140deg,#86efac,#22c55e)">🍕</div>
+            
+            <button class="dish-fav" aria-label="Favorite"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+            <div class="dish-body">
+              <div class="dish-top"><h3>Margherita Pizza</h3><span class="dish-price">$22</span></div>
+              <p class="dish-desc">Wood-oven, San Marzano tomato, basil.</p>
+              <div class="dish-meta">
+                <span class="rating"><span class="stars">★★★★★</span> 4.9 (501)</span>
+                <button class="add-btn" aria-label="Add to order">+</button>
+              </div>
+            </div>
+          </article>
+          <article class="dish-card">
+            <div class="dish-media" style="background:linear-gradient(140deg,#fde68a,#fbbf24)">🍮</div>
+            
+            <button class="dish-fav" aria-label="Favorite"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+            <div class="dish-body">
+              <div class="dish-top"><h3>Burnt Basque Cheesecake</h3><span class="dish-price">$12</span></div>
+              <p class="dish-desc">Caramelized top, custardy center, smoked honey.</p>
+              <div class="dish-meta">
+                <span class="rating"><span class="stars">★★★★★</span> 4.8 (540)</span>
+                <button class="add-btn" aria-label="Add to order">+</button>
+              </div>
+            </div>
+          </article>
+          <article class="dish-card">
+            <div class="dish-media" style="background:linear-gradient(140deg,#fca5a5,#ef4444)">🌮</div>
+            
+            <button class="dish-fav" aria-label="Favorite"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+            <div class="dish-body">
+              <div class="dish-top"><h3>Birria Tacos</h3><span class="dish-price">$26</span></div>
+              <p class="dish-desc">Slow-braised beef, molten cheese, consommé.</p>
+              <div class="dish-meta">
+                <span class="rating"><span class="stars">★★★★★</span> 4.8 (267)</span>
+                <button class="add-btn" aria-label="Add to order">+</button>
+              </div>
+            </div>
+          </article>
+          <article class="dish-card">
+            <div class="dish-media" style="background:linear-gradient(140deg,#c7d2fe,#a5b4fc)">🍹</div>
+            
+            <button class="dish-fav" aria-label="Favorite"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+            <div class="dish-body">
+              <div class="dish-top"><h3>Smoked Old Fashioned</h3><span class="dish-price">$16</span></div>
+              <p class="dish-desc">Oak-smoked bourbon, demerara, bitters.</p>
+              <div class="dish-meta">
+                <span class="rating"><span class="stars">★★★★★</span> 4.9 (98)</span>
+                <button class="add-btn" aria-label="Add to order">+</button>
+              </div>
+            </div>
+          </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= About teaser ================= -->
     <section class="section">
       <div class="container story-grid">
         <div class="story-visual reveal" aria-hidden="true"><svg class="icon story-flame" aria-hidden="true"><use href="#i-flame"/></svg></div>
@@ -337,7 +453,39 @@
       </div>
     </section>
 
-    <!-- ================= CTA ================= -->
+    <!-- ================= FAQ ================= -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="section-tag">Good to know</span>
+        <h2 class="section-title">Frequently asked questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item reveal">
+          <summary>What are your hours?</summary>
+          <p>We're open Tuesday through Sunday, 5pm – 11pm (Sundays from 4pm). We're closed Mondays while the hearth gets a deep clean.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Do I need a reservation?</summary>
+          <p>Walk-ins are always welcome at the bar, but we recommend booking ahead for weekends and parties of 6 or more — tables go quickly once the fire's roaring.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Do you cater to dietary needs?</summary>
+          <p>Yes — several dishes are vegetarian, and our kitchen can adapt most plates for vegan or gluten-free requests. Use the filters on the <a href="menu.html" style="color:var(--accent-dark);font-weight:600">menu page</a> to browse options.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Can I order takeout or delivery?</summary>
+          <p>Absolutely. Order ahead for pickup through the menu, or ask our team about local delivery partners when you call.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Do you host private events?</summary>
+          <p>We do — birthdays, anniversaries and corporate dinners. Email <a href="mailto:events@emberandoak.com" style="color:var(--accent-dark);font-weight:600">events@emberandoak.com</a> or use the contact form and we'll take care of the rest.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
     <section class="section">
       <div class="container reveal">
         <div style="background:linear-gradient(135deg,#292524,#1c1917);border-radius:var(--radius-lg);padding:clamp(36px,6vw,72px);text-align:center;color:#fff;position:relative;overflow:hidden">
@@ -394,6 +542,7 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="menu.html">Menu</a></li>
             <li><a href="about.html">About Us</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
@@ -413,6 +562,7 @@
             <li><span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span> Tue–Sun · 5pm – 11pm</li>
             <li><span><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span> <a href="tel:+15035550134">(503) 555-0134</a></li>
             <li><span><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span> <a href="mailto:hello@emberandoak.com">hello@emberandoak.com</a></li>
+            <li><span><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg></span> <a href="https://wa.me/15035550134" target="_blank" rel="noopener">WhatsApp us</a></li>
           </ul>
         </div>
       </div>

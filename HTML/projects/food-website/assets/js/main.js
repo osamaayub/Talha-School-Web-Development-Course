@@ -126,6 +126,9 @@
     var empty = document.querySelector(".menu-empty");
     if (empty) empty.style.display = visible ? "none" : "";
 
+    var rc = document.getElementById("resultCount");
+    if (rc) rc.textContent = visible + " dish" + (visible === 1 ? "" : "es");
+
     if (searchNote) {
       if (q) {
         searchNote.hidden = false;
@@ -436,4 +439,12 @@
       setTimeout(function () { document.getElementById("map") && window.dispatchEvent(new Event("resize")); }, 60);
     }
   });
+})();
+
+/* ---------- Message character counter (contact page) ---------- */
+(function () {
+  var ta = document.getElementById("c-msg");
+  var cc = document.getElementById("charCount");
+  if (!ta || !cc) return;
+  ta.addEventListener("input", function () { cc.textContent = ta.value.length; });
 })();
