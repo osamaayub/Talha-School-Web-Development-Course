@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Create Account — Ember &amp; Oak</title>
+  <meta name="description" content="Create your free Ember & Oak account.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,6 +22,11 @@
       </a>
       <h2>Join the Ember &amp; Oak family.</h2>
       <p>Create a free account to order ahead, save favorites and get member-only offers.</p>
+      <ul class="auth-points">
+        <li><span class="pt-icon">⚡</span> Order ahead &amp; skip the wait</li>
+        <li><span class="pt-icon">❤️</span> Save favorite dishes &amp; past orders</li>
+        <li><span class="pt-icon">🎁</span> Member-only offers &amp; early access</li>
+      </ul>
       <blockquote class="auth-quote">
         "Great food brings people together — an account just makes it easier to come back."
         <span class="quote-author">— The Ember &amp; Oak Team</span>
@@ -45,31 +51,46 @@
           <div class="form-row">
             <div class="form-group">
               <label for="reg-first">First name</label>
-              <input class="form-control" id="reg-first" name="first_name" type="text" data-required placeholder="Jane" autocomplete="given-name">
+              <div class="input-wrap">
+                <span class="field-icon" aria-hidden="true">👤</span>
+                <input class="form-control" id="reg-first" name="first_name" type="text" data-required placeholder="Jane" autocomplete="given-name">
+              </div>
               <p class="error-msg"></p>
             </div>
             <div class="form-group">
               <label for="reg-last">Last name</label>
-              <input class="form-control" id="reg-last" name="last_name" type="text" data-required placeholder="Doe" autocomplete="family-name">
+              <div class="input-wrap">
+                <span class="field-icon" aria-hidden="true">👤</span>
+                <input class="form-control" id="reg-last" name="last_name" type="text" data-required placeholder="Doe" autocomplete="family-name">
+              </div>
               <p class="error-msg"></p>
             </div>
           </div>
           <div class="form-group">
             <label for="reg-email">Email address</label>
-            <input class="form-control" id="reg-email" name="email" type="email" data-required data-type="email" placeholder="you@example.com" autocomplete="email">
+            <div class="input-wrap">
+              <span class="field-icon" aria-hidden="true">✉️</span>
+              <input class="form-control" id="reg-email" name="email" type="email" data-required data-type="email" placeholder="you@example.com" autocomplete="email">
+            </div>
             <p class="error-msg"></p>
           </div>
           <div class="form-group">
             <label for="reg-password">Password</label>
-            <div class="pw-wrap">
+            <div class="input-wrap has-toggle">
+              <span class="field-icon" aria-hidden="true">🔒</span>
               <input class="form-control" id="reg-password" name="password" type="password" data-required data-type="password" minlength="8" placeholder="At least 8 characters" autocomplete="new-password">
               <button type="button" class="pw-toggle" aria-label="Show password">👁</button>
+            </div>
+            <div class="pw-meter" id="pwMeter">
+              <div class="bar"><div class="fill"></div></div>
+              <span class="label"></span>
             </div>
             <p class="error-msg"></p>
           </div>
           <div class="form-group">
             <label for="reg-confirm">Confirm password</label>
-            <div class="pw-wrap">
+            <div class="input-wrap has-toggle">
+              <span class="field-icon" aria-hidden="true">🔒</span>
               <input class="form-control" id="reg-confirm" name="confirm_password" type="password" data-required placeholder="Repeat your password" autocomplete="new-password">
               <button type="button" class="pw-toggle" aria-label="Show password">👁</button>
             </div>
@@ -79,6 +100,7 @@
             <input type="checkbox" required>I agree to the <a href="#" style="color:var(--accent-dark);font-weight:600">Terms of Service</a> and <a href="#" style="color:var(--accent-dark);font-weight:600">Privacy Policy</a>
           </label>
           <button type="submit" class="btn btn-primary btn-block">Create Account →</button>
+          <p class="form-note">🔒 Your credentials are encrypted in transit</p>
         </form>
 
         <p class="auth-alt">Already have an account? <a href="login.html">Sign in</a></p>

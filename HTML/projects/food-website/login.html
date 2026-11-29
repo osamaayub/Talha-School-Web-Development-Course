@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sign In — Ember &amp; Oak</title>
+  <meta name="description" content="Sign in to your Ember & Oak account.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,6 +22,11 @@
       </a>
       <h2>Good food is better together.</h2>
       <p>Sign in to order ahead, save your favorites and earn rewards on every visit.</p>
+      <ul class="auth-points">
+        <li><span class="pt-icon">⚡</span> Order ahead &amp; skip the wait</li>
+        <li><span class="pt-icon">❤️</span> Save favorite dishes &amp; past orders</li>
+        <li><span class="pt-icon">🎁</span> Member-only offers &amp; early access</li>
+      </ul>
       <blockquote class="auth-quote">
         "The fire never sleeps, and neither does our passion for feeding this neighborhood."
         <span class="quote-author">— Elena Marsh, Founder &amp; Head Chef</span>
@@ -44,12 +50,16 @@
         <form data-validate data-success="Welcome back! Redirecting…" data-redirect="index.html" novalidate>
           <div class="form-group">
             <label for="login-email">Email address</label>
-            <input class="form-control" id="login-email" name="email" type="email" data-required data-type="email" placeholder="you@example.com" autocomplete="email">
+            <div class="input-wrap">
+              <span class="field-icon" aria-hidden="true">✉️</span>
+              <input class="form-control" id="login-email" name="email" type="email" data-required data-type="email" placeholder="you@example.com" autocomplete="email">
+            </div>
             <p class="error-msg"></p>
           </div>
           <div class="form-group">
             <label for="login-password">Password</label>
-            <div class="pw-wrap">
+            <div class="input-wrap has-toggle">
+              <span class="field-icon" aria-hidden="true">🔒</span>
               <input class="form-control" id="login-password" name="password" type="password" data-required data-type="password" placeholder="••••••••" autocomplete="current-password">
               <button type="button" class="pw-toggle" aria-label="Show password">👁</button>
             </div>
@@ -62,6 +72,7 @@
             <a href="contact.html" class="forgot-link">Forgot password?</a>
           </div>
           <button type="submit" class="btn btn-primary btn-block" style="margin-top:22px">Sign In →</button>
+          <p class="form-note">🔒 Your credentials are encrypted in transit</p>
         </form>
 
         <p class="auth-alt">New to Ember &amp; Oak? <a href="register.html">Create an account</a></p>

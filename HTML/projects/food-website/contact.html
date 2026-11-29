@@ -30,6 +30,7 @@
         <button class="icon-btn" aria-label="Cart">
           🛒<span class="cart-badge hidden" id="cartCount">0</span>
         </button>
+        <a href="contact.html" class="btn btn-primary btn-sm">Reserve</a>
         <a href="login.html" class="btn btn-dark btn-sm">Sign In</a>
         <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -103,19 +104,19 @@
             <div class="form-row">
               <div class="form-group">
                 <label for="c-name">Full name <span class="req">*</span></label>
-                <input class="form-control" id="c-name" name="name" type="text" data-required data-type="text" placeholder="Jane Doe" autocomplete="name">
+                <div class="input-wrap"><span class="field-icon" aria-hidden="true">👤</span><input class="form-control" id="c-name" name="name" type="text" data-required data-type="text" placeholder="Jane Doe" autocomplete="name"></div>
                 <p class="error-msg"></p>
               </div>
               <div class="form-group">
                 <label for="c-email">Email <span class="req">*</span></label>
-                <input class="form-control" id="c-email" name="email" type="email" data-required data-type="email" placeholder="jane@example.com" autocomplete="email">
+                <div class="input-wrap"><span class="field-icon" aria-hidden="true">✉️</span><input class="form-control" id="c-email" name="email" type="email" data-required data-type="email" placeholder="jane@example.com" autocomplete="email"></div>
                 <p class="error-msg"></p>
               </div>
             </div>
             <div class="form-row">
               <div class="form-group">
                 <label for="c-phone">Phone</label>
-                <input class="form-control" id="c-phone" name="phone" type="tel" placeholder="(503) 555-0100" autocomplete="tel">
+                <div class="input-wrap"><span class="field-icon" aria-hidden="true">📞</span><input class="form-control" id="c-phone" name="phone" type="tel" placeholder="(503) 555-0100" autocomplete="tel"></div>
                 <p class="error-msg"></p>
               </div>
               <div class="form-group">
@@ -142,6 +143,24 @@
       </div>
     </section>
   </main>
+
+
+  <!-- ================= Newsletter ================= -->
+  <section class="pre-footer">
+    <div class="container">
+      <div>
+        <h2>Get a taste of what's next</h2>
+        <p>Seasonal menus, member offers and event invites — straight to your inbox. No spam, just fire.</p>
+      </div>
+      <form class="news-form" data-validate data-success="You're on the list — welcome to the family!" novalidate>
+        <div class="form-group">
+          <input class="form-control" type="email" name="newsletter_email" data-required data-type="email" placeholder="Enter your email" aria-label="Email address" autocomplete="email">
+          <p class="error-msg"></p>
+        </div>
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+    </div>
+  </section>
 
   <footer class="site-footer">
     <div class="container">

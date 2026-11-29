@@ -33,6 +33,7 @@
         <button class="icon-btn" aria-label="Cart">
           🛒<span class="cart-badge hidden" id="cartCount">0</span>
         </button>
+        <a href="contact.html" class="btn btn-primary btn-sm">Reserve</a>
         <a href="login.html" class="btn btn-dark btn-sm">Sign In</a>
         <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -303,6 +304,24 @@
   </main>
 
   <!-- ================= Footer ================= -->
+
+  <!-- ================= Newsletter ================= -->
+  <section class="pre-footer">
+    <div class="container">
+      <div>
+        <h2>Get a taste of what's next</h2>
+        <p>Seasonal menus, member offers and event invites — straight to your inbox. No spam, just fire.</p>
+      </div>
+      <form class="news-form" data-validate data-success="You're on the list — welcome to the family!" novalidate>
+        <div class="form-group">
+          <input class="form-control" type="email" name="newsletter_email" data-required data-type="email" placeholder="Enter your email" aria-label="Email address" autocomplete="email">
+          <p class="error-msg"></p>
+        </div>
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">

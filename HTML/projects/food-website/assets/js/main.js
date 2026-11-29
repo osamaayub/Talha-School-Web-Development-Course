@@ -267,3 +267,57 @@
     }
   }
 })();
+
+/* ---------- Password strength meter (register page) ---------- */
+(function () {
+  var pw = document.getElementById("reg-password");
+  var meter = document.getElementById("pwMeter");
+  if (!pw || !meter) return;
+  var fill = meter.querySelector(".fill");
+  var label = meter.querySelector(".label");
+
+  pw.addEventListener("input", function () {
+    var v = pw.value;
+    var score = 0;
+    if (v.length >= 8) score++;
+    if (v.length >= 12) score++;
+    if (/[a-z]/.test(v) && /[A-Z]/.test(v)) score++;
+    if (/\d/.test(v)) score++;
+    if (/[^A-Za-z0-9]/.test(v)) score++;
+
+    var levels = [
+      { cls: "", text: "" },
+      { cls: "weak", text: "Weak" },
+      { cls: "fair", text: "Fair" },
+      { cls: "good", text: "Good" },
+      { cls: "strong", text: "Strong" }
+    ];
+    var lvl = levels[Math.min(score, 4)];
+    fill.style.width = (score / 4 * 100) + "%";
+    meter.className = "pw-meter " + lvl.cls;
+    label.textContent = v ? lvl.text : "";
+  });
+})();
+
+/* ---------- Back to top button ---------- */
+(function () {
+  var btn = document.createElement("button");
+  btn.className = "to-top";
+  btn.setAttribute("aria-label", "Back to top");
+  btn.textContent = "↑";
+  document.body.appendChild(btn);
+  btn.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  window.addEventListener("scroll", function () {
+    btn.classList.toggle("show", window.scrollY > 600);
+  }, { passive: true });
+})();
+
+/* ---------- Footer year ---------- */
+(function () {
+  var year = new Date().getFullYear();
+  document.querySelectorAll(".footer-bottom span").forEach(function (el) {
+    el.innerHTML = el.innerHTML.replace(/\b20\d{2}\b/, year);
+  });
+})();
