@@ -48,6 +48,9 @@
 <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
 <symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></symbol>
 </defs></svg>
 
 
@@ -108,101 +111,208 @@
   </nav>
 
   <main>
-    <section class="page-hero">
+    <!-- ================= Hero ================= -->
+    <section class="ct-hero">
       <div class="container">
-        <span class="section-tag" style="margin-inline:auto">Contact us</span>
-        <h1>We'd love to hear from you</h1>
-        <p>Questions, reservations, private events — send us a message and we'll get back to you within 24 hours.</p>
+        <div class="ct-hero-head reveal">
+          <span class="section-tag">Contact &amp; reservations</span>
+          <h1>Pull up a chair by the fire.</h1>
+          <p class="lead">Book a table, plan a private dinner or just say hello. A real person reads every message, usually within a few hours.</p>
+          <span class="ct-status" id="openStatus"><i></i><b>Checking hours…</b></span>
+        </div>
+        <div class="ct-quick">
+          <a class="ct-tile reveal" href="tel:+15035550134">
+            <span class="ct-tile-ico"><svg class="icon"><use href="#i-phone"/></svg></span>
+            <span><strong>Call us</strong><small>(503) 555-0134</small></span>
+          </a>
+          <a class="ct-tile reveal reveal-delay-1" href="https://wa.me/15035550134" target="_blank" rel="noopener">
+            <span class="ct-tile-ico ct-wa"><svg class="icon"><use href="#i-message"/></svg></span>
+            <span><strong>WhatsApp</strong><small>Fastest reply</small></span>
+          </a>
+          <a class="ct-tile reveal reveal-delay-2" href="mailto:hello@emberandoak.com">
+            <span class="ct-tile-ico"><svg class="icon"><use href="#i-mail"/></svg></span>
+            <span><strong>Email</strong><small>hello@emberandoak.com</small></span>
+          </a>
+          <a class="ct-tile reveal reveal-delay-3" href="https://www.google.com/maps/search/?api=1&amp;query=128+Hearth+Lane+Portland+OR" target="_blank" rel="noopener">
+            <span class="ct-tile-ico"><svg class="icon"><use href="#i-nav"/></svg></span>
+            <span><strong>Directions</strong><small>128 Hearth Lane</small></span>
+          </a>
+        </div>
       </div>
     </section>
 
-    <section class="section" style="padding-top:0">
-      <div class="container contact-grid">
+    <!-- ================= Form + visit card ================= -->
+    <section class="section" style="padding-top:clamp(24px,4vw,48px)">
+      <div class="container ct-grid">
 
-        <!-- Info column -->
-        <div>
-          <div class="info-card reveal">
-            <div class="info-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></div>
-            <div>
-              <h4>Find us</h4>
-              <p>128 Hearth Lane<br>Portland, OR 97209</p>
-            </div>
+        <div class="form-card ct-form reveal">
+          <div class="ct-tabs" role="tablist" aria-label="Contact options">
+            <button class="ct-tab active" role="tab" aria-selected="true" aria-controls="panel-book" id="tab-book"><svg class="icon"><use href="#i-calendar"/></svg>Book a table</button>
+            <button class="ct-tab" role="tab" aria-selected="false" aria-controls="panel-msg" id="tab-msg"><svg class="icon"><use href="#i-mail"/></svg>Send a message</button>
           </div>
-          <div class="info-card reveal reveal-delay-1">
-            <div class="info-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></div>
-            <div>
-              <h4>Hours</h4>
-              <ul class="hours-list">
-                <li class="closed"><span>Monday</span><span>Closed</span></li>
-                <li><span>Tuesday – Thursday</span><span>5pm – 10pm</span></li>
-                <li><span>Friday – Saturday</span><span>5pm – 11pm</span></li>
-                <li><span>Sunday</span><span>4pm – 9pm</span></li>
-              </ul>
-            </div>
-          </div>
-          <div class="info-card reveal reveal-delay-2">
-            <div class="info-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></div>
-            <div>
-              <h4>Call us</h4>
-              <p><a href="tel:+15035550134">(503) 555-0134</a><br>For same-day reservations</p>
-            </div>
-          </div>
-          <div class="info-card reveal reveal-delay-3">
-            <div class="info-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></div>
-            <div>
-              <h4>Email</h4>
-              <p><a href="mailto:hello@emberandoak.com">hello@emberandoak.com</a><br>events@emberandoak.com (private dining)</p>
-            </div>
-          </div>
-          <div id="map" class="map-frame reveal" role="application" aria-label="Map showing Ember &amp; Oak location"></div>
-        </div>
 
-        <!-- Form column -->
-        <div class="form-card reveal reveal-delay-1">
-          <h2 class="section-title" style="font-size:1.7rem">Send us a message</h2>
-          <p class="muted" style="margin-bottom:26px">Fill out the form and our team will reply as soon as possible.</p>
-
-          <form data-validate data-success="Thanks! Your message has been sent — we'll reply within 24 hours." novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="c-name">Full name <span class="req">*</span></label>
-                <div class="input-wrap"><svg class="icon field-icon" aria-hidden="true"><use href="#i-user"/></svg><input class="form-control" id="c-name" name="name" type="text" data-required data-type="text" placeholder="Jane Doe" autocomplete="name"></div>
-                <p class="error-msg"></p>
+          <!-- Booking -->
+          <div class="ct-panel" id="panel-book" role="tabpanel" aria-labelledby="tab-book">
+            <h2>Reserve your table</h2>
+            <p class="muted ct-panel-sub">Tables for up to 8 online. For bigger groups, use the message tab.</p>
+            <form data-validate data-success="Table requested! We'll text you to confirm within the hour." novalidate>
+              <div class="form-row ct-row-3">
+                <div class="form-group">
+                  <label for="b-date">Date <span class="req">*</span></label>
+                  <div class="input-wrap"><svg class="icon field-icon" aria-hidden="true"><use href="#i-calendar"/></svg><input class="form-control" id="b-date" name="date" type="date" data-required aria-label="Date"></div>
+                  <p class="error-msg"></p>
+                </div>
+                <div class="form-group">
+                  <label for="b-time">Time <span class="req">*</span></label>
+                  <div class="input-wrap"><svg class="icon field-icon" aria-hidden="true"><use href="#i-clock"/></svg><select class="form-control" id="b-time" name="time" data-required aria-label="Time">
+                    <option value="">Select</option>
+                    <option>5:00 pm</option><option>5:30 pm</option><option>6:00 pm</option><option>6:30 pm</option>
+                    <option>7:00 pm</option><option>7:30 pm</option><option>8:00 pm</option><option>8:30 pm</option><option>9:00 pm</option>
+                  </select></div>
+                  <p class="error-msg"></p>
+                </div>
+                <div class="form-group">
+                  <label for="b-guests">Guests</label>
+                  <div class="ct-stepper">
+                    <button type="button" data-step="-1" aria-label="Fewer guests">−</button>
+                    <input id="b-guests" name="guests" type="number" min="1" max="8" value="2" inputmode="numeric">
+                    <button type="button" data-step="1" aria-label="More guests">+</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="b-name">Name <span class="req">*</span></label>
+                  <div class="input-wrap"><svg class="icon field-icon" aria-hidden="true"><use href="#i-user"/></svg><input class="form-control" id="b-name" name="name" type="text" data-required placeholder="Jane Doe" autocomplete="name" aria-label="Name"></div>
+                  <p class="error-msg"></p>
+                </div>
+                <div class="form-group">
+                  <label for="b-phone">Phone <span class="req">*</span></label>
+                  <div class="input-wrap"><svg class="icon field-icon" aria-hidden="true"><use href="#i-phone"/></svg><input class="form-control" id="b-phone" name="phone" type="tel" data-required placeholder="(503) 555-0100" autocomplete="tel" aria-label="Phone"></div>
+                  <p class="error-msg"></p>
+                </div>
               </div>
               <div class="form-group">
-                <label for="c-email">Email <span class="req">*</span></label>
-                <div class="input-wrap"><svg class="icon field-icon" aria-hidden="true"><use href="#i-mail"/></svg><input class="form-control" id="c-email" name="email" type="email" data-required data-type="email" placeholder="jane@example.com" autocomplete="email"></div>
-                <p class="error-msg"></p>
+                <label>Occasion <span class="muted" style="font-weight:400">(optional)</span></label>
+                <div class="ct-chips">
+                  <label><input type="radio" name="occasion" value="none" checked><span>Just dinner</span></label>
+                  <label><input type="radio" name="occasion" value="birthday"><span>Birthday</span></label>
+                  <label><input type="radio" name="occasion" value="anniversary"><span>Anniversary</span></label>
+                  <label><input type="radio" name="occasion" value="business"><span>Business</span></label>
+                </div>
               </div>
-            </div>
-            <div class="form-row">
               <div class="form-group">
-                <label for="c-phone">Phone</label>
-                <div class="input-wrap"><svg class="icon field-icon" aria-hidden="true"><use href="#i-phone"/></svg><input class="form-control" id="c-phone" name="phone" type="tel" placeholder="(503) 555-0100" autocomplete="tel"></div>
-                <p class="error-msg"></p>
+                <label for="b-notes">Notes for the kitchen</label>
+                <textarea class="form-control" id="b-notes" name="notes" rows="3" placeholder="Allergies, high chair, a table by the hearth…"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Request table <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+              <p class="form-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> No card needed. Free cancellation anytime.</p>
+            </form>
+          </div>
+
+          <!-- Message -->
+          <div class="ct-panel" id="panel-msg" role="tabpanel" aria-labelledby="tab-msg" hidden>
+            <h2>Send us a message</h2>
+            <p class="muted ct-panel-sub">Questions, feedback, events or press. We reply within 24 hours.</p>
+            <form data-validate data-success="Thanks! Your message has been sent. We'll reply within 24 hours." novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="c-name">Full name <span class="req">*</span></label>
+                  <div class="input-wrap"><svg class="icon field-icon" aria-hidden="true"><use href="#i-user"/></svg><input class="form-control" id="c-name" name="name" type="text" data-required placeholder="Jane Doe" autocomplete="name" aria-label="Full name"></div>
+                  <p class="error-msg"></p>
+                </div>
+                <div class="form-group">
+                  <label for="c-email">Email <span class="req">*</span></label>
+                  <div class="input-wrap"><svg class="icon field-icon" aria-hidden="true"><use href="#i-mail"/></svg><input class="form-control" id="c-email" name="email" type="email" data-required data-type="email" placeholder="jane@example.com" autocomplete="email" aria-label="Email"></div>
+                  <p class="error-msg"></p>
+                </div>
               </div>
               <div class="form-group">
                 <label for="c-topic">Topic</label>
                 <div class="input-wrap"><svg class="icon field-icon" aria-hidden="true"><use href="#i-tag"/></svg><select class="form-control" id="c-topic" name="topic">
                   <option value="">Select a topic…</option>
-                  <option>Reservation</option>
                   <option>Private event / catering</option>
-                  <option>Menu question</option>
+                  <option>Large group (9+)</option>
+                  <option>Menu or allergy question</option>
                   <option>Feedback</option>
+                  <option>Press &amp; partnerships</option>
                   <option>Other</option>
                 </select></div>
-                <p class="error-msg"></p>
               </div>
+              <div class="form-group">
+                <label for="c-msg">Message <span class="req">*</span></label>
+                <textarea class="form-control" id="c-msg" name="message" data-required placeholder="Tell us how we can help…" rows="5" maxlength="500" aria-label="Message"></textarea>
+                <p class="error-msg"></p>
+                <p class="char-count"><b id="charCount">0</b> / 500</p>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Send message <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+              <p class="form-note"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> Need an answer fast? WhatsApp us.</p>
+            </form>
+          </div>
+        </div>
+
+        <!-- Visit card -->
+        <aside class="ct-visit reveal reveal-delay-1">
+          <div class="ct-map-wrap">
+            <div id="map" class="ct-map" role="application" aria-label="Map showing Ember &amp; Oak location">
+              <div class="ct-map-fallback"><svg class="icon"><use href="#i-pin"/></svg><span>128 Hearth Lane, Portland</span></div>
             </div>
-            <div class="form-group">
-              <label for="c-msg">Message <span class="req">*</span></label>
-              <textarea class="form-control" id="c-msg" name="message" data-required placeholder="Tell us how we can help…" rows="5" maxlength="500"></textarea>
-              <p class="error-msg"></p>
-              <p class="char-count"><b id="charCount">0</b> / 500</p>
+            <a class="ct-dir-btn" href="https://www.google.com/maps/search/?api=1&amp;query=128+Hearth+Lane+Portland+OR" target="_blank" rel="noopener"><svg class="icon"><use href="#i-nav"/></svg>Get directions</a>
+          </div>
+          <div class="ct-visit-body">
+            <h3>Visit us</h3>
+            <p class="ct-address"><svg class="icon"><use href="#i-pin"/></svg>128 Hearth Lane, Portland, OR 97209</p>
+            <p class="ct-address"><svg class="icon"><use href="#i-zap"/></svg>Street parking + bike racks out front</p>
+            <h4>Opening hours</h4>
+            <ul class="ct-hours" id="hoursList">
+              <li data-days="1"><span>Monday</span><span>Closed</span></li>
+              <li data-days="2,3,4"><span>Tue – Thu</span><span>5pm – 10pm</span></li>
+              <li data-days="5,6"><span>Fri – Sat</span><span>5pm – 11pm</span></li>
+              <li data-days="0"><span>Sunday</span><span>4pm – 9pm</span></li>
+            </ul>
+            <div class="ct-mini">
+              <a href="tel:+15035550134"><svg class="icon"><use href="#i-phone"/></svg>(503) 555-0134</a>
+              <a href="mailto:events@emberandoak.com"><svg class="icon"><use href="#i-gift"/></svg>events@emberandoak.com</a>
             </div>
-            <button type="submit" class="btn btn-primary btn-block">Send Message →</button>
-            <p class="form-note"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> We usually reply within 24 hours — faster on WhatsApp.</p>
-          </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= Private events ================= -->
+    <section class="section" style="padding-top:0">
+      <div class="container reveal">
+        <div class="ct-events">
+          <div class="ct-events-text">
+            <span class="section-tag">Private dining</span>
+            <h2>Hosting something special?</h2>
+            <p>Our hearth room seats up to 24 for birthdays, rehearsal dinners and team nights. Set menus start at $65 a guest, and we handle everything from flowers to the playlist.</p>
+            <div class="ct-events-actions">
+              <a class="btn btn-light" href="mailto:events@emberandoak.com">Email our events team</a>
+              <button class="btn btn-outline-light" type="button" id="eventsTabBtn">Send an enquiry</button>
+            </div>
+          </div>
+          <ul class="ct-events-facts">
+            <li><strong>24</strong><span>Guests seated</span></li>
+            <li><strong>$65</strong><span>Set menu from</span></li>
+            <li><strong>48h</strong><span>Proposal turnaround</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="section-tag">Before you come</span>
+          <h2 class="section-title">Quick answers</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item reveal"><summary>Do you take walk-ins?</summary><p>Yes. The bar and terrace are always walk-in, and we hold a few dining tables each night. Weekends fill up fast, so booking ahead is safest.</p></details>
+          <details class="faq-item reveal"><summary>How long do you hold a reservation?</summary><p>We hold tables for 15 minutes. Running late? Call or WhatsApp and we'll do our best.</p></details>
+          <details class="faq-item reveal"><summary>Can you handle allergies?</summary><p>Absolutely. Add them in the notes when you book and tell your server. Most dishes can be made gluten-free or dairy-free.</p></details>
+          <details class="faq-item reveal"><summary>Is there a dress code?</summary><p>No dress code. Come as you are.</p></details>
         </div>
       </div>
     </section>

@@ -556,6 +556,7 @@
   // Downtown Portland — replace with real restaurant coordinates when known
   var LAT = 45.5231, LNG = -122.6765;
 
+  el.innerHTML = "";
   var map = L.map(el, {
     scrollWheelZoom: false,
     attributionControl: true
@@ -621,4 +622,85 @@
   var cc = document.getElementById("charCount");
   if (!ta || !cc) return;
   ta.addEventListener("input", function () { cc.textContent = ta.value.length; });
+})();
+
+/* ---------- Contact page: tabs, open status, today, guests, date ---------- */
+(function () {
+  var tabs = document.querySelectorAll(".ct-tab");
+  if (tabs.length) {
+    function show(id) {
+      tabs.forEach(function (t) {
+        var on = t.getAttribute("aria-controls") === id;
+        t.classList.toggle("active", on);
+        t.setAttribute("aria-selected", String(on));
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+    }
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () { show(t.getAttribute("aria-controls")); });
+    });
+    var ev = document.getElementById("eventsTabBtn");
+    if (ev) ev.addEventListener("click", function () {
+      show("panel-msg");
+      var topic = document.getElementById("c-topic");
+      if (topic) topic.value = "Private event / catering";
+      document.querySelector(".ct-form").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    if (location.hash === "#message") show("panel-msg");
+  }
+
+  /* Open / closed status in the restaurant's own time zone (Portland) */
+  var status = document.getElementById("openStatus");
+  var hoursList = document.getElementById("hoursList");
+  var HOURS = { 0: [16, 21], 1: null, 2: [17, 22], 3: [17, 22], 4: [17, 22], 5: [17, 23], 6: [17, 23] };
+  function fmt(h) { return (h > 12 ? h - 12 : h) + (h >= 12 ? "pm" : "am"); }
+  var now;
+  try {
+    var p = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", weekday: "short", hour: "numeric", minute: "numeric", hour12: false }).formatToParts(new Date());
+    var get = function (t) { return (p.find(function (x) { return x.type === t; }) || {}).value; };
+    var dayIdx = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday"));
+    now = { day: dayIdx, hour: (parseInt(get("hour"), 10) % 24) + parseInt(get("minute"), 10) / 60 };
+  } catch (e) { var d = new Date(); now = { day: d.getDay(), hour: d.getHours() + d.getMinutes() / 60 }; }
+
+  if (hoursList) {
+    hoursList.querySelectorAll("li").forEach(function (li) {
+      if (li.getAttribute("data-days").split(",").indexOf(String(now.day)) !== -1) li.classList.add("today");
+    });
+  }
+  if (status) {
+    var today = HOURS[now.day];
+    var txt, cls;
+    if (today && now.hour >= today[0] && now.hour < today[1]) {
+      cls = "open"; txt = "<b>Open now</b><span>· until " + fmt(today[1]) + "</span>";
+    } else {
+      cls = "closed";
+      if (today && now.hour < today[0]) { txt = "<b>Closed now</b><span>· opens today at " + fmt(today[0]) + "</span>"; }
+      else {
+        var n = 1, next;
+        while (n < 8 && !(next = HOURS[(now.day + n) % 7])) n++;
+        var names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        txt = "<b>Closed now</b><span>· opens " + (n === 1 ? "tomorrow" : names[(now.day + n) % 7]) + " at " + fmt(next[0]) + "</span>";
+      }
+    }
+    status.classList.add(cls);
+    status.innerHTML = "<i></i>" + txt;
+  }
+
+  /* Guests stepper */
+  document.querySelectorAll(".ct-stepper").forEach(function (st) {
+    var input = st.querySelector("input");
+    st.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var v = (parseInt(input.value, 10) || 1) + parseInt(b.getAttribute("data-step"), 10);
+        input.value = Math.max(+input.min || 1, Math.min(+input.max || 8, v));
+      });
+    });
+  });
+
+  /* Booking date: no past dates, default to today */
+  var date = document.getElementById("b-date");
+  if (date) {
+    var t = new Date(), iso = new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    date.min = iso;
+  }
 })();
