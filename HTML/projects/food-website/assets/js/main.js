@@ -11,7 +11,9 @@
     heartFill: '<svg class="icon" aria-hidden="true"><use href="#i-heart-fill"/></svg>',
     search: '<svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>',
     x: '<svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>',
-    arrowUp: '<svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>'
+    arrowUp: '<svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>',
+    sun: '<svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>',
+    moon: '<svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>'
   };
   var ICON = window.EO_ICON;
 
@@ -412,4 +414,26 @@
 
   // Reveal fix: Leaflet needs a repaint after scroll-reveal animation
   setTimeout(function () { map.invalidateSize(); }, 400);
+})();
+
+/* ---------- Dark / light theme toggle ---------- */
+(function () {
+  var btn = document.getElementById("themeToggle");
+  var root = document.documentElement;
+  if (!btn) return;
+
+  function isDark() { return root.getAttribute("data-theme") === "dark"; }
+  function paint() { btn.innerHTML = isDark() ? EO_ICON.sun : EO_ICON.moon; }
+  paint();
+
+  btn.addEventListener("click", function () {
+    var dark = !isDark();
+    if (dark) root.setAttribute("data-theme", "dark");
+    else root.removeAttribute("data-theme");
+    try { localStorage.setItem("eo-theme", dark ? "dark" : "light"); } catch (e) {}
+    paint();
+    if (typeof L !== "undefined" && document.getElementById("map")) {
+      setTimeout(function () { document.getElementById("map") && window.dispatchEvent(new Event("resize")); }, 60);
+    }
+  });
 })();
