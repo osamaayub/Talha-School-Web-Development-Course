@@ -1462,3 +1462,12 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   .cart-line { display: none; }
   .cart-remove { grid-column: 3; }
 }
+
+/* ---------- Navbar fit at tablet widths ---------- */
+html { overflow-x: clip; }
+@media (max-width: 1024px) {
+  .navbar { gap: 14px; }
+  .theme-label { display: none; }
+  .theme-toggle { padding: 0; }
+  .nav-actions .btn-primary { display: none; }
+}
