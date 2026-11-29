@@ -3,6 +3,18 @@
 (function () {
   "use strict";
 
+  /* Shared inline SVG icons (sprite is embedded in each page) */
+  window.EO_ICON = {
+    eye: '<svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>',
+    eyeOff: '<svg class="icon" aria-hidden="true"><use href="#i-eye-off"/></svg>',
+    heart: '<svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>',
+    heartFill: '<svg class="icon" aria-hidden="true"><use href="#i-heart-fill"/></svg>',
+    search: '<svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>',
+    x: '<svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>',
+    arrowUp: '<svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>'
+  };
+  var ICON = window.EO_ICON;
+
   /* ---------- Sticky header state ---------- */
   var header = document.querySelector(".site-header");
   function onScroll() {
@@ -159,7 +171,7 @@
   document.querySelectorAll(".dish-fav").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var liked = btn.classList.toggle("liked");
-      btn.textContent = liked ? "♥" : "🤍";
+      btn.innerHTML = liked ? ICON.heartFill : ICON.heart;
       toast(liked ? "Added to favorites" : "Removed from favorites", liked ? "success" : "success");
     });
   });
@@ -184,7 +196,7 @@
       var input = btn.parentElement.querySelector("input");
       var show = input.type === "password";
       input.type = show ? "text" : "password";
-      btn.textContent = show ? "🙈" : "👁";
+      btn.innerHTML = show ? ICON.eyeOff : ICON.eye;
       btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
     });
   });
@@ -320,7 +332,7 @@
   var btn = document.createElement("button");
   btn.className = "to-top";
   btn.setAttribute("aria-label", "Back to top");
-  btn.textContent = "↑";
+  btn.innerHTML = EO_ICON.arrowUp;
   document.body.appendChild(btn);
   btn.addEventListener("click", function () {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -347,7 +359,7 @@
 
   function setOpen(open) {
     navSearch.classList.toggle("open", open);
-    toggle.textContent = open ? "✕" : "🔍";
+    toggle.innerHTML = open ? EO_ICON.x : EO_ICON.search;
     toggle.setAttribute("aria-expanded", String(open));
     if (open && input) input.focus();
   }

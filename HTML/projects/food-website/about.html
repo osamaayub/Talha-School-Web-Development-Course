@@ -13,10 +13,42 @@
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+<symbol id="i-heart-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-facebook" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></symbol>
+<symbol id="i-twitter" viewBox="0 0 24 24"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+<symbol id="i-youtube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
+<symbol id="i-chef" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M17.05 20.28c-.98.95-2.05.86-3.08.38-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.38C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.4-4.15.29 2.58-2.34 4.5-3.4 4.15z"/></symbol>
+<symbol id="i-wine" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8"/><path d="M7 10h10"/><path d="M12 15v7"/><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"/></symbol>
+</defs></svg>
+
+
   <header class="site-header">
     <div class="container navbar">
       <a href="index.html" class="logo" aria-label="Ember & Oak home">
-        <span class="logo-mark">🔥</span>
+        <span class="logo-mark"><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg></span>
         <span>Ember <em>&amp;</em> Oak</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
@@ -29,12 +61,12 @@
         <div class="nav-search" id="navSearch">
           <form class="search-form" action="menu.html" method="get" role="search">
             <input type="search" name="q" placeholder="Search dishes…" aria-label="Search dishes" autocomplete="off">
-            <button type="submit" class="search-go" aria-label="Search">→</button>
+            <button type="submit" class="search-go" aria-label="Search"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
           </form>
-          <button class="icon-btn search-toggle" aria-label="Search" aria-expanded="false">🔍</button>
+          <button class="icon-btn search-toggle" aria-label="Search" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
         </div>
         <button class="icon-btn" aria-label="Cart">
-          🛒<span class="cart-badge hidden" id="cartCount">0</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg><span class="cart-badge hidden" id="cartCount">0</span>
         </button>
         <a href="contact.html" class="btn btn-primary btn-sm">Reserve</a>
         <a href="login.html" class="btn btn-dark btn-sm">Sign In</a>
@@ -48,7 +80,7 @@
   <nav class="mobile-menu" aria-label="Mobile">
     <form class="mobile-search" action="menu.html" method="get" role="search">
       <input type="search" name="q" placeholder="Search the menu…" aria-label="Search dishes" autocomplete="off">
-      <button type="submit" aria-label="Search">🔍</button>
+      <button type="submit" aria-label="Search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
     </form>
     <a href="index.html">Home</a>
     <a href="menu.html">Menu</a>
@@ -70,7 +102,7 @@
     <!-- Story -->
     <section class="section" style="padding-top:0">
       <div class="container story-grid">
-        <div class="story-visual reveal" aria-hidden="true">🔥</div>
+        <div class="story-visual reveal" aria-hidden="true"><svg class="icon story-flame" aria-hidden="true"><use href="#i-flame"/></svg></div>
         <div class="reveal reveal-delay-1">
           <h2 class="section-title" style="font-size:clamp(1.7rem,3.5vw,2.4rem)">It started with a grill and a dream</h2>
           <p class="lead" style="margin-bottom:16px">In 2013, Chef Elena Marsh fired up a secondhand oak grill in her backyard and started cooking for friends. Word spread. Within a year she'd outgrown the yard.</p>
@@ -94,17 +126,17 @@
         </div>
         <div class="grid grid-3">
           <div class="value-card reveal">
-            <div class="value-icon">🌾</div>
+            <div class="value-icon"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></div>
             <h3>Local first</h3>
             <p>We buy whole animals, seasonal produce and heritage grains from farms we can visit and name. If it's not local and in season, it's not on the menu.</p>
           </div>
           <div class="value-card reveal reveal-delay-1">
-            <div class="value-icon">🔥</div>
+            <div class="value-icon"><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg></div>
             <h3>Fire is our edge</h3>
             <p>Every dish touches oak fire — from the char on your steak to the smoke in your cocktail. We let the flame do the talking instead of hiding behind sauces.</p>
           </div>
           <div class="value-card reveal reveal-delay-2">
-            <div class="value-icon">🤝</div>
+            <div class="value-icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></div>
             <h3>Hospitality always</h3>
             <p>Great food is only half the meal. Our team is trained to make every guest feel like a regular — whether it's their first visit or their fiftieth.</p>
           </div>
@@ -122,28 +154,28 @@
         </div>
         <div class="grid grid-4">
           <div class="dish-card reveal" style="text-align:center; padding-bottom:28px">
-            <div class="dish-media" style="background:linear-gradient(140deg,#fed7aa,#fdba74); font-size:64px">👩‍🍳</div>
+            <div class="dish-media" style="background:linear-gradient(140deg,#fed7aa,#fdba74); font-size:64px"><svg class="icon team-icon" aria-hidden="true"><use href="#i-chef"/></svg></div>
             <div class="dish-body">
               <h3 style="font-size:1.1rem">Elena Marsh</h3>
               <p class="dish-desc" style="margin-bottom:0">Founder &amp; Head Chef</p>
             </div>
           </div>
           <div class="dish-card reveal reveal-delay-1" style="text-align:center; padding-bottom:28px">
-            <div class="dish-media" style="background:linear-gradient(140deg,#ddd6fe,#c4b5fd); font-size:64px">🧑‍🍳</div>
+            <div class="dish-media" style="background:linear-gradient(140deg,#ddd6fe,#c4b5fd); font-size:64px"><svg class="icon team-icon" aria-hidden="true"><use href="#i-chef"/></svg></div>
             <div class="dish-body">
               <h3 style="font-size:1.1rem">Marcus Chen</h3>
               <p class="dish-desc" style="margin-bottom:0">Fire &amp; Smoke Specialist</p>
             </div>
           </div>
           <div class="dish-card reveal reveal-delay-2" style="text-align:center; padding-bottom:28px">
-            <div class="dish-media" style="background:linear-gradient(140deg,#bbf7d0,#86efac); font-size:64px">👩‍🍳</div>
+            <div class="dish-media" style="background:linear-gradient(140deg,#bbf7d0,#86efac); font-size:64px"><svg class="icon team-icon" aria-hidden="true"><use href="#i-chef"/></svg></div>
             <div class="dish-body">
               <h3 style="font-size:1.1rem">Sofia Reyes</h3>
               <p class="dish-desc" style="margin-bottom:0">Pastry &amp; Bakery Lead</p>
             </div>
           </div>
           <div class="dish-card reveal reveal-delay-3" style="text-align:center; padding-bottom:28px">
-            <div class="dish-media" style="background:linear-gradient(140deg,#fecdd3,#fda4af); font-size:64px">🧑‍🍳</div>
+            <div class="dish-media" style="background:linear-gradient(140deg,#fecdd3,#fda4af); font-size:64px"><svg class="icon team-icon" aria-hidden="true"><use href="#i-chef"/></svg></div>
             <div class="dish-body">
               <h3 style="font-size:1.1rem">James Okafor</h3>
               <p class="dish-desc" style="margin-bottom:0">Bar &amp; Beverage Director</p>
@@ -189,15 +221,15 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="index.html" class="logo" style="color:#fff">
-            <span class="logo-mark">🔥</span>
+            <span class="logo-mark"><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg></span>
             <span>Ember <em>&amp;</em> Oak</span>
           </a>
           <p>Wood-fired kitchen serving seasonal plates, craft cocktails and warm hospitality since 2013.</p>
           <div class="social-icons">
-            <a href="#" aria-label="Instagram">📷</a>
-            <a href="#" aria-label="Facebook">👍</a>
-            <a href="#" aria-label="X / Twitter">𝕏</a>
-            <a href="#" aria-label="YouTube">▶️</a>
+            <a href="#" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+            <a href="#" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></a>
+            <a href="#" aria-label="X / Twitter"><svg class="icon" aria-hidden="true"><use href="#i-twitter"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg></a>
           </div>
         </div>
         <div class="footer-col">
@@ -221,10 +253,10 @@
         <div class="footer-col">
           <h4>Visit Us</h4>
           <ul class="footer-contact">
-            <li><span>📍</span> 128 Hearth Lane, Portland, OR</li>
-            <li><span>🕐</span> Tue–Sun · 5pm – 11pm</li>
-            <li><span>📞</span> <a href="tel:+15035550134">(503) 555-0134</a></li>
-            <li><span>✉️</span> <a href="mailto:hello@emberandoak.com">hello@emberandoak.com</a></li>
+            <li><span><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span> 128 Hearth Lane, Portland, OR</li>
+            <li><span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span> Tue–Sun · 5pm – 11pm</li>
+            <li><span><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span> <a href="tel:+15035550134">(503) 555-0134</a></li>
+            <li><span><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span> <a href="mailto:hello@emberandoak.com">hello@emberandoak.com</a></li>
           </ul>
         </div>
       </div>
