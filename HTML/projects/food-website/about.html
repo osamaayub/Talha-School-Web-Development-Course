@@ -107,108 +107,179 @@
   </nav>
 
   <main>
-    <section class="page-hero">
-      <div class="container">
-        <span class="section-tag" style="margin-inline:auto">About us</span>
-        <h1>Our story &amp; our fire</h1>
-        <p>One grill, a stubborn belief in honest food, and a neighborhood that showed up.</p>
-      </div>
-    </section>
-
-    <!-- Story -->
-    <section class="section" style="padding-top:0">
-      <div class="container story-grid">
-        <div class="story-visual reveal" aria-hidden="true"><svg class="icon story-flame" aria-hidden="true"><use href="#i-flame"/></svg></div>
-        <div class="reveal reveal-delay-1">
-          <h2 class="section-title" style="font-size:clamp(1.7rem,3.5vw,2.4rem)">It started with a grill and a dream</h2>
-          <p class="lead" style="margin-bottom:16px">In 2013, Chef Elena Marsh fired up a secondhand oak grill in her backyard and started cooking for friends. Word spread. Within a year she'd outgrown the yard.</p>
-          <p class="muted" style="margin-bottom:16px">Today Ember &amp; Oak is a full restaurant — but the philosophy hasn't changed. Whole animals from farms within 60 miles. Bread baked at dawn. Nothing on the menu that the fire can't improve.</p>
-          <p class="muted" style="margin-bottom:28px">"Fire is the oldest cooking tool we have," Elena says. "It teaches you patience. It rewards attention. Everything else is decoration."</p>
-          <div class="hero-stats">
-            <div class="stat"><strong>13</strong><span>Years in business</span></div>
-            <div class="stat"><strong>60</strong><span>Miles avg. ingredient radius</span></div>
-            <div class="stat"><strong>0</strong><span>Freezers in the kitchen</span></div>
+    <!-- ================= Hero ================= -->
+    <section class="ab-hero">
+      <div class="container ab-hero-grid">
+        <div class="reveal">
+          <span class="section-tag">About us · Est. 2013</span>
+          <h1>Good food needs <span class="accent-word">fire</span>, patience and honest ingredients.</h1>
+          <p class="lead">Ember &amp; Oak started with one secondhand grill in a Portland backyard. Thirteen years later the fire is bigger, but the idea is the same: cook simply, source close, and treat every guest like a regular.</p>
+          <div class="hero-actions">
+            <a href="#story" class="btn btn-primary">Read our story</a>
+            <a href="menu.html" class="btn btn-outline">See the menu</a>
           </div>
+        </div>
+        <div class="ab-hearth reveal reveal-delay-1" aria-hidden="true">
+          <div class="ab-embers"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <svg class="icon ab-hearth-flame"><use href="#i-flame"/></svg>
+          <div class="ab-hearth-badge"><strong>2013</strong><span>First fire lit</span></div>
+          <blockquote class="ab-hearth-quote">"Fire teaches you patience. Everything else is decoration."<span>Elena Marsh, Founder</span></blockquote>
         </div>
       </div>
     </section>
 
-    <!-- Values -->
-    <section class="section section-alt">
+    <!-- ================= Stats strip ================= -->
+    <section class="container reveal">
+      <div class="ab-stats">
+        <div><strong>13</strong><span>Years cooking over oak</span></div>
+        <div><strong>60 mi</strong><span>Average ingredient radius</span></div>
+        <div><strong>12</strong><span>Partner farms</span></div>
+        <div><strong>0</strong><span>Freezers in the kitchen</span></div>
+      </div>
+    </section>
+
+    <!-- ================= Story + timeline ================= -->
+    <section class="section" id="story">
+      <div class="container ab-story">
+        <div class="ab-story-text reveal">
+          <span class="section-tag">Our story</span>
+          <h2 class="section-title">From a backyard grill to a neighborhood hearth</h2>
+          <p class="ab-dropcap">Back in 2013, Chef Elena Marsh fired up a secondhand oak grill in her backyard and started cooking for friends on Sunday nights. Friends brought friends. Within a year there was a waiting list for a yard with twelve folding chairs.</p>
+          <p class="muted">Today Ember &amp; Oak is a full restaurant on Hearth Lane, but the rules haven't changed. Whole animals from farms we can drive to. Bread baked at dawn. Nothing on the menu that the fire can't make better.</p>
+          <blockquote class="ab-pull">"We never set out to open a restaurant. We just kept the fire going and people kept showing up."<cite>Elena Marsh</cite></blockquote>
+        </div>
+        <ol class="ab-timeline reveal reveal-delay-1">
+          <li><span class="ab-year">2013</span><h3>The backyard grill</h3><p>Sunday dinners for friends on a $90 secondhand oak grill.</p></li>
+          <li><span class="ab-year">2014</span><h3>Pop-ups and a waiting list</h3><p>Monthly pop-ups at the farmers market sell out in hours.</p></li>
+          <li><span class="ab-year">2016</span><h3>Doors open on Hearth Lane</h3><p>A 40-seat dining room built around one custom oak hearth.</p></li>
+          <li><span class="ab-year">2019</span><h3>The smoke bar</h3><p>James joins and the cocktail list gets its own fire.</p></li>
+          <li><span class="ab-year">2026</span><h3>Still cooking with fire</h3><p>12 partner farms, 40+ seasonal dishes and the same grill on the wall.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= Process ================= -->
+    <section class="ab-process">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="section-tag">Farm to fire</span>
+          <h2 class="section-title">How a plate gets to your table</h2>
+          <p class="section-sub">No shortcuts, no freezers. Every dish takes the same four steps.</p>
+        </div>
+        <div class="ab-steps">
+          <div class="ab-step reveal"><span class="ab-step-num">01</span><svg class="icon"><use href="#i-leaf"/></svg><h3>Source</h3><p>We buy whole animals and seasonal produce from farms within 60 miles.</p></div>
+          <div class="ab-step reveal reveal-delay-1"><span class="ab-step-num">02</span><svg class="icon"><use href="#i-chef"/></svg><h3>Prepare</h3><p>Butchery, curing and bread happen in house, every morning.</p></div>
+          <div class="ab-step reveal reveal-delay-2"><span class="ab-step-num">03</span><svg class="icon"><use href="#i-flame"/></svg><h3>Fire</h3><p>Everything meets seasoned Oregon oak, from steaks to desserts.</p></div>
+          <div class="ab-step reveal reveal-delay-3"><span class="ab-step-num">04</span><svg class="icon"><use href="#i-heart"/></svg><h3>Serve</h3><p>Plated simply and brought to you while it's still crackling.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Values ================= -->
+    <section class="section">
       <div class="container">
         <div class="section-head center reveal">
           <span class="section-tag">What we believe</span>
           <h2 class="section-title">Three principles, no exceptions</h2>
         </div>
         <div class="grid grid-3">
-          <div class="value-card reveal">
+          <div class="value-card ab-value reveal">
+            <span class="ab-value-num">01</span>
             <div class="value-icon"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></div>
             <h3>Local first</h3>
-            <p>We buy whole animals, seasonal produce and heritage grains from farms we can visit and name. If it's not local and in season, it's not on the menu.</p>
+            <p>Whole animals, seasonal produce and heritage grains from farms we can visit and name. If it isn't local and in season, it isn't on the menu.</p>
           </div>
-          <div class="value-card reveal reveal-delay-1">
+          <div class="value-card ab-value reveal reveal-delay-1">
+            <span class="ab-value-num">02</span>
             <div class="value-icon"><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg></div>
             <h3>Fire is our edge</h3>
-            <p>Every dish touches oak fire — from the char on your steak to the smoke in your cocktail. We let the flame do the talking instead of hiding behind sauces.</p>
+            <p>Every dish touches oak fire, from the char on your steak to the smoke in your cocktail. We let the flame do the talking instead of hiding behind sauces.</p>
           </div>
-          <div class="value-card reveal reveal-delay-2">
+          <div class="value-card ab-value reveal reveal-delay-2">
+            <span class="ab-value-num">03</span>
             <div class="value-icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></div>
             <h3>Hospitality always</h3>
-            <p>Great food is only half the meal. Our team is trained to make every guest feel like a regular — whether it's their first visit or their fiftieth.</p>
+            <p>Great food is only half the meal. Our team makes every guest feel like a regular, whether it's their first visit or their fiftieth.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Team -->
-    <section class="section">
+    <!-- ================= Team ================= -->
+    <section class="section section-alt">
       <div class="container">
         <div class="section-head center reveal">
           <span class="section-tag">Meet the team</span>
           <h2 class="section-title">The people behind the pass</h2>
-          <p class="section-sub">A small crew with big standards — here's who keeps the fire lit.</p>
+          <p class="section-sub">A small crew with big standards. Here's who keeps the fire lit.</p>
         </div>
         <div class="grid grid-4">
-          <div class="dish-card reveal" style="text-align:center; padding-bottom:28px">
-            <div class="dish-media" style="background:linear-gradient(140deg,#fed7aa,#fdba74); font-size:64px"><svg class="icon team-icon" aria-hidden="true"><use href="#i-chef"/></svg></div>
-            <div class="dish-body">
-              <h3 style="font-size:1.1rem">Elena Marsh</h3>
-              <p class="dish-desc" style="margin-bottom:0">Founder &amp; Head Chef</p>
-            </div>
-          </div>
-          <div class="dish-card reveal reveal-delay-1" style="text-align:center; padding-bottom:28px">
-            <div class="dish-media" style="background:linear-gradient(140deg,#ddd6fe,#c4b5fd); font-size:64px"><svg class="icon team-icon" aria-hidden="true"><use href="#i-chef"/></svg></div>
-            <div class="dish-body">
-              <h3 style="font-size:1.1rem">Marcus Chen</h3>
-              <p class="dish-desc" style="margin-bottom:0">Fire &amp; Smoke Specialist</p>
-            </div>
-          </div>
-          <div class="dish-card reveal reveal-delay-2" style="text-align:center; padding-bottom:28px">
-            <div class="dish-media" style="background:linear-gradient(140deg,#bbf7d0,#86efac); font-size:64px"><svg class="icon team-icon" aria-hidden="true"><use href="#i-chef"/></svg></div>
-            <div class="dish-body">
-              <h3 style="font-size:1.1rem">Sofia Reyes</h3>
-              <p class="dish-desc" style="margin-bottom:0">Pastry &amp; Bakery Lead</p>
-            </div>
-          </div>
-          <div class="dish-card reveal reveal-delay-3" style="text-align:center; padding-bottom:28px">
-            <div class="dish-media" style="background:linear-gradient(140deg,#fecdd3,#fda4af); font-size:64px"><svg class="icon team-icon" aria-hidden="true"><use href="#i-chef"/></svg></div>
-            <div class="dish-body">
-              <h3 style="font-size:1.1rem">James Okafor</h3>
-              <p class="dish-desc" style="margin-bottom:0">Bar &amp; Beverage Director</p>
-            </div>
-          </div>
+          <article class="ab-member reveal">
+            <div class="ab-avatar" style="--g1:#fdba74;--g2:#ea580c">EM</div>
+            <h3>Elena Marsh</h3>
+            <p class="ab-role">Founder &amp; Head Chef</p>
+            <p class="ab-bio">Lit the first fire in 2013. Still tends the hearth most nights.</p>
+            <span class="ab-fact"><svg class="icon"><use href="#i-star"/></svg>Signature: Tomahawk</span>
+          </article>
+          <article class="ab-member reveal reveal-delay-1">
+            <div class="ab-avatar" style="--g1:#c4b5fd;--g2:#7c3aed">MC</div>
+            <h3>Marcus Chen</h3>
+            <p class="ab-role">Fire &amp; Smoke Specialist</p>
+            <p class="ab-bio">Builds every fire and knows each log by its crackle.</p>
+            <span class="ab-fact"><svg class="icon"><use href="#i-flame"/></svg>14-hour brisket</span>
+          </article>
+          <article class="ab-member reveal reveal-delay-2">
+            <div class="ab-avatar" style="--g1:#86efac;--g2:#16a34a">SR</div>
+            <h3>Sofia Reyes</h3>
+            <p class="ab-role">Pastry &amp; Bakery Lead</p>
+            <p class="ab-bio">In at 4am so the sourdough is warm when you sit down.</p>
+            <span class="ab-fact"><svg class="icon"><use href="#i-heart"/></svg>Burnt Basque cheesecake</span>
+          </article>
+          <article class="ab-member reveal reveal-delay-3">
+            <div class="ab-avatar" style="--g1:#fda4af;--g2:#e11d48">JO</div>
+            <h3>James Okafor</h3>
+            <p class="ab-role">Bar &amp; Beverage Director</p>
+            <p class="ab-bio">Smokes the bourbon, picks the natural wines, pours with a grin.</p>
+            <span class="ab-fact"><svg class="icon"><use href="#i-wine"/></svg>Smoked Old Fashioned</span>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="section section-alt">
-      <div class="container reveal" style="text-align:center">
-        <h2 class="section-title">Come taste the difference fire makes</h2>
-        <p class="section-sub" style="margin:0 auto 32px">Book a table or order ahead — we'd love to meet you.</p>
-        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
-          <a href="contact.html" class="btn btn-primary">Book a Table</a>
-          <a href="menu.html" class="btn btn-dark">See the Menu</a>
+    <!-- ================= Farms ================= -->
+    <section class="section ab-farms-wrap">
+      <div class="container reveal">
+        <div class="ab-farms">
+          <div>
+            <span class="section-tag">Our partners</span>
+            <h2 class="section-title">The farms we cook with</h2>
+            <p class="section-sub">We know these growers by name, and most of them eat here too.</p>
+          </div>
+          <ul class="ab-farm-list">
+            <li><svg class="icon"><use href="#i-pin"/></svg>Willamette Valley Beef</li>
+            <li><svg class="icon"><use href="#i-pin"/></svg>Cedar Hollow Farm</li>
+            <li><svg class="icon"><use href="#i-pin"/></svg>Sauvie Island Organics</li>
+            <li><svg class="icon"><use href="#i-pin"/></svg>Hood River Orchards</li>
+            <li><svg class="icon"><use href="#i-pin"/></svg>Pacific Catch Co.</li>
+            <li><svg class="icon"><use href="#i-pin"/></svg>Tillamook Creamery</li>
+            <li><svg class="icon"><use href="#i-pin"/></svg>Oak Ridge Mill</li>
+            <li><svg class="icon"><use href="#i-pin"/></svg>+ 5 more</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="section" style="padding-top:0">
+      <div class="container reveal">
+        <div class="cta-band">
+          <svg class="cta-wm" aria-hidden="true"><use href="#i-flame"/></svg>
+          <h2>Come taste the difference fire makes</h2>
+          <p>Book a table or order ahead. We'd love to cook for you.</p>
+          <div class="cta-actions">
+            <a href="contact.html" class="btn btn-light">Book a Table</a>
+            <a href="menu.html" class="btn btn-outline-light">See the Menu</a>
+          </div>
         </div>
       </div>
     </section>
