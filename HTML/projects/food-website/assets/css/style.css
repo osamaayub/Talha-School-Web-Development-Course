@@ -995,24 +995,24 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
    SVG icon system + visual polish
    ============================================================ */
 .icon {
-  width: 1.15em; height: 1.15em;
+  width: 1em; height: 1em;
   flex-shrink: 0;
   display: inline-block;
   vertical-align: -.18em;
 }
-.logo-mark .icon { width: 22px; height: 22px; }
-.icon-btn .icon, .search-toggle .icon { width: 20px; height: 20px; }
-.field-icon.icon { width: 18px; height: 18px; }
-.pw-toggle .icon { width: 18px; height: 18px; }
-.search-go .icon { width: 16px; height: 16px; }
-.mobile-search button .icon { width: 20px; height: 20px; }
-.footer-col .icon, .footer-contact .icon, .social-icons .icon { width: 16px; height: 16px; }
-.info-icon .icon { width: 22px; height: 22px; }
-.value-icon .icon { width: 24px; height: 24px; }
-.pt-icon .icon { width: 20px; height: 20px; color: #fdba74; }
-.form-note .icon { width: 15px; height: 15px; color: var(--sage); }
-.emoji .icon { width: 26px; height: 26px; }
-.dish-fav .icon { width: 17px; height: 17px; }
+.logo-mark .icon { width: 20px; height: 20px; }
+.icon-btn .icon, .search-toggle .icon { width: 18px; height: 18px; }
+.field-icon.icon { width: 16px; height: 16px; }
+.pw-toggle .icon { width: 16px; height: 16px; }
+.search-go .icon { width: 15px; height: 15px; }
+.mobile-search button .icon { width: 18px; height: 18px; }
+.footer-col .icon, .footer-contact .icon, .social-icons .icon { width: 14px; height: 14px; }
+.info-icon .icon { width: 20px; height: 20px; }
+.value-icon .icon { width: 22px; height: 22px; }
+.pt-icon .icon { width: 18px; height: 18px; color: #fdba74; }
+.form-note .icon { width: 13px; height: 13px; color: var(--sage); }
+.emoji .icon { width: 22px; height: 22px; }
+.dish-fav .icon { width: 15px; height: 15px; }
 
 /* Dish media sheen */
 .dish-media::after {
@@ -1048,7 +1048,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 .soc-google { background: #4285f4; color: #fff; }
 .soc-facebook { background: #1877f2; color: #fff; font-size: .95rem; line-height: 1; }
 .soc-apple { background: #1c1917; color: #fff; }
-.soc-apple .icon { width: 14px; height: 14px; }
+.soc-apple .icon { width: 13px; height: 13px; }
 
 /* Testimonial / team avatars */
 .avatar {
