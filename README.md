@@ -23,6 +23,7 @@ Every push to `main` is published automatically (see [Deployment](#-deployment))
 | 💬 **Quote Generator** | [`/javaScript/exercises/quote-generator/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/javaScript/exercises/quote-generator/) | Modern responsive quote generator with copy and keyboard controls |
 | 🎂 **Age Calculator** | [`/javaScript/exercises/age-calculator/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/javaScript/exercises/age-calculator/) | Date math exercise: years, months, days, next-birthday countdown |
 | 🌿 **Urban Plants** | [`/javaScript/projects/urban-plants/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/javaScript/projects/urban-plants/) | JavaScript plant-shop landing page: filters, search, sorting, cart drawer |
+| 🍽️ **Ember & Oak (multi-page)** | [`/HTML/projects/food-website/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/HTML/projects/food-website/) | Multi-page restaurant site: home, filterable menu, about, contact form, login & register with validation |
 | 🎨 **Color Generator** | [`/javaScript/projects/color-generator/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/javaScript/projects/color-generator/) | Palette generator: harmony modes, locks, copy, saved favorites |
 
 ## 🗂️ Project Structure
@@ -41,7 +42,8 @@ WebDevelopmentCourse/
 │       ├── introduction/              # Introduction to HTML
 │       ├── tribute-page/              # Tribute page for Dr. Norman Borlaug
 │       ├── personal-portfolio/        # First (plain HTML) personal portfolio
-│       └── ShoeWebsite/               # Multi-page shoe site with form validation
+│       ├── ShoeWebsite/               # Multi-page shoe site with form validation
+│       └── food-website/              # Ember & Oak multi-page food site (menu, about, contact, auth)
 ├── CSS/                               # CSS module
 │   ├── index.html                     # CSS basics / box model intro
 │   ├── styles/                        # Shared intro styles
@@ -119,6 +121,7 @@ No build step or dependencies are required: every project is plain HTML, CSS and
 - **Tribute Page**: a semantic, accessible tribute to Dr. Norman Borlaug ([guide](docs/tribute-page-guide.md))
 - **Personal Portfolio**: a first, plain-HTML portfolio page
 - **Shoe Website**: multi-page sneaker site with sign-in / sign-up forms and client-side validation ([docs](docs/SneakerHub-README.md))
+- **Ember & Oak Food Website**: multi-page restaurant site (`HTML/projects/food-website/`) — home, menu with category/dietary/price filters, about, contact form, and login/register pages with inline validation, shared design system and responsive layout
 
 ### CSS Module
 - **Flexbox MasterClass**: alignment, direction, wrapping and spacing
