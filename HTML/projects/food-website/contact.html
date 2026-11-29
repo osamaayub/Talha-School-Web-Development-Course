@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Ember &amp; Oak</title>
+  <meta name="description" content="Get in touch with Ember & Oak — book a table, ask a question, or find us on the map.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="logo" aria-label="Ember & Oak home">
+        <span class="logo-mark">🔥</span>
+        <span>Ember <em>&amp;</em> Oak</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active" aria-current="page">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" aria-label="Search">🔍</button>
+        <button class="icon-btn" aria-label="Cart">
+          🛒<span class="cart-badge hidden" id="cartCount">0</span>
+        </button>
+        <a href="login.html" class="btn btn-dark btn-sm">Sign In</a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" aria-label="Mobile">
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" class="active">Contact</a>
+    <a href="login.html">Sign In</a>
+    <a href="register.html" class="btn btn-primary btn-block">Create Account</a>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-tag" style="margin-inline:auto">Contact us</span>
+        <h1>We'd love to hear from you</h1>
+        <p>Questions, reservations, private events — send us a message and we'll get back to you within 24 hours.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container contact-grid">
+
+        <!-- Info column -->
+        <div>
+          <div class="info-card reveal">
+            <div class="info-icon">📍</div>
+            <div>
+              <h4>Find us</h4>
+              <p>128 Hearth Lane<br>Portland, OR 97209</p>
+            </div>
+          </div>
+          <div class="info-card reveal reveal-delay-1">
+            <div class="info-icon">🕐</div>
+            <div>
+              <h4>Hours</h4>
+              <p>Tue – Thu · 5pm – 10pm<br>Fri – Sat · 5pm – 11pm<br>Sun · 4pm – 9pm · Mon closed</p>
+            </div>
+          </div>
+          <div class="info-card reveal reveal-delay-2">
+            <div class="info-icon">📞</div>
+            <div>
+              <h4>Call us</h4>
+              <p><a href="tel:+15035550134">(503) 555-0134</a><br>For same-day reservations</p>
+            </div>
+          </div>
+          <div class="info-card reveal reveal-delay-3">
+            <div class="info-icon">✉️</div>
+            <div>
+              <h4>Email</h4>
+              <p><a href="mailto:hello@emberandoak.com">hello@emberandoak.com</a><br>events@emberandoak.com (private dining)</p>
+            </div>
+          </div>
+          <div class="map-placeholder reveal" aria-label="Map placeholder">
+            🗺️ Map — 128 Hearth Lane, Portland
+          </div>
+        </div>
+
+        <!-- Form column -->
+        <div class="form-card reveal reveal-delay-1">
+          <h2 class="section-title" style="font-size:1.7rem">Send us a message</h2>
+          <p class="muted" style="margin-bottom:26px">Fill out the form and our team will reply as soon as possible.</p>
+
+          <form data-validate data-success="Thanks! Your message has been sent — we'll reply within 24 hours." novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="c-name">Full name <span class="req">*</span></label>
+                <input class="form-control" id="c-name" name="name" type="text" data-required data-type="text" placeholder="Jane Doe" autocomplete="name">
+                <p class="error-msg"></p>
+              </div>
+              <div class="form-group">
+                <label for="c-email">Email <span class="req">*</span></label>
+                <input class="form-control" id="c-email" name="email" type="email" data-required data-type="email" placeholder="jane@example.com" autocomplete="email">
+                <p class="error-msg"></p>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="c-phone">Phone</label>
+                <input class="form-control" id="c-phone" name="phone" type="tel" placeholder="(503) 555-0100" autocomplete="tel">
+                <p class="error-msg"></p>
+              </div>
+              <div class="form-group">
+                <label for="c-topic">Topic</label>
+                <select class="form-control" id="c-topic" name="topic">
+                  <option value="">Select a topic…</option>
+                  <option>Reservation</option>
+                  <option>Private event / catering</option>
+                  <option>Menu question</option>
+                  <option>Feedback</option>
+                  <option>Other</option>
+                </select>
+                <p class="error-msg"></p>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="c-msg">Message <span class="req">*</span></label>
+              <textarea class="form-control" id="c-msg" name="message" data-required placeholder="Tell us how we can help…" rows="5"></textarea>
+              <p class="error-msg"></p>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Send Message →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" style="color:#fff">
+            <span class="logo-mark">🔥</span>
+            <span>Ember <em>&amp;</em> Oak</span>
+          </a>
+          <p>Wood-fired kitchen serving seasonal plates, craft cocktails and warm hospitality since 2013.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Facebook">👍</a>
+            <a href="#" aria-label="X / Twitter">𝕏</a>
+            <a href="#" aria-label="YouTube">▶️</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="login.html">Sign In</a></li>
+            <li><a href="register.html">Create Account</a></li>
+            <li><a href="menu.html">Order Online</a></li>
+            <li><a href="contact.html">Book a Table</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Visit Us</h4>
+          <ul class="footer-contact">
+            <li><span>📍</span> 128 Hearth Lane, Portland, OR</li>
+            <li><span>🕐</span> Tue–Sun · 5pm – 11pm</li>
+            <li><span>📞</span> <a href="tel:+15035550134">(503) 555-0134</a></li>
+            <li><span>✉️</span> <a href="mailto:hello@emberandoak.com">hello@emberandoak.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Ember &amp; Oak. All rights reserved.</span>
+        <span>Made with <span class="heart">♥</span> and oak fire</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

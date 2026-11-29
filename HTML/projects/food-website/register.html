@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — Ember &amp; Oak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+</head>
+<body class="auth-page">
+
+  <div class="auth-wrap">
+    <!-- Brand panel -->
+    <aside class="auth-side">
+      <a href="index.html" class="logo" style="color:#fff">
+        <span class="logo-mark">🔥</span>
+        <span>Ember <em>&amp;</em> Oak</span>
+      </a>
+      <h2>Join the Ember &amp; Oak family.</h2>
+      <p>Create a free account to order ahead, save favorites and get member-only offers.</p>
+      <blockquote class="auth-quote">
+        "Great food brings people together — an account just makes it easier to come back."
+        <span class="quote-author">— The Ember &amp; Oak Team</span>
+      </blockquote>
+    </aside>
+
+    <!-- Form panel -->
+    <main class="auth-main">
+      <div class="auth-card">
+        <h1>Create your account</h1>
+        <p class="auth-sub">It takes less than a minute — promise.</p>
+
+        <div class="social-row">
+          <button type="button" class="social-btn" data-social="Google">🔵 Google</button>
+          <button type="button" class="social-btn" data-social="Facebook">👍 Facebook</button>
+          <button type="button" class="social-btn" data-social="Apple">🍎 Apple</button>
+        </div>
+
+        <div class="divider">or sign up with email</div>
+
+        <form data-validate data-success="Account created! Redirecting…" data-redirect="index.html" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-first">First name</label>
+              <input class="form-control" id="reg-first" name="first_name" type="text" data-required placeholder="Jane" autocomplete="given-name">
+              <p class="error-msg"></p>
+            </div>
+            <div class="form-group">
+              <label for="reg-last">Last name</label>
+              <input class="form-control" id="reg-last" name="last_name" type="text" data-required placeholder="Doe" autocomplete="family-name">
+              <p class="error-msg"></p>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email address</label>
+            <input class="form-control" id="reg-email" name="email" type="email" data-required data-type="email" placeholder="you@example.com" autocomplete="email">
+            <p class="error-msg"></p>
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Password</label>
+            <div class="pw-wrap">
+              <input class="form-control" id="reg-password" name="password" type="password" data-required data-type="password" minlength="8" placeholder="At least 8 characters" autocomplete="new-password">
+              <button type="button" class="pw-toggle" aria-label="Show password">👁</button>
+            </div>
+            <p class="error-msg"></p>
+          </div>
+          <div class="form-group">
+            <label for="reg-confirm">Confirm password</label>
+            <div class="pw-wrap">
+              <input class="form-control" id="reg-confirm" name="confirm_password" type="password" data-required placeholder="Repeat your password" autocomplete="new-password">
+              <button type="button" class="pw-toggle" aria-label="Show password">👁</button>
+            </div>
+            <p class="error-msg"></p>
+          </div>
+          <label class="check-inline">
+            <input type="checkbox" required>I agree to the <a href="#" style="color:var(--accent-dark);font-weight:600">Terms of Service</a> and <a href="#" style="color:var(--accent-dark);font-weight:600">Privacy Policy</a>
+          </label>
+          <button type="submit" class="btn btn-primary btn-block">Create Account →</button>
+        </form>
+
+        <p class="auth-alt">Already have an account? <a href="login.html">Sign in</a></p>
+        <p class="auth-alt" style="margin-top:10px"><a href="index.html">← Back to home</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.querySelectorAll("[data-social]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        window.showToast("" + btn.dataset.social + " sign-up coming soon", "success");
+      });
+    });
+  </script>
+</body>
+</html>

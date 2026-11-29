@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — Ember &amp; Oak</title>
+  <meta name="description" content="Learn about Ember & Oak — our story, values and the team behind the wood-fired kitchen.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="logo" aria-label="Ember & Oak home">
+        <span class="logo-mark">🔥</span>
+        <span>Ember <em>&amp;</em> Oak</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="about.html" class="active" aria-current="page">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" aria-label="Search">🔍</button>
+        <button class="icon-btn" aria-label="Cart">
+          🛒<span class="cart-badge hidden" id="cartCount">0</span>
+        </button>
+        <a href="login.html" class="btn btn-dark btn-sm">Sign In</a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" aria-label="Mobile">
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="about.html" class="active">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Sign In</a>
+    <a href="register.html" class="btn btn-primary btn-block">Create Account</a>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-tag" style="margin-inline:auto">About us</span>
+        <h1>Our story &amp; our fire</h1>
+        <p>One grill, a stubborn belief in honest food, and a neighborhood that showed up.</p>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="section" style="padding-top:0">
+      <div class="container story-grid">
+        <div class="story-visual reveal" aria-hidden="true">🔥</div>
+        <div class="reveal reveal-delay-1">
+          <h2 class="section-title" style="font-size:clamp(1.7rem,3.5vw,2.4rem)">It started with a grill and a dream</h2>
+          <p class="lead" style="margin-bottom:16px">In 2013, Chef Elena Marsh fired up a secondhand oak grill in her backyard and started cooking for friends. Word spread. Within a year she'd outgrown the yard.</p>
+          <p class="muted" style="margin-bottom:16px">Today Ember &amp; Oak is a full restaurant — but the philosophy hasn't changed. Whole animals from farms within 60 miles. Bread baked at dawn. Nothing on the menu that the fire can't improve.</p>
+          <p class="muted" style="margin-bottom:28px">"Fire is the oldest cooking tool we have," Elena says. "It teaches you patience. It rewards attention. Everything else is decoration."</p>
+          <div class="hero-stats">
+            <div class="stat"><strong>13</strong><span>Years in business</span></div>
+            <div class="stat"><strong>60</strong><span>Miles avg. ingredient radius</span></div>
+            <div class="stat"><strong>0</strong><span>Freezers in the kitchen</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="section-tag">What we believe</span>
+          <h2 class="section-title">Three principles, no exceptions</h2>
+        </div>
+        <div class="grid grid-3">
+          <div class="value-card reveal">
+            <div class="value-icon">🌾</div>
+            <h3>Local first</h3>
+            <p>We buy whole animals, seasonal produce and heritage grains from farms we can visit and name. If it's not local and in season, it's not on the menu.</p>
+          </div>
+          <div class="value-card reveal reveal-delay-1">
+            <div class="value-icon">🔥</div>
+            <h3>Fire is our edge</h3>
+            <p>Every dish touches oak fire — from the char on your steak to the smoke in your cocktail. We let the flame do the talking instead of hiding behind sauces.</p>
+          </div>
+          <div class="value-card reveal reveal-delay-2">
+            <div class="value-icon">🤝</div>
+            <h3>Hospitality always</h3>
+            <p>Great food is only half the meal. Our team is trained to make every guest feel like a regular — whether it's their first visit or their fiftieth.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="section-tag">Meet the team</span>
+          <h2 class="section-title">The people behind the pass</h2>
+          <p class="section-sub">A small crew with big standards — here's who keeps the fire lit.</p>
+        </div>
+        <div class="grid grid-4">
+          <div class="dish-card reveal" style="text-align:center; padding-bottom:28px">
+            <div class="dish-media" style="background:linear-gradient(140deg,#fed7aa,#fdba74); font-size:64px">👩‍🍳</div>
+            <div class="dish-body">
+              <h3 style="font-size:1.1rem">Elena Marsh</h3>
+              <p class="dish-desc" style="margin-bottom:0">Founder &amp; Head Chef</p>
+            </div>
+          </div>
+          <div class="dish-card reveal reveal-delay-1" style="text-align:center; padding-bottom:28px">
+            <div class="dish-media" style="background:linear-gradient(140deg,#ddd6fe,#c4b5fd); font-size:64px">🧑‍🍳</div>
+            <div class="dish-body">
+              <h3 style="font-size:1.1rem">Marcus Chen</h3>
+              <p class="dish-desc" style="margin-bottom:0">Fire &amp; Smoke Specialist</p>
+            </div>
+          </div>
+          <div class="dish-card reveal reveal-delay-2" style="text-align:center; padding-bottom:28px">
+            <div class="dish-media" style="background:linear-gradient(140deg,#bbf7d0,#86efac); font-size:64px">👩‍🍳</div>
+            <div class="dish-body">
+              <h3 style="font-size:1.1rem">Sofia Reyes</h3>
+              <p class="dish-desc" style="margin-bottom:0">Pastry &amp; Bakery Lead</p>
+            </div>
+          </div>
+          <div class="dish-card reveal reveal-delay-3" style="text-align:center; padding-bottom:28px">
+            <div class="dish-media" style="background:linear-gradient(140deg,#fecdd3,#fda4af); font-size:64px">🧑‍🍳</div>
+            <div class="dish-body">
+              <h3 style="font-size:1.1rem">James Okafor</h3>
+              <p class="dish-desc" style="margin-bottom:0">Bar &amp; Beverage Director</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section-alt">
+      <div class="container reveal" style="text-align:center">
+        <h2 class="section-title">Come taste the difference fire makes</h2>
+        <p class="section-sub" style="margin:0 auto 32px">Book a table or order ahead — we'd love to meet you.</p>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+          <a href="contact.html" class="btn btn-primary">Book a Table</a>
+          <a href="menu.html" class="btn btn-dark">See the Menu</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" style="color:#fff">
+            <span class="logo-mark">🔥</span>
+            <span>Ember <em>&amp;</em> Oak</span>
+          </a>
+          <p>Wood-fired kitchen serving seasonal plates, craft cocktails and warm hospitality since 2013.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Facebook">👍</a>
+            <a href="#" aria-label="X / Twitter">𝕏</a>
+            <a href="#" aria-label="YouTube">▶️</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="login.html">Sign In</a></li>
+            <li><a href="register.html">Create Account</a></li>
+            <li><a href="menu.html">Order Online</a></li>
+            <li><a href="contact.html">Book a Table</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Visit Us</h4>
+          <ul class="footer-contact">
+            <li><span>📍</span> 128 Hearth Lane, Portland, OR</li>
+            <li><span>🕐</span> Tue–Sun · 5pm – 11pm</li>
+            <li><span>📞</span> <a href="tel:+15035550134">(503) 555-0134</a></li>
+            <li><span>✉️</span> <a href="mailto:hello@emberandoak.com">hello@emberandoak.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Ember &amp; Oak. All rights reserved.</span>
+        <span>Made with <span class="heart">♥</span> and oak fire</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

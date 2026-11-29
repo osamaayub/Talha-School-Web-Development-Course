@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Ember &amp; Oak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+</head>
+<body class="auth-page">
+
+  <div class="auth-wrap">
+    <!-- Brand panel -->
+    <aside class="auth-side">
+      <a href="index.html" class="logo" style="color:#fff">
+        <span class="logo-mark">🔥</span>
+        <span>Ember <em>&amp;</em> Oak</span>
+      </a>
+      <h2>Good food is better together.</h2>
+      <p>Sign in to order ahead, save your favorites and earn rewards on every visit.</p>
+      <blockquote class="auth-quote">
+        "The fire never sleeps, and neither does our passion for feeding this neighborhood."
+        <span class="quote-author">— Elena Marsh, Founder &amp; Head Chef</span>
+      </blockquote>
+    </aside>
+
+    <!-- Form panel -->
+    <main class="auth-main">
+      <div class="auth-card">
+        <h1>Welcome back</h1>
+        <p class="auth-sub">Sign in to your account to continue.</p>
+
+        <div class="social-row">
+          <button type="button" class="social-btn" data-social="Google">🔵 Google</button>
+          <button type="button" class="social-btn" data-social="Facebook">👍 Facebook</button>
+          <button type="button" class="social-btn" data-social="Apple">🍎 Apple</button>
+        </div>
+
+        <div class="divider">or continue with email</div>
+
+        <form data-validate data-success="Welcome back! Redirecting…" data-redirect="index.html" novalidate>
+          <div class="form-group">
+            <label for="login-email">Email address</label>
+            <input class="form-control" id="login-email" name="email" type="email" data-required data-type="email" placeholder="you@example.com" autocomplete="email">
+            <p class="error-msg"></p>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="pw-wrap">
+              <input class="form-control" id="login-password" name="password" type="password" data-required data-type="password" placeholder="••••••••" autocomplete="current-password">
+              <button type="button" class="pw-toggle" aria-label="Show password">👁</button>
+            </div>
+            <p class="error-msg"></p>
+          </div>
+          <div style="display:flex; align-items:center">
+            <label class="check-inline" style="margin:0">
+              <input type="checkbox" id="rememberMe"> Remember me
+            </label>
+            <a href="contact.html" class="forgot-link">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top:22px">Sign In →</button>
+        </form>
+
+        <p class="auth-alt">New to Ember &amp; Oak? <a href="register.html">Create an account</a></p>
+        <p class="auth-alt" style="margin-top:10px"><a href="index.html">← Back to home</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.querySelectorAll("[data-social]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        window.showToast("" + btn.dataset.social + " sign-in coming soon", "success");
+      });
+    });
+  </script>
+</body>
+</html>

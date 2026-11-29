@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ember &amp; Oak — Wood-Fired Kitchen</title>
+  <meta name="description" content="Ember & Oak is a modern wood-fired kitchen serving seasonal plates, craft cocktails and unforgettable dining experiences.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+</head>
+<body>
+
+  <!-- ================= Header ================= -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="logo" aria-label="Ember & Oak home">
+        <span class="logo-mark">🔥</span>
+        <span>Ember <em>&amp;</em> Oak</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" class="active" aria-current="page">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" aria-label="Search">🔍</button>
+        <button class="icon-btn" aria-label="Cart">
+          🛒<span class="cart-badge hidden" id="cartCount">0</span>
+        </button>
+        <a href="login.html" class="btn btn-dark btn-sm">Sign In</a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <nav class="mobile-menu" aria-label="Mobile">
+    <a href="index.html" class="active">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Sign In</a>
+    <a href="register.html" class="btn btn-primary btn-block">Create Account</a>
+  </nav>
+
+  <main>
+    <!-- ================= Hero ================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="section-tag">Wood-fired · Seasonal · Local</span>
+          <h1>Fire-kissed flavors, <span class="accent-word">honest</span> ingredients.</h1>
+          <p class="lead">Every plate at Ember &amp; Oak starts in our oak-fired hearth — sourced from local farms, cooked with intention, and served with warmth.</p>
+          <div class="hero-actions">
+            <a href="menu.html" class="btn btn-primary">Explore the Menu →</a>
+            <a href="contact.html" class="btn btn-outline">Book a Table</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>12+</strong><span>Years of craft</span></div>
+            <div class="stat"><strong>4.9★</strong><span>1,200+ reviews</span></div>
+            <div class="stat"><strong>40+</strong><span>Seasonal dishes</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay-1">
+          <div class="float-chip chip-1">
+            <span class="emoji">🌿</span>
+            <div><strong>Farm fresh</strong><small>Local within 60 miles</small></div>
+          </div>
+          <div class="hero-card">
+            <div>
+              <span class="dish-emoji">🍖</span>
+              <h3>Signature Tomahawk</h3>
+              <p>45-day dry-aged, oak-smoked, finished with smoked garlic butter.</p>
+            </div>
+            <div class="price-row">
+              <span class="price">$68</span>
+              <button class="add-btn" aria-label="Add to order">+</button>
+            </div>
+          </div>
+          <div class="float-chip chip-2">
+            <span class="emoji">⭐</span>
+            <div><strong>Chef's pick</strong><small>Most ordered this week</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Categories ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="section-tag">What we serve</span>
+          <h2 class="section-title">A menu built around the fire</h2>
+          <p class="section-sub">From shareable starters to show-stopping mains — everything earns its place on the hearth.</p>
+        </div>
+        <div class="grid grid-4">
+          <a href="menu.html" class="dish-card reveal">
+            <div class="dish-media" style="background:linear-gradient(140deg,#fed7aa,#fdba74)">🥗</div>
+            <div class="dish-body">
+              <div class="dish-top"><h3>Starters</h3></div>
+              <p class="dish-desc">Small plates, big flavors — charred, cured and fresh.</p>
+            </div>
+          </a>
+          <a href="menu.html" class="dish-card reveal reveal-delay-1">
+            <div class="dish-media" style="background:linear-gradient(140deg,#fecaca,#fca5a5)">🍖</div>
+            <div class="dish-body">
+              <div class="dish-top"><h3>Mains</h3></div>
+              <p class="dish-desc">Oak-fired meats, wood-oven pizzas and seasonal plates.</p>
+            </div>
+          </a>
+          <a href="menu.html" class="dish-card reveal reveal-delay-2">
+            <div class="dish-media" style="background:linear-gradient(140deg,#bbf7d0,#86efac)">🍰</div>
+            <div class="dish-body">
+              <div class="dish-top"><h3>Desserts</h3></div>
+              <p class="dish-desc">House-baked sweets with a hint of smoke.</p>
+            </div>
+          </a>
+          <a href="menu.html" class="dish-card reveal reveal-delay-3">
+            <div class="dish-media" style="background:linear-gradient(140deg,#e9d5ff,#d8b4fe)">🍸</div>
+            <div class="dish-body">
+              <div class="dish-top"><h3>Drinks</h3></div>
+              <p class="dish-desc">Smoked cocktails, natural wines and local craft beer.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Signature dishes ================= -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Chef's favorites</span>
+          <h2 class="section-title">Signature dishes</h2>
+          <p class="section-sub">The plates our regulars refuse to skip. A taste of what the fire can do.</p>
+        </div>
+        <div class="chip-row reveal">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="starters">Starters</button>
+          <button class="chip" data-filter="mains">Mains</button>
+          <button class="chip" data-filter="desserts">Desserts</button>
+          <button class="chip" data-filter="drinks">Drinks</button>
+        </div>
+        <div class="grid grid-3">
+          <article class="dish-card reveal" data-category="mains" data-price="28" data-veg="false" data-spice="spicy">
+            <div class="dish-media" style="background:linear-gradient(140deg,#fdba74,#fb923c)">🍗</div>
+            <span class="dish-badge spicy">Spicy</span>
+            <button class="dish-fav" aria-label="Favorite">🤍</button>
+            <div class="dish-body">
+              <div class="dish-top"><h3>Fire-Roasted Chicken</h3><span class="dish-price">$24</span></div>
+              <p class="dish-desc">Half chicken, chili-honey glaze, charred lemon.</p>
+              <div class="dish-meta">
+                <span class="rating"><span class="stars">★★★★★</span> 4.9 (310)</span>
+                <button class="add-btn" aria-label="Add to order">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish-card reveal reveal-delay-1" data-category="mains" data-price="68" data-veg="false" data-spice="">
+            <div class="dish-media" style="background:linear-gradient(140deg,#d6d3d1,#a8a29e)">🥩</div>
+            <span class="dish-badge new">Chef's pick</span>
+            <button class="dish-fav" aria-label="Favorite">🤍</button>
+            <div class="dish-body">
+              <div class="dish-top"><h3>Tomahawk Steak</h3><span class="dish-price">$68</span></div>
+              <p class="dish-desc">45-day dry-aged ribeye, oak smoke, smoked garlic butter.</p>
+              <div class="dish-meta">
+                <span class="rating"><span class="stars">★★★★★</span> 5.0 (186)</span>
+                <button class="add-btn" aria-label="Add to order">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish-card reveal reveal-delay-2" data-category="starters" data-price="14" data-veg="true" data-spice="">
+            <div class="dish-media" style="background:linear-gradient(140deg,#86efac,#4ade80)">🥑</div>
+            <span class="dish-badge veg">Veg</span>
+            <button class="dish-fav" aria-label="Favorite">🤍</button>
+            <div class="dish-body">
+              <div class="dish-top"><h3>Charred Avocado Toast</h3><span class="dish-price">$14</span></div>
+              <p class="dish-desc">Sourdough, whipped feta, chili crunch, herb oil.</p>
+              <div class="dish-meta">
+                <span class="rating"><span class="stars">★★★★☆</span> 4.7 (422)</span>
+                <button class="add-btn" aria-label="Add to order">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish-card reveal" data-category="desserts" data-price="12" data-veg="true" data-spice="">
+            <div class="dish-media" style="background:linear-gradient(140deg,#fde68a,#fbbf24)">🍮</div>
+            <button class="dish-fav" aria-label="Favorite">🤍</button>
+            <div class="dish-body">
+              <div class="dish-top"><h3>Burnt Basque Cheesecake</h3><span class="dish-price">$12</span></div>
+              <p class="dish-desc">Caramelized top, custardy center, smoked honey drizzle.</p>
+              <div class="dish-meta">
+                <span class="rating"><span class="stars">★★★★★</span> 4.8 (540)</span>
+                <button class="add-btn" aria-label="Add to order">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish-card reveal reveal-delay-1" data-category="drinks" data-price="16" data-veg="true" data-spice="">
+            <div class="dish-media" style="background:linear-gradient(140deg,#c7d2fe,#a5b4fc)">🍹</div>
+            <button class="dish-fav" aria-label="Favorite">🤍</button>
+            <div class="dish-body">
+              <div class="dish-top"><h3>Smoked Old Fashioned</h3><span class="dish-price">$16</span></div>
+              <p class="dish-desc">Oak-smoked bourbon, demerara, aromatic bitters.</p>
+              <div class="dish-meta">
+                <span class="rating"><span class="stars">★★★★★</span> 4.9 (98)</span>
+                <button class="add-btn" aria-label="Add to order">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish-card reveal reveal-delay-2" data-category="mains" data-price="26" data-veg="false" data-spice="spicy">
+            <div class="dish-media" style="background:linear-gradient(140deg,#fca5a5,#ef4444)">🌮</div>
+            <span class="dish-badge spicy">Spicy</span>
+            <button class="dish-fav" aria-label="Favorite">🤍</button>
+            <div class="dish-body">
+              <div class="dish-top"><h3>Birria Tacos</h3><span class="dish-price">$26</span></div>
+              <p class="dish-desc">Slow-braised beef, molten cheese, consommé for dipping.</p>
+              <div class="dish-meta">
+                <span class="rating"><span class="stars">★★★★☆</span> 4.8 (267)</span>
+                <button class="add-btn" aria-label="Add to order">+</button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div style="text-align:center; margin-top:44px" class="reveal">
+          <a href="menu.html" class="btn btn-dark">View full menu →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= About teaser ================= -->
+    <section class="section">
+      <div class="container story-grid">
+        <div class="story-visual reveal" aria-hidden="true">🔥</div>
+        <div class="reveal reveal-delay-1">
+          <span class="section-tag">Our story</span>
+          <h2 class="section-title">From a backyard grill to a neighborhood hearth</h2>
+          <p class="lead" style="margin-bottom:16px">Ember &amp; Oak began in 2013 with a single oak-fired grill and a stubborn belief: great food needs fire, patience and honest ingredients.</p>
+          <p class="muted" style="margin-bottom:28px">Today our kitchen still revolves around the hearth. We buy whole animals from local farms, bake our own bread, and let the fire do what it does best.</p>
+          <a href="about.html" class="btn btn-outline">More about us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Testimonials ================= -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="section-tag">Kind words</span>
+          <h2 class="section-title">What our guests say</h2>
+        </div>
+        <div class="grid grid-3">
+          <figure class="dish-card reveal" style="padding:28px">
+            <p style="font-family:var(--font-head); font-size:1.05rem; margin-bottom:20px">"The tomahawk is the best steak I've had outside of Argentina. The smoke flavor is unreal."</p>
+            <figcaption style="display:flex; align-items:center; gap:12px">
+              <span style="width:44px;height:44px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font-size:1.2rem">👩‍🍳</span>
+              <div><strong style="font-size:.92rem">Maya R.</strong><br><small class="muted">Regular since 2019</small></div>
+            </figcaption>
+          </figure>
+          <figure class="dish-card reveal reveal-delay-1" style="padding:28px">
+            <p style="font-family:var(--font-head); font-size:1.05rem; margin-bottom:20px">"Booked for a birthday — the whole team made it feel special. The burnt cheesecake is dangerous."</p>
+            <figcaption style="display:flex; align-items:center; gap:12px">
+              <span style="width:44px;height:44px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font-size:1.2rem">🧑</span>
+              <div><strong style="font-size:.92rem">Daniel K.</strong><br><small class="muted">Food blogger</small></div>
+            </figcaption>
+          </figure>
+          <figure class="dish-card reveal reveal-delay-2" style="padding:28px">
+            <p style="font-family:var(--font-head); font-size:1.05rem; margin-bottom:20px">"Finally a restaurant where every dish feels intentional. The birria tacos are a must."</p>
+            <figcaption style="display:flex; align-items:center; gap:12px">
+              <span style="width:44px;height:44px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font-size:1.2rem">👩</span>
+              <div><strong style="font-size:.92rem">Priya S.</strong><br><small class="muted">Visited 6 times</small></div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="section">
+      <div class="container reveal">
+        <div style="background:linear-gradient(135deg,#292524,#1c1917);border-radius:var(--radius-lg);padding:clamp(36px,6vw,72px);text-align:center;color:#fff;position:relative;overflow:hidden">
+          <div style="position:absolute;font-size:200px;opacity:.08;right:-40px;top:-60px">🍷</div>
+          <h2 style="font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:14px">Hungry yet?</h2>
+          <p style="color:#d6d3d1;max-width:480px;margin:0 auto 32px">Reserve your table or order ahead for pickup — the fire is always lit.</p>
+          <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+            <a href="contact.html" class="btn btn-primary">Book a Table</a>
+            <a href="menu.html" class="btn btn-outline-light">Order Online</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= Footer ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" style="color:#fff">
+            <span class="logo-mark">🔥</span>
+            <span>Ember <em>&amp;</em> Oak</span>
+          </a>
+          <p>Wood-fired kitchen serving seasonal plates, craft cocktails and warm hospitality since 2013.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Facebook">👍</a>
+            <a href="#" aria-label="X / Twitter">𝕏</a>
+            <a href="#" aria-label="YouTube">▶️</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="login.html">Sign In</a></li>
+            <li><a href="register.html">Create Account</a></li>
+            <li><a href="menu.html">Order Online</a></li>
+            <li><a href="contact.html">Book a Table</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Visit Us</h4>
+          <ul class="footer-contact">
+            <li><span>📍</span> 128 Hearth Lane, Portland, OR</li>
+            <li><span>🕐</span> Tue–Sun · 5pm – 11pm</li>
+            <li><span>📞</span> <a href="tel:+15035550134">(503) 555-0134</a></li>
+            <li><span>✉️</span> <a href="mailto:hello@emberandoak.com">hello@emberandoak.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Ember &amp; Oak. All rights reserved.</span>
+        <span>Made with <span class="heart">♥</span> and oak fire</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
