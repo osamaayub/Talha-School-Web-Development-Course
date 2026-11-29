@@ -1341,8 +1341,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
 }
 .theme-toggle .tt-ico { display: grid; place-items: center; }
-.theme-label { display: none; font-size: .8rem; font-weight: 600; }
-@media (min-width: 861px) {
+.theme-label { display: none; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+@media (min-width: 641px) {
   .theme-toggle { padding: 0 14px; }
   .theme-label { display: inline; }
 }
