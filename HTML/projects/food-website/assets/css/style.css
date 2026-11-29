@@ -517,34 +517,40 @@ h1, h2, h3, .font-head { font-family: var(--font-head); font-weight: 600; line-h
   box-shadow: var(--shadow-sm);
 }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.form-group { margin-bottom: 20px; }
+.form-group { margin-bottom: 22px; }
 .form-group label {
   display: block;
-  font-size: .88rem; font-weight: 600;
-  margin-bottom: 8px;
+  font-size: .8rem; font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
 }
 .form-group label .req { color: var(--accent); }
 .form-control {
   width: 100%;
-  padding: 14px 18px;
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--cream);
+  min-height: 54px;
+  padding: 15px 18px;
+  border: 1.5px solid #e3ddd0;
+  border-radius: 14px;
+  background: #fff;
   color: var(--ink);
-  transition: var(--transition);
+  caret-color: var(--accent);
+  box-shadow: inset 0 1px 2px rgba(28, 25, 23, .03);
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
   outline: none;
 }
 .form-control::placeholder { color: #a8a29e; }
+.form-control:hover { border-color: #cfc7b8; }
 .form-control:focus {
   border-color: var(--accent);
   background: #fff;
-  box-shadow: 0 0 0 4px rgba(234, 88, 12, .12);
+  box-shadow: 0 0 0 4px rgba(234, 88, 12, .13), inset 0 1px 2px rgba(28,25,23,.02);
 }
 .form-control.invalid { border-color: #dc2626; box-shadow: 0 0 0 4px rgba(220,38,38,.08); }
-.error-msg { display: none; color: #dc2626; font-size: .8rem; margin-top: 6px; }
+.error-msg { display: none; color: #dc2626; font-size: .8rem; font-weight: 500; margin-top: 7px; }
 .error-msg.show { display: block; }
-select.form-control { cursor: pointer; }
-textarea.form-control { resize: vertical; min-height: 130px; }
+select.form-control { cursor: pointer; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 44px; }
+textarea.form-control { resize: vertical; min-height: 140px; padding-top: 16px; }
 
 .map-frame {
   margin-top: 26px;
@@ -680,9 +686,11 @@ body.auth-page .auth-wrap { min-height: 100vh; }
 .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 26px; }
 .social-btn {
   display: flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 12px;
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius-md);
+  padding: 13px;
+  border: 1.5px solid #e3ddd0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(28,25,23,.04);
   background: #fff;
   font-weight: 600; font-size: .88rem;
   transition: var(--transition);
@@ -706,9 +714,10 @@ body.auth-page .auth-wrap { min-height: 100vh; }
 .pw-toggle:hover { background: var(--cream-dark); color: var(--ink); }
 
 .check-inline {
-  display: flex; align-items: center; gap: 9px;
+  display: flex; align-items: center; gap: 10px;
   font-size: .88rem; color: var(--ink-soft);
-  margin: 4px 0 22px;
+  margin: 6px 0 24px;
+  cursor: pointer;
 }
 .check-inline input { accent-color: var(--accent); width: 17px; height: 17px; cursor: pointer; }
 .forgot-link { margin-left: auto; font-size: .85rem; color: var(--accent-dark); font-weight: 600; }
@@ -864,11 +873,12 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   left: 17px; top: 50%;
   transform: translateY(-50%);
   font-size: 1rem;
-  opacity: .5;
+  opacity: .55;
+  color: var(--muted);
   pointer-events: none;
   transition: var(--transition);
 }
-.input-wrap:focus-within .field-icon { opacity: 1; }
+.input-wrap:focus-within .field-icon { opacity: 1; color: var(--accent-dark); }
 .input-wrap .form-control { padding-left: 48px; }
 .input-wrap.has-toggle .form-control { padding-right: 52px; }
 .input-wrap .pw-toggle { right: 6px; }
@@ -1148,3 +1158,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 /* (map styles moved to #map block above) */
 .social-btn .soc-badge { margin-right: 9px; }
 .social-icons a:hover .icon, .social-icons a:hover { color: #fff; }
+
+/* Form card accents */
+.form-card, .auth-card { border-top: 3px solid var(--accent); }
