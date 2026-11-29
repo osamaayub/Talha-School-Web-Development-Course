@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
 </head>
 <body>
@@ -132,14 +133,7 @@
               <p><a href="mailto:hello@emberandoak.com">hello@emberandoak.com</a><br>events@emberandoak.com (private dining)</p>
             </div>
           </div>
-          <div class="map-frame reveal">
-            <iframe
-              src="https://www.google.com/maps?q=128+Hearth+Lane,+Portland,+OR+97209&z=15&output=embed"
-              title="Map showing Ember & Oak, 128 Hearth Lane, Portland OR"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen></iframe>
-          </div>
+          <div id="map" class="map-frame reveal" role="application" aria-label="Map showing Ember &amp; Oak location"></div>
         </div>
 
         <!-- Form column -->
@@ -260,6 +254,7 @@
     </div>
   </footer>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

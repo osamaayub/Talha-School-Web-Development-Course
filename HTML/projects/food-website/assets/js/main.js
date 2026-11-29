@@ -374,3 +374,42 @@
     if (e.key === "Escape") setOpen(false);
   });
 })();
+
+/* ---------- Interactive map (contact page) ---------- */
+(function () {
+  var el = document.getElementById("map");
+  if (!el || typeof L === "undefined") return;
+
+  // Downtown Portland — replace with real restaurant coordinates when known
+  var LAT = 45.5231, LNG = -122.6765;
+
+  var map = L.map(el, {
+    scrollWheelZoom: false,
+    attributionControl: true
+  }).setView([LAT, LNG], 15);
+
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
+    subdomains: "abcd",
+    maxZoom: 19
+  }).addTo(map);
+
+  var pinIcon = L.divIcon({
+    className: "eo-pin",
+    html: '<div class="pin-inner"><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg></div>',
+    iconSize: [44, 44],
+    iconAnchor: [22, 44]
+  });
+
+  L.marker([LAT, LNG], { icon: pinIcon })
+    .addTo(map)
+    .bindPopup(
+      '<div class="map-popup"><strong>Ember &amp; Oak</strong>' +
+      '<span>128 Hearth Lane, Portland, OR</span></div>',
+      { closeButton: false, offset: [0, -8] }
+    )
+    .openPopup();
+
+  // Reveal fix: Leaflet needs a repaint after scroll-reveal animation
+  setTimeout(function () { map.invalidateSize(); }, 400);
+})();
