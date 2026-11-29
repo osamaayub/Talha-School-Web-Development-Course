@@ -73,9 +73,15 @@
 
     <!-- Form panel -->
     <main class="auth-main">
+      <button class="icon-btn auth-theme" id="themeToggle" aria-label="Toggle dark mode"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
       <div class="auth-card">
-        <h1>Welcome back</h1>
-        <p class="auth-sub">Sign in to your account to continue.</p>
+        <div class="auth-card-head">
+          <span class="auth-avatar"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span>
+          <div>
+            <h1>Welcome back</h1>
+            <p class="auth-sub">Sign in to continue.</p>
+          </div>
+        </div>
 
         <div class="social-row">
           <button type="button" class="social-btn" data-social="Google"><span class="soc-badge soc-google">G</span>Google</button>
@@ -109,7 +115,7 @@
             </label>
             <a href="contact.html" class="forgot-link">Forgot password?</a>
           </div>
-          <button type="submit" class="btn btn-primary btn-block" style="margin-top:22px">Sign In →</button>
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top:22px">Sign In <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
           <p class="form-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Your credentials are encrypted in transit</p>
         </form>
 

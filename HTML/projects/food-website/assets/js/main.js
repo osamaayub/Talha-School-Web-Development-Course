@@ -426,7 +426,13 @@
   if (!btn) return;
 
   function isDark() { return root.getAttribute("data-theme") === "dark"; }
-  function paint() { btn.innerHTML = isDark() ? EO_ICON.sun : EO_ICON.moon; }
+  function paint() {
+    var ico = btn.querySelector(".tt-ico");
+    var html = isDark() ? EO_ICON.sun : EO_ICON.moon;
+    if (ico) ico.innerHTML = html; else btn.innerHTML = html;
+    var lbl = btn.querySelector(".theme-label");
+    if (lbl) lbl.textContent = isDark() ? "Light" : "Dark";
+  }
   paint();
 
   btn.addEventListener("click", function () {

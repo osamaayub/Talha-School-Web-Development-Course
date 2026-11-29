@@ -47,6 +47,7 @@
 <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
 <symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+<symbol id="i-user-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></symbol>
 </defs></svg>
 
 
@@ -73,9 +74,15 @@
 
     <!-- Form panel -->
     <main class="auth-main">
+      <button class="icon-btn auth-theme" id="themeToggle" aria-label="Toggle dark mode"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
       <div class="auth-card">
-        <h1>Create your account</h1>
-        <p class="auth-sub">It takes less than a minute — promise.</p>
+        <div class="auth-card-head">
+          <span class="auth-avatar"><svg class="icon" aria-hidden="true"><use href="#i-user-plus"/></svg></span>
+          <div>
+            <h1>Create account</h1>
+            <p class="auth-sub">Free forever — no card needed.</p>
+          </div>
+        </div>
 
         <div class="social-row">
           <button type="button" class="social-btn" data-social="Google"><span class="soc-badge soc-google">G</span>Google</button>
@@ -86,6 +93,7 @@
         <div class="divider">or sign up with email</div>
 
         <form data-validate data-success="Account created! Redirecting…" data-redirect="index.html" novalidate>
+          <p class="form-section-title">Account details</p>
           <div class="form-row">
             <div class="form-group">
               <label for="reg-first">First name</label>
@@ -112,6 +120,7 @@
             </div>
             <p class="error-msg"></p>
           </div>
+          <p class="form-section-title">Security</p>
           <div class="form-group">
             <label for="reg-password">Password</label>
             <div class="input-wrap has-toggle">
@@ -123,6 +132,7 @@
               <div class="bar"><div class="fill"></div></div>
               <span class="label"></span>
             </div>
+            <p class="pw-hint">Use at least 8 characters with a mix of letters, numbers &amp; symbols.</p>
             <p class="error-msg"></p>
           </div>
           <div class="form-group">
@@ -137,7 +147,7 @@
           <label class="check-inline">
             <input type="checkbox" required>I agree to the <a href="#" style="color:var(--accent-dark);font-weight:600">Terms of Service</a> and <a href="#" style="color:var(--accent-dark);font-weight:600">Privacy Policy</a>
           </label>
-          <button type="submit" class="btn btn-primary btn-block">Create Account →</button>
+          <button type="submit" class="btn btn-primary btn-block">Create Account <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
           <p class="form-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Your credentials are encrypted in transit</p>
         </form>
 

@@ -1333,3 +1333,48 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 .char-count { text-align: right; font-size: .78rem; color: var(--muted); margin-top: 7px; }
 .char-count b { color: var(--accent-dark); font-weight: 700; }
 .result-count { font-size: .88rem; color: var(--muted); font-weight: 500; margin: -10px 0 20px; }
+
+/* ---------- Theme toggle label + auth page toggle ---------- */
+.theme-toggle {
+  width: auto; min-width: 42px; height: 42px;
+  border-radius: 999px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.theme-toggle .tt-ico { display: grid; place-items: center; }
+.theme-label { display: none; font-size: .8rem; font-weight: 600; }
+@media (min-width: 861px) {
+  .theme-toggle { padding: 0 14px; }
+  .theme-label { display: inline; }
+}
+.auth-theme {
+  position: fixed; top: 20px; right: 20px; z-index: 30;
+  width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--card-bg); border: 1px solid var(--line);
+  color: var(--ink); font-size: 1.1rem;
+  transition: var(--transition);
+}
+.auth-theme:hover { background: var(--cream-dark); transform: translateY(-1px); }
+
+/* ---------- Signup form upgrade ---------- */
+.auth-card-head { display: flex; align-items: center; gap: 16px; margin-bottom: 26px; }
+.auth-avatar {
+  flex-shrink: 0; width: 58px; height: 58px; border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: #fff; display: grid; place-items: center;
+  box-shadow: 0 10px 24px -8px rgba(234, 88, 12, .55);
+}
+.auth-avatar .icon { width: 26px; height: 26px; }
+.auth-card-head h1 { margin: 0; font-size: 1.7rem; }
+.auth-card-head .auth-sub { margin: 4px 0 0; font-size: .9rem; }
+.form-section-title {
+  display: flex; align-items: center; gap: 12px;
+  font-size: .75rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--muted); margin: 4px 0 16px;
+}
+.form-section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.auth-card form > .form-section-title:first-of-type { margin-top: 0; }
+.pw-hint { font-size: .78rem; color: var(--muted); margin-top: 6px; }
+.auth-card .check-inline { margin: 4px 0 20px; font-size: .88rem; }
+.btn-block .icon { width: 16px; height: 16px; }
+[data-theme="dark"] .auth-avatar { box-shadow: 0 10px 24px -8px rgba(234, 88, 12, .4); }
