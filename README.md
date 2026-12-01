@@ -221,7 +221,7 @@ This project is for educational purposes. Feel free to use it for learning and r
 
 **Osama Ayub**: MERN stack Software Engineer, Lahore, Pakistan
 - GitHub: [@osamaayub](https://github.com/osamaayub)
-- Portfolio: https://osama-ayubpersonal.vercel.app/
+- Portfolio: https://osamaayubdev.vercel.app/
 
 ## 🎯 Learning Outcomes
 
