@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../live";
 @import "@fontsource-variable/gabarito";
 
 @custom-variant dark (&:where(.dark, .dark *));

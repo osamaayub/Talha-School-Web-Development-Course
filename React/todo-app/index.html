@@ -26,6 +26,11 @@
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <!-- Static hosts cannot run the source, so send visitors to the built app. -->
+    <script
+      type="module"
+      src="/src/main.tsx"
+      onerror="location.replace('live/')"
+    ></script>
   </body>
 </html>

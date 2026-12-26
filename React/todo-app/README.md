@@ -16,9 +16,14 @@ npm run dev
 | Command             | What it does                         |
 | ------------------- | ------------------------------------ |
 | `npm run dev`       | Start the dev server                 |
-| `npm run build`     | Type-check and build into `dist/`    |
+| `npm run build`     | Type-check and build into `live/`    |
 | `npm run preview`   | Serve the production build locally   |
 | `npm run typecheck` | Type-check only                      |
+
+## Publish changes
+
+The built app in `live/` is committed, because GitHub Pages serves the repository
+as it is. After changing the source, run `npm run build` and commit `live/` too.
 
 ## Where things are
 

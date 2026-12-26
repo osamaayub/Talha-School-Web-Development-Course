@@ -25,7 +25,7 @@ Every push to `main` is published automatically (see [Deployment](#-deployment))
 | 🌿 **Urban Plants** | [`/javaScript/projects/urban-plants/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/javaScript/projects/urban-plants/) | JavaScript plant-shop landing page: filters, search, sorting, cart drawer |
 | 🍽️ **Ember & Oak (multi-page)** | [`/HTML/projects/food-website/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/HTML/projects/food-website/) | Multi-page restaurant site: home, filterable menu, about, contact form, login & register with validation |
 | 🎨 **Color Generator** | [`/javaScript/projects/color-generator/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/javaScript/projects/color-generator/) | Palette generator: harmony modes, locks, copy, saved favorites |
-| ✅ **Daystack** | [`/React/todo-app/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/React/todo-app/) | React + TypeScript + Tailwind todo app: tasks stack up against an 8-hour day, drag to reorder, undo, themes |
+| ✅ **Daystack** | [`/React/todo-app/live/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/React/todo-app/live/) | React + TypeScript + Tailwind todo app: tasks stack up against an 8-hour day, drag to reorder, undo, themes |
 
 ## 🗂️ Project Structure
 
@@ -190,7 +190,7 @@ The repository root is deployed three ways:
 
 | Host | Config | Notes |
 | --- | --- | --- |
-| **GitHub Pages** | [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) | Runs on every push to `main` and publishes the whole repository, so each project is reachable at its folder path. The React app is built first and its output is published at `React/todo-app/`. If a fresh fork shows 404, enable *Settings → Pages → Source: GitHub Actions*. |
+| **GitHub Pages** | [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) | Runs on every push to `main` and publishes the whole repository, so each project is reachable at its folder path. The React app is served from its committed build in `React/todo-app/live/`; run `npm run build` in `React/todo-app` before pushing changes. If a fresh fork shows 404, enable *Settings → Pages → Source: GitHub Actions*. |
 | **Netlify** | [`netlify.toml`](netlify.toml) | Publishes `CSS/ShopCards` as the site root. |
 | **Vercel** | [`vercel.json`](vercel.json) | Rewrites the site root to `CSS/ShopCards`. |
 
