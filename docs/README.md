@@ -24,8 +24,9 @@ docs/
 ### course-notes.md
 Contains notes and documentation from the web development course, including:
 - HTML module notes
-- CSS module notes (coming soon)
-- JavaScript module notes (coming soon)
+- CSS module notes
+- JavaScript module notes
+- React module notes
 - Best practices and guidelines
 
 ### resources.md
@@ -107,9 +108,13 @@ When adding new documentation to this folder:
 → Browse `resources.md` HTML resources
 
 ### Need Help With CSS?
-→ Check `course-notes.md` CSS section (coming soon)
+→ Check `course-notes.md` CSS section
 → Review project CSS files in HTML/projects/
 → Browse `resources.md` CSS resources
+
+### Need Help With JavaScript or React?
+→ Check `course-notes.md` JavaScript and React sections
+→ Open the lessons in `javaScript/` or the app in `React/todo-app/`
 
 ### Need Learning Materials?
 → Read ebooks in `ebooks/` folder

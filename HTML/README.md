@@ -11,11 +11,12 @@ The HTML module focuses on teaching the building blocks of web development, incl
 ```
 HTML/
 ├── README.md                     # This file
-├── projects/                      # Individual HTML projects
-│   ├── tribute-page/            # Tribute page for Dr. Norman Borlaug
-│   ├── personal-portfolio/      # Personal portfolio website
-│   └── introduction/             # Introduction to HTML concepts
-└── examples/                     # Learning examples and exercises
+└── projects/                     # Individual HTML projects
+    ├── introduction/             # Introduction to HTML concepts
+    ├── tribute-page/             # Tribute page for Dr. Norman Borlaug
+    ├── personal-portfolio/       # Personal portfolio website
+    ├── ShoeWebsite/              # Multi-page sneaker site with sign-in and sign-up
+    └── food-website/             # Ember & Oak multi-page restaurant site
 ```
 
 ## 📖 Projects
@@ -60,6 +61,34 @@ Basic HTML introduction demonstrating fundamental concepts.
 **Location:** `projects/introduction/`
 
 **View:** Open `projects/introduction/index.html` in your browser
+
+### 4. Shoe Website (SneakerHub)
+A multi-page sneaker site with account forms.
+
+**Features:**
+- Home, sign-in and sign-up pages
+- Labelled form fields with required checks
+- Sign-up validation with inline error messages
+- Password confirmation checked as you type
+
+**Location:** `projects/ShoeWebsite/`
+
+**View:** Open `projects/ShoeWebsite/index.html` in your browser
+
+**Docs:** [SneakerHub README](../docs/SneakerHub-README.md)
+
+### 5. Ember & Oak Food Website
+A six-page restaurant site with a shared design and responsive navigation.
+
+**Features:**
+- Home, menu, about, contact, login and register pages
+- Menu filters for category, dietary choice, spice and price
+- Contact, login and register forms with inline validation
+- Mobile menu that closes with the Escape key
+
+**Location:** `projects/food-website/`
+
+**View:** Open `projects/food-website/index.html` in your browser
 
 ## 🎯 Learning Objectives
 
@@ -142,11 +171,12 @@ The module uses Prettier for consistent code formatting. The configuration is in
 After completing the HTML module, proceed to:
 - **CSS Module**: Learn styling and responsive design
 - **JavaScript Module**: Add interactivity to your web pages
+- **React Module**: Build apps from reusable components
 
 ## 🤝 Contributing
 
 To add new examples or improve existing projects:
-1. Create a new folder in `projects/` or `examples/`
+1. Create a new folder in `projects/`
 2. Follow the existing project structure
 3. Include a README.md file
 4. Ensure code follows formatting standards

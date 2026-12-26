@@ -28,9 +28,332 @@ This section contains notes and documentation from the web development course.
 - `<meta name="viewport">`: Ensures proper mobile rendering
 - `<meta name="description">`: Provides page description for search engines
 
-## CSS Module Notes (Coming Soon)
+## CSS Module Notes
 
-## JavaScript Module Notes (Coming Soon)
+### The Box Model
+Every element is a box made of content, padding, border and margin, from the inside out.
+
+```css
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* width now includes padding and border */
+}
+```
+
+### Selectors and Specificity
+- `p` selects elements, `.card` selects classes and `#menu` selects one ID
+- An ID beats a class, and a class beats an element
+- When specificity is equal, the later rule wins
+- Prefer classes: they are easy to reuse and to override
+
+### Flexbox
+Use Flexbox to lay items out in one direction, as a row or a column.
+
+```css
+.navbar {
+  display: flex;
+  justify-content: space-between; /* along the main axis */
+  align-items: center; /* across it */
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+```
+
+Practise in [Flexbox MasterClass](../CSS/flexbox/).
+
+### Grid
+Use Grid for rows and columns together. This card grid adds columns as space allows, with no media queries:
+
+```css
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+```
+
+See it in [StyleHub](../CSS/LandingPage/).
+
+### Responsive Design
+- Start with the small screen, then add `min-width` media queries for larger ones
+- Use `clamp(min, preferred, max)` for text and spacing that scale with the screen
+- Set `max-width: 100%` on images so they never overflow
+
+```css
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+@media (min-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr 2fr;
+  }
+}
+```
+
+### Custom Properties and Themes
+Store colours in variables, then change the variables to switch theme.
+
+```css
+:root {
+  --page: #ffffff;
+  --text: #14213d;
+}
+
+[data-theme="dark"] {
+  --page: #14213d;
+  --text: #ffffff;
+}
+
+body {
+  background: var(--page);
+  color: var(--text);
+}
+```
+
+### Transitions and Animations
+- A **transition** animates a change between two states, such as hover
+- An **animation** runs through `@keyframes` steps and can repeat
+- Animate `transform` and `opacity` where you can, because they are the smoothest
+- Turn motion down for people who ask for less
+
+```css
+.button {
+  transition: transform 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}
+```
+
+See 12 examples in [CSS Animations](../CSS/animations/).
+
+## JavaScript Module Notes
+
+Run these ideas in the [interactive lessons](../javaScript/).
+
+### Variables and Data Types
+- Use `const` by default, and `let` when the value will change
+- Primitive types include strings, numbers, booleans, `null` and `undefined`
+- Arrays and objects hold collections of values
+
+```js
+const course = "Web Development";
+let lessonsDone = 3;
+lessonsDone = lessonsDone + 1;
+
+console.log(`${course}: ${lessonsDone} lessons done`);
+// Web Development: 4 lessons done
+```
+
+### Operators
+- `===` compares value and type, so prefer it to `==`
+- `+` joins text if either side is a string: `"5" + 1` is `"51"`
+- `%` gives the remainder: `7 % 2` is `1`
+
+### Conditions
+
+```js
+function ticketType(age) {
+  if (age < 13) {
+    return "Child";
+  } else if (age >= 65) {
+    return "Senior";
+  } else {
+    return "Adult";
+  }
+}
+
+console.log(ticketType(30)); // Adult
+```
+
+### Loops
+- `for` repeats a known number of times
+- `while` repeats until its condition is false
+- `for...of` visits each item in an array or string
+
+```js
+for (const letter of "CSS") {
+  console.log(letter); // C, then S, then S
+}
+```
+
+### Functions
+Parameters are the names in the definition. Arguments are the values you pass in.
+
+```js
+function area(width, height) {
+  return width * height;
+}
+
+const double = (number) => number * 2;
+
+console.log(double(area(3, 4))); // 24
+```
+
+### Arrays
+- Indexes start at `0`
+- `push` and `pop` change the end of an array, `unshift` and `shift` change the start
+- `map`, `filter` and `reduce` leave the original array unchanged
+
+```js
+const prices = [10, 25, 40];
+
+console.log(prices.map((price) => price * 2)); // [20, 50, 80]
+console.log(prices.filter((price) => price > 20)); // [25, 40]
+console.log(prices.reduce((total, price) => total + price, 0)); // 75
+```
+
+### Objects
+
+```js
+const user = {
+  name: "Sara",
+  address: { city: "Lahore" },
+  greet() {
+    return `Hi, I'm ${this.name}`;
+  },
+};
+
+console.log(user.address.city); // Lahore
+console.log(user.greet()); // Hi, I'm Sara
+console.log(Object.keys(user)); // ["name", "address", "greet"]
+```
+
+### Errors
+
+```js
+function withdraw(balance, amount) {
+  if (amount > balance) {
+    throw new Error("Not enough money");
+  }
+  return balance - amount;
+}
+
+try {
+  withdraw(50, 80);
+} catch (error) {
+  console.log(error.message); // Not enough money
+}
+```
+
+### DOM and Events
+JavaScript finds elements, listens for events and updates the page.
+
+```js
+const button = document.querySelector("#add");
+const count = document.querySelector("#count");
+let total = 0;
+
+button.addEventListener("click", () => {
+  total += 1;
+  count.textContent = total;
+});
+```
+
+Use `textContent` for text that people type. Putting it in `innerHTML` can run unwanted code.
+
+### Saving Data
+`localStorage` only stores strings, so convert objects and arrays with JSON.
+
+```js
+const cart = [{ name: "Fern", quantity: 2 }];
+localStorage.setItem("cart", JSON.stringify(cart));
+
+const saved = JSON.parse(localStorage.getItem("cart")) ?? [];
+console.log(saved[0].name); // Fern
+```
+
+See it in [Urban Plants](../javaScript/projects/urban-plants/).
+
+## React Module Notes
+
+The examples use TypeScript, like the [Daystack todo app](../React/todo-app/).
+
+### Components and Props
+A component is a function that returns JSX. Props are the values passed to it.
+
+```tsx
+interface GreetingProps {
+  name: string;
+}
+
+function Greeting({ name }: GreetingProps) {
+  return <h1>Hello, {name}</h1>;
+}
+
+// Use it like this: <Greeting name="Sara" />
+```
+
+### State
+State is data that updates the screen when it changes. Always use the setter, and never change state directly.
+
+```tsx
+import { useState } from "react";
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <button type="button" onClick={() => setCount((current) => current + 1)}>
+      Clicked {count} times
+    </button>
+  );
+}
+```
+
+### Updating Lists
+Create a new array instead of changing the old one:
+- **Add:** `setTasks((all) => [...all, newTask])`
+- **Remove:** `setTasks((all) => all.filter((task) => task.id !== id))`
+- **Change:** `setTasks((all) => all.map((task) => (task.id === id ? { ...task, done: true } : task)))`
+
+Give each item a stable `key`, such as its ID, so React can track it:
+
+```tsx
+{tasks.map((task) => (
+  <li key={task.id}>{task.title}</li>
+))}
+```
+
+### Effects
+`useEffect` keeps something outside React in step with your state, such as `localStorage` or a timer. Return a function to clean up.
+
+```tsx
+useEffect(() => {
+  const timer = setTimeout(() => setMessage(null), 5000);
+  return () => clearTimeout(timer);
+}, [message]);
+```
+
+If you can work a value out from existing state while rendering, you don't need an effect.
+
+### Custom Hooks
+A custom hook is a function starting with `use` that shares stateful logic between components. Daystack's [`useStoredState`](../React/todo-app/src/useStoredState.ts) works like `useState` but also saves the value in the browser.
+
+### Tailwind CSS
+Tailwind styles elements with small utility classes in the markup:
+
+```tsx
+<button className="rounded-xl bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">
+  Save
+</button>
+```
+
+- Prefixes such as `sm:` and `lg:` apply a class from that screen width up
+- `hover:`, `focus-visible:` and `dark:` apply a class in that state
+- Write class names in full: Tailwind can't find names built from pieces, like `` `bg-${color}` ``
+
+### Build and Publish
+Browsers can't run TypeScript or JSX directly. `npm run dev` handles this while you work, and `npm run build` creates files that any web host can serve.
 
 ## Best Practices
 
@@ -47,6 +370,18 @@ This section contains notes and documentation from the web development course.
 - Implement responsive design
 - Test on multiple browsers
 - Optimize for performance
+
+### JavaScript
+- Use `const` by default and `===` for comparisons
+- Give variables and functions clear names
+- Keep each function to one job
+- Handle errors and empty results
+
+### React
+- Keep components small and focused
+- Keep state in the closest parent that needs it
+- Never change state directly
+- Give list items stable keys
 
 ### General
 - Keep code clean and well-commented
