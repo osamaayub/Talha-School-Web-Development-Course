@@ -24,6 +24,22 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # Publish the built app at React/todo-app/ in place of its source.
+      - name: Build the React todo app
+        run: |
+          cd React/todo-app
+          npm install --no-audit --no-fund
+          npm run build
+          mv dist "$RUNNER_TEMP/todo-app"
+          cd ../..
+          rm -rf React/todo-app
+          mv "$RUNNER_TEMP/todo-app" React/todo-app
+
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 

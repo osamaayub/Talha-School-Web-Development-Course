@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "@fontsource-variable/gabarito";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Gabarito Variable", ui-rounded, system-ui, sans-serif;
+
+  --color-tomato: #ff6b5e;
+  --color-marigold: #ffb627;
+  --color-leaf: #35b58a;
+  --color-iris: #9d8cff;
+  --color-navy: #14213d;
+}
+
+/* Semantic colours that swap with the theme. */
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+}
+
+:root {
+  --page: #dce8f8;
+  --surface: #ffffff;
+  --ink: #14213d;
+  --soft: #4d5d7e;
+  --line: #bccde6;
+  color-scheme: light;
+}
+
+.dark {
+  --page: #14213d;
+  --surface: #1e2f54;
+  --ink: #eef4ff;
+  --soft: #aabbd9;
+  --line: #3a4e7a;
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+  button:not(:disabled) {
+    @apply cursor-pointer;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-ink;
+  }
+}

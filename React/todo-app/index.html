@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A todo app that shows how full your day is."
+    />
+    <title>Daystack</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='3' width='24' height='7' rx='3' fill='%23ffb627'/%3E%3Crect x='4' y='12' width='24' height='10' rx='3' fill='%23ff6b5e'/%3E%3Crect x='4' y='24' width='24' height='5' rx='2.5' fill='%2335b58a'/%3E%3C/svg%3E"
+    />
+    <script>
+      // Set the theme before first paint to avoid a flash.
+      try {
+        const saved = localStorage.getItem("daystack.theme");
+        const dark = saved
+          ? saved === "dark"
+          : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
