@@ -1,6 +1,6 @@
 # Web Development Course
 
-A hands-on web development course repository: HTML, CSS and JavaScript fundamentals taught through real, deployable projects, from a first tribute page to an animated portfolio and a car showroom with a finance calculator.
+A hands-on web development course repository: HTML, CSS, JavaScript and React taught through real, deployable projects, from a first tribute page to an animated portfolio, a car showroom with a finance calculator and a React todo app.
 
 **Live demo:** https://talh-webdevelopmentcourse.netlify.app/
 
@@ -79,6 +79,8 @@ WebDevelopmentCourse/
 │       └── color-generator/           # Color palette generator (harmony, locks)
 ├── React/                             # React module
 │   └── todo-app/                      # Daystack todo app (React, TypeScript, Tailwind)
+│       ├── src/                       # Source code: edit this
+│       └── live/                      # Built app that GitHub Pages serves
 │
 └── docs/                              # Course documentation
     ├── README.md                      # Documentation overview and guide
@@ -99,7 +101,7 @@ WebDevelopmentCourse/
 ### Prerequisites
 - A modern web browser (Chrome, Edge, Firefox or Safari)
 - A code editor (VS Code recommended)
-- Node.js (optional, only for a local dev server)
+- Node.js 22.12 or newer (required for the React app, optional for a local server elsewhere)
 
 ### Run a project locally
 1. Clone the repository:
@@ -116,7 +118,17 @@ WebDevelopmentCourse/
    npx serve .
    ```
 
-No build step or dependencies are required: every project is plain HTML, CSS and vanilla JavaScript.
+The HTML, CSS and JavaScript projects need no build step or dependencies.
+
+### Run the React app locally
+
+```bash
+cd React/todo-app
+npm install
+npm run dev
+```
+
+Then open the address shown in the terminal.
 
 ## 📖 Modules
 
@@ -177,12 +189,25 @@ The dedicated JavaScript basics module contains interactive examples for variabl
 - [Urban Plants](javaScript/projects/urban-plants/) — responsive plant-shop landing page with filters, search, sorting and a cart
 - [Color Generator](javaScript/projects/color-generator/) — palette generator with harmony modes, locks, copy and saved favorites
 
+### React
+
+[Daystack](React/todo-app/) is a todo app that shows how full your day is ([live demo](https://osamaayub.github.io/Talha-School-Web-Development-Course/React/todo-app/live/)). Each task is a block sized by the time it needs, stacked against an 8-hour day.
+
+- Add tasks with a list and a time, then finish them from the checkbox or the block
+- Reorder by dragging or with the arrow keys, rename by double-clicking
+- Filter by status, clear finished tasks and undo deletions
+- Light and dark themes, with tasks saved in the browser
+
+It practises components, props, state, custom hooks and typed React with TypeScript. See the [app README](React/todo-app/README.md) for commands and code layout.
+
 ## 🛠️ Technologies Used
 
 - **HTML5**: semantic markup, accessible forms
 - **CSS3**: Flexbox, Grid, custom properties, `@keyframes`, transitions, 3D transforms, `prefers-reduced-motion`
 - **JavaScript (ES6+)**: DOM APIs, `IntersectionObserver`, `requestAnimationFrame`, event delegation
-- **Tooling**: Git and GitHub, GitHub Actions (Pages), Prettier
+- **React and TypeScript**: components, hooks, strict typing, Motion animations
+- **Tailwind CSS v4**: utility classes, theme tokens, dark mode
+- **Tooling**: Git and GitHub, GitHub Actions (Pages), Vite, Prettier
 
 ## 🚢 Deployment
 
@@ -234,6 +259,7 @@ By working through this repository you will:
 - Build responsive layouts with Flexbox and Grid
 - Create smooth, performant CSS animations and respect reduced-motion settings
 - Add interactivity with vanilla JavaScript (filters, calculators, validation, themes)
+- Build a typed React app with Tailwind CSS and saved state
 - Deploy static sites to GitHub Pages, Netlify and Vercel
 
 ## 📞 Support
