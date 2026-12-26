@@ -4,27 +4,71 @@ A hands-on web development course repository: HTML, CSS, JavaScript and React ta
 
 **Live demo:** https://talh-webdevelopmentcourse.netlify.app/
 
+## 📋 Contents
+
+- [Course Path](#-course-path)
+- [Live Projects](#-live-projects-github-pages)
+- [Project Structure](#️-project-structure)
+- [Getting Started](#-getting-started)
+- [Modules](#-modules): [HTML](#html), [CSS](#css), [JavaScript](#javascript), [React](#react)
+- [Technologies Used](#️-technologies-used)
+- [Deployment](#-deployment)
+
+## 🧭 Course Path
+
+Work through the modules in order. Each one builds on the one before.
+
+| Step | Module | What you learn | Finish with |
+| --- | --- | --- | --- |
+| 1 | [HTML](#html) | Page structure, semantic elements, links, images, forms | Shoe Website, Ember & Oak multi-page site |
+| 2 | [CSS](#css) | Box model, Flexbox, Grid, responsive layouts, animations, themes | Car Showroom, Restaurant, Aurora Coffee |
+| 3 | [JavaScript](#javascript) | Variables to objects, errors, DOM, events, saved data | Urban Plants, Color Generator |
+| 4 | [React](#react) | Components, props, state, custom hooks, TypeScript, Tailwind CSS | Daystack todo app |
+
 ## 🌐 Live Projects (GitHub Pages)
 
 Every push to `main` is published automatically (see [Deployment](#-deployment)). Base URL:
 `https://osamaayub.github.io/Talha-School-Web-Development-Course/`
 
+**HTML**
+
 | Project | Path | What it shows |
 | --- | --- | --- |
-| ☕ **Aurora Coffee** | [`/CSS/FinalLandingPage/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/CSS/FinalLandingPage/) | Capstone landing page: theme toggle, coffee filters, box-builder price calculator, testimonial carousel, validated subscribe form with email delivery |
+| 📄 **Introduction to HTML** | [`/HTML/projects/introduction/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/HTML/projects/introduction/) | Basic HTML structure and concepts |
+| 🌾 **Tribute Page** | [`/HTML/projects/tribute-page/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/HTML/projects/tribute-page/) | Semantic, accessible tribute to Dr. Norman Borlaug |
+| 🙋 **Personal Portfolio** | [`/HTML/projects/personal-portfolio/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/HTML/projects/personal-portfolio/) | A first portfolio page |
+| 👟 **Shoe Website** | [`/HTML/projects/ShoeWebsite/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/HTML/projects/ShoeWebsite/) | Multi-page sneaker site with validated sign-in and sign-up forms |
+| 🍽️ **Ember & Oak (multi-page)** | [`/HTML/projects/food-website/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/HTML/projects/food-website/) | Multi-page restaurant site: home, filterable menu, about, contact form, login & register with validation |
+
+**CSS**
+
+| Project | Path | What it shows |
+| --- | --- | --- |
+| 📐 **Introduction to CSS** | [`/CSS/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/CSS/) | CSS basics and the box model |
+| 📦 **Flexbox MasterClass** | [`/CSS/flexbox/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/CSS/flexbox/) | Flexbox layout experiments |
+| 👗 **StyleHub** | [`/CSS/LandingPage/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/CSS/LandingPage/) | Fashion e-commerce landing page |
+| 🧭 **Orbit Navbar** | [`/CSS/Navbar/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/CSS/Navbar/) | Responsive navigation with smooth menu close |
+| 🛍️ **Shopping Cards** | [`/CSS/ShopCards/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/CSS/ShopCards/) | Product card grid design (the site root redirects here) |
+| ✨ **CSS Animations** | [`/CSS/animations/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/CSS/animations/) | 12 documented animation examples (keyframes, transitions, 3D, scroll-driven) |
+| 👨‍💻 **Animated Portfolio** | [`/CSS/Portfolio/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/CSS/Portfolio/) | MERN developer portfolio, light/dark themes, scroll reveals, project filter |
 | 🚗 **Car Showroom** | [`/CSS/CarWebsite/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/CSS/CarWebsite/) | Inline-SVG cars with live recoloring, filters, finance calculator, test-drive booking |
 | 🍽️ **Restaurant (Ember & Oak)** | [`/CSS/RestaurantWebsite/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/CSS/RestaurantWebsite/) | Filterable menu, order cart with drawer, reservations with live time slots, open-now status |
-| 👨‍💻 **Animated Portfolio** | [`/CSS/Portfolio/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/CSS/Portfolio/) | MERN developer portfolio, light/dark themes, scroll reveals, project filter |
-| ✨ **CSS Animations** | [`/CSS/animations/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/CSS/animations/) | 12 documented animation examples (keyframes, transitions, 3D, scroll-driven) |
-| 🛍️ **Shopping Cards** | [`/CSS/ShopCards/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/CSS/ShopCards/) | Product card grid design (the site root redirects here) |
-| 🧭 **Orbit Navbar** | [`/CSS/Navbar/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/CSS/Navbar/) | Responsive navigation with smooth menu close |
-| 👗 **StyleHub** | [`/CSS/LandingPage/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/CSS/LandingPage/) | Fashion e-commerce landing page |
-| 📦 **Flexbox MasterClass** | [`/CSS/flexbox/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/CSS/flexbox/) | Flexbox layout experiments |
-| 💬 **Quote Generator** | [`/javaScript/exercises/quote-generator/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/javaScript/exercises/quote-generator/) | Modern responsive quote generator with copy and keyboard controls |
+| ☕ **Aurora Coffee** | [`/CSS/FinalLandingPage/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/CSS/FinalLandingPage/) | Capstone landing page: theme toggle, coffee filters, box-builder price calculator, testimonial carousel, validated subscribe form with email delivery |
+
+**JavaScript**
+
+| Project | Path | What it shows |
+| --- | --- | --- |
+| 📘 **JavaScript Basics** | [`/javaScript/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/javaScript/) | Interactive lessons, a quiz and links to the coding exercises |
 | 🎂 **Age Calculator** | [`/javaScript/exercises/age-calculator/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/javaScript/exercises/age-calculator/) | Date math exercise: years, months, days, next-birthday countdown |
+| 💬 **Quote Generator** | [`/javaScript/exercises/quote-generator/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/javaScript/exercises/quote-generator/) | Modern responsive quote generator with copy and keyboard controls |
 | 🌿 **Urban Plants** | [`/javaScript/projects/urban-plants/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/javaScript/projects/urban-plants/) | JavaScript plant-shop landing page: filters, search, sorting, cart drawer |
-| 🍽️ **Ember & Oak (multi-page)** | [`/HTML/projects/food-website/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/HTML/projects/food-website/) | Multi-page restaurant site: home, filterable menu, about, contact form, login & register with validation |
 | 🎨 **Color Generator** | [`/javaScript/projects/color-generator/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/javaScript/projects/color-generator/) | Palette generator: harmony modes, locks, copy, saved favorites |
+
+**React**
+
+| Project | Path | What it shows |
+| --- | --- | --- |
 | ✅ **Daystack** | [`/React/todo-app/live/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/React/todo-app/live/) | React + TypeScript + Tailwind todo app: tasks stack up against an 8-hour day, drag to reorder, undo, themes |
 
 ## 🗂️ Project Structure
@@ -81,7 +125,6 @@ WebDevelopmentCourse/
 │   └── todo-app/                      # Daystack todo app (React, TypeScript, Tailwind)
 │       ├── src/                       # Source code: edit this
 │       └── live/                      # Built app that GitHub Pages serves
-│
 └── docs/                              # Course documentation
     ├── README.md                      # Documentation overview and guide
     ├── course-notes.md                # Course notes and learning materials
@@ -132,25 +175,26 @@ Then open the address shown in the terminal.
 
 ## 📖 Modules
 
-### HTML Module
-- **Introduction**: basic HTML structure and concepts
-- **Tribute Page**: a semantic, accessible tribute to Dr. Norman Borlaug ([guide](docs/tribute-page-guide.md))
-- **Personal Portfolio**: a first, plain-HTML portfolio page
-- **Shoe Website**: multi-page sneaker site with sign-in / sign-up forms and client-side validation ([docs](docs/SneakerHub-README.md))
-- **Ember & Oak Food Website**: multi-page restaurant site (`HTML/projects/food-website/`) — home, menu with category/dietary/price filters, about, contact form, and login/register pages with inline validation, shared design system and responsive layout
+### HTML
+- [**Introduction**](HTML/projects/introduction/): basic HTML structure and concepts
+- [**Tribute Page**](HTML/projects/tribute-page/): a semantic, accessible tribute to Dr. Norman Borlaug ([guide](docs/tribute-page-guide.md))
+- [**Personal Portfolio**](HTML/projects/personal-portfolio/): a first, plain-HTML portfolio page
+- [**Shoe Website**](HTML/projects/ShoeWebsite/): multi-page sneaker site with sign-in / sign-up forms and client-side validation ([docs](docs/SneakerHub-README.md))
+- [**Ember & Oak Food Website**](HTML/projects/food-website/): multi-page restaurant site (`HTML/projects/food-website/`) — home, menu with category/dietary/price filters, about, contact form, and login/register pages with inline validation, shared design system and responsive layout
 
-### CSS Module
-- **Flexbox MasterClass**: alignment, direction, wrapping and spacing
-- **StyleHub Landing Page**: fashion e-commerce landing page ([overview](docs/StyleHub-README.md), [technical docs](docs/StyleHub-Technical-Docs.md), [user guide](docs/StyleHub-User-Guide.md))
-- **Orbit Navbar**: responsive navigation with a polished contact section
-- **Shopping Cards**: product card grid with badges and hover effects
-- **CSS Animations**: `@keyframes`, transitions, 3D transforms, staggered delays, skeleton loaders and scroll-driven animation, each with its code shown
-- **Animated Portfolio**: dark and light themes, word-by-word hero reveal, sliding nav indicator, filterable project cards with 3D tilt, validated contact form
-- **Car Showroom (Velocity Motors)**: see below
-- **Restaurant (Ember & Oak)**: see below
-- **Aurora Coffee (capstone)**: `CSS/FinalLandingPage/` — a landing page combining everything learned so far: semantic HTML, CSS custom properties with light/dark themes, Flexbox/Grid, keyframe animations, filterable coffee catalog, a live box-builder price calculator, testimonial carousel, `localStorage` persistence, `IntersectionObserver` reveals and a validated subscribe form that delivers through FlowForm
+### CSS
+- [**Introduction to CSS**](CSS/index.html): CSS basics and the box model
+- [**Flexbox MasterClass**](CSS/flexbox/): alignment, direction, wrapping and spacing
+- [**StyleHub Landing Page**](CSS/LandingPage/): fashion e-commerce landing page ([overview](docs/StyleHub-README.md), [technical docs](docs/StyleHub-Technical-Docs.md), [user guide](docs/StyleHub-User-Guide.md))
+- [**Orbit Navbar**](CSS/Navbar/): responsive navigation with a polished contact section
+- [**Shopping Cards**](CSS/ShopCards/): product card grid with badges and hover effects
+- [**CSS Animations**](CSS/animations/): `@keyframes`, transitions, 3D transforms, staggered delays, skeleton loaders and scroll-driven animation, each with its code shown
+- [**Animated Portfolio**](CSS/Portfolio/): dark and light themes, word-by-word hero reveal, sliding nav indicator, filterable project cards with 3D tilt, validated contact form
+- [**Car Showroom (Velocity Motors)**](CSS/CarWebsite/): see below
+- [**Restaurant (Ember & Oak)**](CSS/RestaurantWebsite/): see below
+- [**Aurora Coffee (capstone)**](CSS/FinalLandingPage/): `CSS/FinalLandingPage/` — a landing page combining everything learned so far: semantic HTML, CSS custom properties with light/dark themes, Flexbox/Grid, keyframe animations, filterable coffee catalog, a live box-builder price calculator, testimonial carousel, `localStorage` persistence, `IntersectionObserver` reveals and a validated subscribe form that delivers through FlowForm
 
-### Featured project: Car Showroom (`CSS/CarWebsite`)
+#### Featured project: Car Showroom (`CSS/CarWebsite`)
 A fictional dealership site built to practice layout, animation and JavaScript state together.
 
 - **Hero**: a drive-in animation, scrolling road, speed lines and spinning wheels; the car recolors automatically or from the swatches
@@ -160,7 +204,7 @@ A fictional dealership site built to practice layout, animation and JavaScript s
 - **Quality**: keyboard accessible, responsive down to phone width, respects `prefers-reduced-motion`
 - *Brand, models, prices and specs are fictional demo data, and the booking form does not send anything.*
 
-### Featured project: Restaurant (`CSS/RestaurantWebsite`)
+#### Featured project: Restaurant (`CSS/RestaurantWebsite`)
 A fictional wood-fired restaurant with a warm, editorial design (Playfair Display + DM Sans) and every dish drawn as inline SVG.
 
 - **Open-now status**: computed from the visitor's clock against per-weekday opening hours, refreshed every minute; today's row is highlighted in the hours table
@@ -173,7 +217,8 @@ A fictional wood-fired restaurant with a warm, editorial design (Playfair Displa
 - *The restaurant, menu, prices, address and contact details are fictional demo data (the email uses the reserved `.example` domain), and nothing is sent or stored.*
 
 ### JavaScript
-The dedicated JavaScript basics module contains interactive examples for variables, data types, string literals, operators, conditions, loops, functions, arrays, objects, DOM manipulation and events. Separate coding exercises, each with runnable examples, test cases, hints and bonus challenges:
+
+Start with the [interactive lessons](javaScript/) ([module notes](javaScript/README.md)). The dedicated JavaScript basics module contains interactive examples for variables, data types, string literals, operators, conditions, loops, functions, arrays, objects, DOM manipulation and events. Separate coding exercises, each with runnable examples, test cases, hints and bonus challenges:
 
 - [Basic Calculator](javaScript/exercises/basic-calculator/) — arithmetic operators
 - [String Literals](javaScript/exercises/string-literals/) — quotes, escaping and template literals
@@ -258,6 +303,7 @@ By working through this repository you will:
 - Write semantic, accessible HTML
 - Build responsive layouts with Flexbox and Grid
 - Create smooth, performant CSS animations and respect reduced-motion settings
+- Learn JavaScript from variables and loops to objects, errors and the DOM
 - Add interactivity with vanilla JavaScript (filters, calculators, validation, themes)
 - Build a typed React app with Tailwind CSS and saved state
 - Deploy static sites to GitHub Pages, Netlify and Vercel
