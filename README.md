@@ -1,6 +1,6 @@
 # Web Development Course
 
-A hands-on web development course repository: HTML, CSS, JavaScript, React and backend basics taught through real projects, from a first tribute page to an animated portfolio, a car showroom with a finance calculator, a React todo app and a REST API.
+A hands-on web development course repository: HTML, CSS, JavaScript, React and backend basics taught through real projects, from a first tribute page to an animated portfolio, a car showroom with a finance calculator, a React todo app and REST APIs with and without a database.
 
 **Live demo:** https://osamaayub.github.io/Talha-School-Web-Development-Course/
 
@@ -25,7 +25,7 @@ Work through the modules in order. Each one builds on the one before.
 | 2 | [CSS](#css) | Box model, Flexbox, Grid, responsive layouts, animations, themes | Car Showroom, Restaurant, Aurora Coffee |
 | 3 | [JavaScript](#javascript) | Variables to objects, errors, DOM, events, saved data | Urban Plants, Color Generator |
 | 4 | [React](#react) | Components, props, state, custom hooks, TypeScript, Tailwind CSS | Daystack todo app |
-| 5 | [Backend](#backend) | Node.js, Express, REST routes, CRUD, validation, status codes | Tasks API |
+| 5 | [Backend](#backend) | Node.js, Express, REST routes, CRUD, validation, status codes, MongoDB | Tasks API, Books API |
 
 ## 🌐 Live Projects (GitHub Pages)
 
@@ -73,7 +73,7 @@ Every push to `main` is published automatically (see [Deployment](#-deployment))
 | --- | --- | --- |
 | ✅ **Daystack** | [`/React/todo-app/live/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/React/todo-app/live/) | React + TypeScript + Tailwind todo app: tasks stack up against an 8-hour day, drag to reorder, undo, themes |
 
-The [backend](#backend) is not listed here because GitHub Pages only serves static files. Run it on your own computer instead.
+The [backend projects](#backend) are not listed here because GitHub Pages only serves static files. Run them on your own computer instead.
 
 ## 🗂️ Project Structure
 
@@ -137,6 +137,15 @@ WebDevelopmentCourse/
 │   ├── controllers/                   # Create, read, update and delete logic
 │   ├── data/                          # In-memory array used instead of a database
 │   └── types/                         # Shared TypeScript types
+├── backend-mongodb/                   # Backend module: Books API (adds MongoDB with Mongoose)
+│   ├── README.md                      # Setup, endpoints and examples
+│   ├── .env.example                   # Settings to copy into .env
+│   ├── server.ts                      # Connects to MongoDB, then starts the app
+│   ├── config/                        # The database connection
+│   ├── routes/                        # Which URL and method runs which function
+│   ├── controllers/                   # Create, read, update and delete logic
+│   ├── models/                        # What a book looks like and its rules
+│   └── middleware/                    # Turns errors into JSON responses
 └── docs/                              # Course documentation
     ├── README.md                      # Documentation overview and guide
     ├── course-notes.md                # Course notes and learning materials
@@ -156,7 +165,8 @@ WebDevelopmentCourse/
 ### Prerequisites
 - A modern web browser (Chrome, Edge, Firefox or Safari)
 - A code editor (VS Code recommended)
-- Node.js 22.18 or newer (required for the React app and the backend, optional for a local server elsewhere)
+- Node.js 22.18 or newer (required for the React app and the backend projects, optional for a local server elsewhere)
+- MongoDB, on your computer or on MongoDB Atlas (only for the Books API)
 
 ### Run a project locally
 1. Clone the repository:
@@ -194,6 +204,8 @@ npm run dev
 ```
 
 Then open `http://localhost:3000/api/tasks` to see the sample tasks.
+
+The Books API also needs MongoDB and a `.env` file. Follow the steps in its [README](backend-mongodb/README.md#run-it).
 
 ## 📖 Modules
 
@@ -269,6 +281,8 @@ It practises components, props, state, custom hooks and typed React with TypeScr
 
 ### Backend
 
+#### 1. Tasks API (no database)
+
 The [Tasks API](backend/) is a small REST API built with Node.js, Express and TypeScript. It keeps tasks in an array in memory instead of a database, so there is nothing else to set up. The data resets when the server restarts.
 
 | Action | Request | Example body |
@@ -281,6 +295,10 @@ The [Tasks API](backend/) is a small REST API built with Node.js, Express and Ty
 
 It practises routing, middleware, controllers, input validation, HTTP status codes and typed request handling. It is a separate exercise: Daystack saves its tasks in the browser and does not use this API. See the [backend README](backend/README.md) for the folder structure and commands to try.
 
+#### 2. Books API (MongoDB)
+
+The [Books API](backend-mongodb/) has the same five CRUD operations at `/api/books`, but stores its data in MongoDB, so books are still there after a restart. It practises connecting to a database, Mongoose schemas and models, `async`/`await`, and keeping settings in a `.env` file. See its [README](backend-mongodb/README.md) for setup and a comparison with the Tasks API.
+
 ## 🛠️ Technologies Used
 
 - **HTML5**: semantic markup, accessible forms
@@ -288,12 +306,13 @@ It practises routing, middleware, controllers, input validation, HTTP status cod
 - **JavaScript (ES6+)**: DOM APIs, `IntersectionObserver`, `requestAnimationFrame`, event delegation
 - **React and TypeScript**: components, hooks, strict typing, Motion animations
 - **Tailwind CSS v4**: utility classes, theme tokens, dark mode
-- **Node.js and Express 5**: REST API, middleware, JSON request handling
+- **Node.js and Express 5**: REST APIs, middleware, JSON request handling
+- **MongoDB and Mongoose**: schemas, models, validation
 - **Tooling**: Git and GitHub, GitHub Actions (Pages), Vite, Prettier
 
 ## 🚢 Deployment
 
-The front-end projects are set up for three static hosts. The backend is not deployed.
+The front-end projects are set up for three static hosts. The backend projects are not deployed.
 
 | Host | Config | Notes |
 | --- | --- | --- |
@@ -344,6 +363,7 @@ By working through this repository you will:
 - Add interactivity with vanilla JavaScript (filters, calculators, validation, themes)
 - Build a typed React app with Tailwind CSS and saved state
 - Build a REST API with Node.js, Express and TypeScript
+- Store and validate data in MongoDB with Mongoose
 - Deploy static sites to GitHub Pages, Netlify and Vercel
 
 ## 📞 Support

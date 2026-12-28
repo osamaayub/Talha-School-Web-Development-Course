@@ -1,0 +1,76 @@
+# Books API with MongoDB
+
+A CRUD API built with Node.js, Express, TypeScript and MongoDB. It follows on from the [Tasks API](../backend/), which keeps its data in an array. Here the data is in a real database, so books are still there after the server restarts.
+
+## Run it
+
+You need Node.js 22.18 or newer and a MongoDB database, either:
+
+- **On your computer:** install [MongoDB Community Server](https://www.mongodb.com/try/download/community) as a service, or
+- **Online:** create a free cluster on [MongoDB Atlas](https://www.mongodb.com/atlas) and copy its connection string.
+
+```bash
+cd backend-mongodb
+npm install
+cp .env.example .env
+npm run dev
+```
+
+The `.env` file holds the settings. The default works with MongoDB on your computer; for Atlas, change `MONGODB_URI`. Git ignores `.env`, because a connection string can contain a password.
+
+The API runs at `http://localhost:3001/api/books`, so it can run at the same time as the Tasks API on port 3000. MongoDB creates the `books-api` database when you add the first book.
+
+Node runs the `.ts` files directly but ignores the types. Check them with `npm run typecheck`.
+
+## Folder structure
+
+```
+backend-mongodb/
+├── server.ts                  # Connects to MongoDB, then starts the app
+├── .env.example               # Settings to copy into .env
+├── config/
+│   └── db.ts                  # The MongoDB connection
+├── routes/
+│   └── bookRoutes.ts          # Which URL and method runs which function
+├── controllers/
+│   └── bookController.ts      # Create, read, update and delete logic
+├── models/
+│   └── bookModel.ts           # What a book looks like and its rules
+└── middleware/
+    └── errorMiddleware.ts     # Turns errors into JSON responses
+```
+
+## Endpoints
+
+| Action | Method | URL | Body | Success |
+| --- | --- | --- | --- | --- |
+| Create | POST | `/api/books` | `{ "title": "Dune", "author": "Frank Herbert", "year": 1965 }` | 201 |
+| Read all | GET | `/api/books` | | 200 |
+| Read one | GET | `/api/books/:id` | | 200 |
+| Update | PATCH | `/api/books/:id` | `{ "read": true }` | 200 |
+| Delete | DELETE | `/api/books/:id` | | 204 |
+
+`title` and `author` are required. `year` is optional, and `read` starts as `false`. MongoDB creates each book's `_id`; use it in place of `:id`.
+
+Errors return `{ "error": "..." }` with status 400 for invalid input or an invalid id, and 404 when the book does not exist.
+
+## Try it
+
+With the server running, paste this into a second terminal (PowerShell):
+
+```powershell
+$url = "http://localhost:3001/api/books"
+$book = Invoke-RestMethod $url -Method Post -ContentType "application/json" -Body '{"title":"Dune","author":"Frank Herbert","year":1965}'
+Invoke-RestMethod "$url/$($book._id)" -Method Patch -ContentType "application/json" -Body '{"read":true}'
+Invoke-RestMethod $url
+Invoke-RestMethod "$url/$($book._id)" -Method Delete
+```
+
+## What changed from the Tasks API
+
+| Tasks API | Books API |
+| --- | --- |
+| Array in `data/tasks.ts` | MongoDB collection, reached through `models/bookModel.ts` |
+| Functions answer immediately | Functions are `async` and `await` the database |
+| Checks written by hand in middleware | Rules written in the Mongoose schema |
+| Ids are 1, 2, 3 | Ids are created by MongoDB, such as `6770f1c2a4b5c6d7e8f90123` |
