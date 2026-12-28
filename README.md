@@ -80,7 +80,7 @@ GitHub Pages only serves static files, so the [backend projects](#backend) run e
 | Project | Where it runs | What it shows |
 | --- | --- | --- |
 | 🗒️ **Tasks API** | [On your computer](backend/README.md#run-it) | CRUD with Express and TypeScript, no database |
-| 📚 **Books API** | [On your computer](backend-mongodb/README.md#run-it) | CRUD with MongoDB and Mongoose |
+| 📚 **Books API** | [Live on Render](https://talha-school-web-development-course.onrender.com/api/books) | CRUD with MongoDB and Mongoose. The link shows the list of books; the first visit can take about a minute |
 | 💰 **Expense Tracker API** | [Live on Vercel](https://expense-tracker-api-kappa-one.vercel.app) | Filters, spending summary and API key. The link shows the status page; the expenses need a key |
 
 ## 🗂️ Project Structure
@@ -315,7 +315,7 @@ It practises routing, middleware, controllers, input validation, HTTP status cod
 
 #### 2. Books API (MongoDB)
 
-The [Books API](backend-mongodb/) has the same five CRUD operations at `/api/books`, but stores its data in MongoDB, so books are still there after a restart. It practises connecting to a database, Mongoose schemas and models, `async`/`await`, and keeping settings in a `.env` file. See its [README](backend-mongodb/README.md) for setup and a comparison with the Tasks API.
+The [Books API](backend-mongodb/) has the same five CRUD operations at `/api/books`, but stores its data in MongoDB, so books are still there after a restart. It practises connecting to a database, Mongoose schemas and models, `async`/`await`, and keeping settings in a `.env` file. See its [README](backend-mongodb/README.md) for setup and a comparison with the Tasks API, or open the [live list of books](https://talha-school-web-development-course.onrender.com/api/books).
 
 #### 3. Expense Tracker API (MongoDB, live on Vercel)
 
@@ -336,7 +336,7 @@ The [course notes](docs/course-notes.md#backend-module-notes) explain the ideas 
 
 ## 🚢 Deployment
 
-The front-end projects are set up for three static hosts, and the Expense Tracker API runs on Vercel as its own project. All three backend projects can also be deployed to Render.
+The front-end projects are set up for three static hosts, the Expense Tracker API runs on Vercel as its own project, and the Books API runs on Render. All three backend projects can also be deployed to Render.
 
 | Host | Config | Notes |
 | --- | --- | --- |

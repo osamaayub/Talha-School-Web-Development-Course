@@ -2,6 +2,8 @@
 
 A CRUD API built with Node.js, Express, TypeScript and MongoDB. It follows on from the [Tasks API](../backend/), which keeps its data in an array. Here the data is in a real database, so books are still there after the server restarts.
 
+**Live:** https://talha-school-web-development-course.onrender.com/api/books (the first visit can take about a minute while the free server wakes up)
+
 ## Run it
 
 You need Node.js 22.18 or newer and a MongoDB database, either:
@@ -77,6 +79,17 @@ You need a [MongoDB Atlas](https://www.mongodb.com/atlas) cluster that [accepts 
 2. Select this repository. Render reads [`render.yaml`](../render.yaml) and lists the services it will create.
 3. Paste your Atlas connection string each time Render asks for `MONGODB_URI`.
 4. Choose **Deploy Blueprint**. This also creates the other two backend projects.
+
+To deploy only this API, choose **New → Web Service** instead and enter these settings. Render does not read `render.yaml` here:
+
+| Setting | Value |
+| --- | --- |
+| Root Directory | `backend-mongodb` |
+| Build Command | `npm install` |
+| Start Command | `npm start` |
+| Environment variable | `MONGODB_URI`, set to your Atlas connection string |
+
+If the build fails with `Could not read package.json`, the Root Directory is missing.
 
 The API is then at your service's address followed by `/api/books`. It has no API key, so anyone with the address can add, change or delete books. Use it for practice only; the [Expense Tracker API](../expense-tracker-api/) shows how to add a key.
 
