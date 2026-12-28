@@ -69,6 +69,19 @@ Invoke-RestMethod $url
 Invoke-RestMethod "$url/$($book._id)" -Method Delete
 ```
 
+## Deploy it to Render
+
+You need a [MongoDB Atlas](https://www.mongodb.com/atlas) cluster that [accepts connections from anywhere](../expense-tracker-api/README.md#deploy-it-to-vercel).
+
+1. Sign in to [Render](https://dashboard.render.com) with GitHub and choose **New → Blueprint**.
+2. Select this repository. Render reads [`render.yaml`](../render.yaml) and lists the services it will create.
+3. Paste your Atlas connection string each time Render asks for `MONGODB_URI`.
+4. Choose **Deploy Blueprint**. This also creates the other two backend projects.
+
+The API is then at your service's address followed by `/api/books`. It has no API key, so anyone with the address can add, change or delete books. Use it for practice only; the [Expense Tracker API](../expense-tracker-api/) shows how to add a key.
+
+On the free plan, a service sleeps after 15 minutes without requests. The next request takes about a minute while it wakes up. Your books stay in Atlas.
+
 ## What changed from the Tasks API
 
 | Tasks API | Books API |

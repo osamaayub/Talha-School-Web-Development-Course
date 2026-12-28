@@ -90,6 +90,7 @@ WebDevelopmentCourse/
 ├── README.md                          # Main project documentation
 ├── index.html                         # Site root: redirects to CSS/ShopCards/
 ├── vercel.json                        # Vercel config (serves CSS/ShopCards)
+├── render.yaml                        # Render config (the three backend projects)
 ├── netlify.toml                       # Netlify config (publishes CSS/ShopCards)
 ├── .github/workflows/deploy.yml       # GitHub Pages deployment workflow
 ├── .prettierrc                        # Code formatting configuration
@@ -335,7 +336,7 @@ The [course notes](docs/course-notes.md#backend-module-notes) explain the ideas 
 
 ## 🚢 Deployment
 
-The front-end projects are set up for three static hosts, and the Expense Tracker API runs on Vercel as its own project. The Tasks API and the Books API are not deployed.
+The front-end projects are set up for three static hosts, and the Expense Tracker API runs on Vercel as its own project. All three backend projects can also be deployed to Render.
 
 | Host | Config | Notes |
 | --- | --- | --- |
@@ -343,6 +344,7 @@ The front-end projects are set up for three static hosts, and the Expense Tracke
 | **Netlify** | [`netlify.toml`](netlify.toml) | Publishes `CSS/ShopCards` as the site root, plus the JavaScript module at `/javaScript/`. |
 | **Vercel** | [`vercel.json`](vercel.json) | Serves `CSS/ShopCards` at the site root. |
 | **Vercel** (Expense Tracker API) | [Setup steps](expense-tracker-api/README.md#deploy-it-to-vercel) | A separate Vercel project with `expense-tracker-api` as its root directory and MongoDB Atlas as its database. Every push to `main` deploys it. |
+| **Render** (all three APIs) | [`render.yaml`](render.yaml) | Creates the APIs as free web services: choose **New → Blueprint** on Render and select this repository. [Setup steps](expense-tracker-api/README.md#deploy-it-to-render) |
 
 To make a different project the homepage, point the redirect in the root `index.html` (and the paths in `netlify.toml` / `vercel.json`) at its folder.
 

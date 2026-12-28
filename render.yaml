@@ -1,0 +1,44 @@
+# Render Blueprint: creates the three backend services from this repository.
+# In Render, choose New > Blueprint and select this repository.
+# Only the Expense Tracker API needs a key. Anyone with the address can change tasks and books.
+services:
+  - type: web
+    name: tasks-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/tasks
+
+  - type: web
+    name: books-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: backend-mongodb
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/books
+    envVars:
+      # Render asks for this value when you create the Blueprint
+      - key: MONGODB_URI
+        sync: false
+
+  - type: web
+    name: expense-tracker-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: expense-tracker-api
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      # Render asks for this value when you create the Blueprint
+      - key: MONGODB_URI
+        sync: false
+      # Render creates this secret. Find it under the service's Environment page.
+      - key: API_KEY
+        generateValue: true

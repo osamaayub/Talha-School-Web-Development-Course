@@ -134,3 +134,15 @@ expense-tracker-api/
 5. Deploy. After that, every push to `main` deploys the new version. If you change a variable, redeploy to apply it.
 
 If every page shows a 500 error, open the project's **Logs** on Vercel. "Could not connect to MongoDB" means that step 3 or `MONGODB_URI` needs fixing.
+
+## Deploy it to Render
+
+Render is another host, and you can use it instead of Vercel or as well. You need the Atlas cluster and network access from steps 2 and 3 above.
+
+1. Sign in to [Render](https://dashboard.render.com) with GitHub and choose **New → Blueprint**.
+2. Select this repository. Render reads [`render.yaml`](../render.yaml) and lists the services it will create.
+3. Paste your Atlas connection string each time Render asks for `MONGODB_URI`.
+4. Choose **Deploy Blueprint**. This also creates the [Tasks API](../backend/) and the [Books API](../backend-mongodb/).
+5. Open the `expense-tracker-api` service, then **Environment**, to copy the `API_KEY` that Render created. It is different from the key on Vercel.
+
+On the free plan, a service sleeps after 15 minutes without requests. The next request takes about a minute while it wakes up.

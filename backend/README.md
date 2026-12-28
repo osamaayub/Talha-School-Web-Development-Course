@@ -53,6 +53,14 @@ A task looks like `{ "id": 1, "title": "Learn Express", "done": false }`.
 
 Errors return `{ "error": "..." }` with status 400 for invalid input or 404 when the task does not exist.
 
+## Deploy it to Render
+
+1. Sign in to [Render](https://dashboard.render.com) with GitHub and choose **New → Blueprint**.
+2. Select this repository. Render reads [`render.yaml`](../render.yaml) and lists the services it will create.
+3. Choose **Deploy Blueprint**. This also creates the Books API and the Expense Tracker API, which need a [MongoDB address](../expense-tracker-api/README.md#deploy-it-to-render).
+
+The API is then at your service's address followed by `/api/tasks`. Anyone with the address can change the tasks, so use it for practice only. On the free plan, a service sleeps after 15 minutes without requests. The next request takes about a minute while it wakes up. The tasks reset each time.
+
 ## Try it
 
 With the server running, paste this into a second terminal (PowerShell):
