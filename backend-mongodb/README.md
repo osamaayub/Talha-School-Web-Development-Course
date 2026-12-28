@@ -20,6 +20,8 @@ The `.env` file holds the settings. The default works with MongoDB on your compu
 
 The API runs at `http://localhost:3001/api/books`, so it can run at the same time as the Tasks API on port 3000. MongoDB creates the `books-api` database when you add the first book.
 
+`npm run dev` uses [nodemon](https://nodemon.io/), which restarts the server when you save a file. If you change `.env`, type `rs` and press Enter to restart it yourself. `npm start` runs the server without nodemon.
+
 Node runs the `.ts` files directly but ignores the types. Check them with `npm run typecheck`.
 
 ## Folder structure
@@ -28,6 +30,7 @@ Node runs the `.ts` files directly but ignores the types. Check them with `npm r
 backend-mongodb/
 ├── server.ts                  # Connects to MongoDB, then starts the app
 ├── .env.example               # Settings to copy into .env
+├── nodemon.json               # What nodemon watches and runs
 ├── config/
 │   └── db.ts                  # The MongoDB connection
 ├── routes/

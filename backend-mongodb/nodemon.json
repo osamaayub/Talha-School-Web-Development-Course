@@ -1,0 +1,5 @@
+{
+  "watch": ["."],
+  "ext": "ts,json",
+  "exec": "node --env-file-if-exists=.env server.ts"
+}
