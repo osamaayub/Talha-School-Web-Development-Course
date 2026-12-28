@@ -73,7 +73,15 @@ Every push to `main` is published automatically (see [Deployment](#-deployment))
 | --- | --- | --- |
 | ✅ **Daystack** | [`/React/todo-app/live/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/React/todo-app/live/) | React + TypeScript + Tailwind todo app: tasks stack up against an 8-hour day, drag to reorder, undo, themes |
 
-The [backend projects](#backend) are not listed here because GitHub Pages only serves static files. Run them on your own computer instead.
+**Backend**
+
+GitHub Pages only serves static files, so the [backend projects](#backend) run elsewhere:
+
+| Project | Where it runs | What it shows |
+| --- | --- | --- |
+| 🗒️ **Tasks API** | [On your computer](backend/README.md#run-it) | CRUD with Express and TypeScript, no database |
+| 📚 **Books API** | [On your computer](backend-mongodb/README.md#run-it) | CRUD with MongoDB and Mongoose |
+| 💰 **Expense Tracker API** | [Live on Vercel](https://expense-tracker-api-kappa-one.vercel.app) | Filters, spending summary and API key. The link shows the status page; the expenses need a key |
 
 ## 🗂️ Project Structure
 
@@ -308,9 +316,11 @@ It practises routing, middleware, controllers, input validation, HTTP status cod
 
 The [Books API](backend-mongodb/) has the same five CRUD operations at `/api/books`, but stores its data in MongoDB, so books are still there after a restart. It practises connecting to a database, Mongoose schemas and models, `async`/`await`, and keeping settings in a `.env` file. See its [README](backend-mongodb/README.md) for setup and a comparison with the Tasks API.
 
-#### 3. Expense Tracker API (MongoDB, set up for Vercel)
+#### 3. Expense Tracker API (MongoDB, live on Vercel)
 
-The [Expense Tracker API](expense-tracker-api/) records what you spend. On top of CRUD, it filters expenses by category and date, adds up totals per category with a MongoDB aggregation, and only answers requests that send a secret API key. See its [README](expense-tracker-api/README.md) for the endpoints and how to deploy it.
+The [Expense Tracker API](expense-tracker-api/) records what you spend. On top of CRUD, it filters expenses by category and date, adds up totals per category with a MongoDB aggregation, and only answers requests that send a secret API key. See its [README](expense-tracker-api/README.md) for the endpoints and how to deploy it, or open the [live status page](https://expense-tracker-api-kappa-one.vercel.app).
+
+The [course notes](docs/course-notes.md#backend-module-notes) explain the ideas behind all three projects.
 
 ## 🛠️ Technologies Used
 
@@ -325,13 +335,14 @@ The [Expense Tracker API](expense-tracker-api/) records what you spend. On top o
 
 ## 🚢 Deployment
 
-The front-end projects are set up for three static hosts. The backend projects are not deployed.
+The front-end projects are set up for three static hosts, and the Expense Tracker API runs on Vercel as its own project. The Tasks API and the Books API are not deployed.
 
 | Host | Config | Notes |
 | --- | --- | --- |
 | **GitHub Pages** | [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) | Runs on every push to `main` and publishes the whole repository, so each project is reachable at its folder path. The React app is served from its committed build in `React/todo-app/live/`; run `npm run build` in `React/todo-app` before pushing changes. If a fresh fork shows 404, enable *Settings → Pages → Source: GitHub Actions*. |
 | **Netlify** | [`netlify.toml`](netlify.toml) | Publishes `CSS/ShopCards` as the site root, plus the JavaScript module at `/javaScript/`. |
 | **Vercel** | [`vercel.json`](vercel.json) | Serves `CSS/ShopCards` at the site root. |
+| **Vercel** (Expense Tracker API) | [Setup steps](expense-tracker-api/README.md#deploy-it-to-vercel) | A separate Vercel project with `expense-tracker-api` as its root directory and MongoDB Atlas as its database. Every push to `main` deploys it. |
 
 To make a different project the homepage, point the redirect in the root `index.html` (and the paths in `netlify.toml` / `vercel.json`) at its folder.
 
@@ -378,6 +389,7 @@ By working through this repository you will:
 - Build a REST API with Node.js, Express and TypeScript
 - Store and validate data in MongoDB with Mongoose
 - Deploy static sites to GitHub Pages, Netlify and Vercel
+- Deploy an API with an online database
 
 ## 📞 Support
 

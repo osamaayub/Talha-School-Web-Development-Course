@@ -2,6 +2,8 @@
 
 An API for recording what you spend, built with Node.js, Express, TypeScript and MongoDB. It follows on from the [Books API](../backend-mongodb/) and adds filters, a spending summary, an API key and deployment to Vercel.
 
+**Live API:** https://expense-tracker-api-kappa-one.vercel.app (shows a status message; `/api/expenses` needs the key)
+
 ## Run it
 
 You need Node.js 22.18 or newer and MongoDB, on your computer or on [MongoDB Atlas](https://www.mongodb.com/atlas).
@@ -86,7 +88,22 @@ curl "$URL?category=food" -H "x-api-key: $KEY"
 curl $URL/summary -H "x-api-key: $KEY"
 ```
 
-In Thunder Client, add `x-api-key` and your key in the **Headers** tab.
+To use Thunder Client in VS Code instead:
+
+1. Create a request with the URL `http://localhost:3002/api/expenses`.
+2. In the **Headers** tab, add `x-api-key` with your key as the value.
+3. Send a `GET` to list your expenses.
+4. To add one, change the method to `POST` and put this in **Body → JSON**:
+
+```json
+{
+  "title": "Coffee",
+  "amount": 350,
+  "category": "food"
+}
+```
+
+For the live API, use `https://expense-tracker-api-kappa-one.vercel.app/api/expenses` and the key saved on Vercel.
 
 ## Folder structure
 
@@ -111,6 +128,9 @@ expense-tracker-api/
 ## Deploy it to Vercel
 
 1. Import the GitHub repository on [Vercel](https://vercel.com/new) and set **Root Directory** to `expense-tracker-api`.
-2. Add MongoDB Atlas from the project's **Storage** tab. It has a free plan and sets `MONGODB_URI` for you.
-3. Add `API_KEY` under **Settings → Environment Variables**, using a long random value.
-4. Deploy. After that, every push to `main` deploys the new version.
+2. Create a free cluster on [MongoDB Atlas](https://www.mongodb.com/atlas), with a database user that has a long, random password.
+3. In Atlas, open **Network Access** and allow access from anywhere (`0.0.0.0/0`), because Vercel's addresses change. The database is then protected only by its password.
+4. In Vercel, open **Settings → Environment Variables** and add `MONGODB_URI` (your Atlas connection string) and `API_KEY` (a long random value).
+5. Deploy. After that, every push to `main` deploys the new version. If you change a variable, redeploy to apply it.
+
+If every page shows a 500 error, open the project's **Logs** on Vercel. "Could not connect to MongoDB" means that step 3 or `MONGODB_URI` needs fixing.

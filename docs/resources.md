@@ -69,6 +69,22 @@ docs/
 - [CodePen](https://codepen.io/) - Social development environment
 - [JS Bin](https://jsbin.com/) - JavaScript testing playground
 
+## Backend Resources
+
+### Documentation
+- [Node.js Learn](https://nodejs.org/en/learn) - Official Node.js guides
+- [Express Documentation](https://expressjs.com/) - Routing, middleware and error handling
+- [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html) - Official TypeScript guide
+- [MongoDB Manual](https://www.mongodb.com/docs/manual/) - Queries, aggregation and data modelling
+- [Mongoose Documentation](https://mongoosejs.com/docs/) - Schemas, models and validation
+- [MDN HTTP Status Codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status) - What each status means
+
+### Tools
+- [Thunder Client](https://www.thunderclient.com/) - Send API requests from VS Code
+- [MongoDB Compass](https://www.mongodb.com/products/tools/compass) - Browse your database
+- [MongoDB Atlas](https://www.mongodb.com/atlas) - MongoDB online, with a free plan
+- [nodemon](https://nodemon.io/) - Restart the server when you save a file
+
 ## Web Development Tools
 
 ### Code Editors

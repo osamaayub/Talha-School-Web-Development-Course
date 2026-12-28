@@ -355,6 +355,93 @@ Tailwind styles elements with small utility classes in the markup:
 ### Build and Publish
 Browsers can't run TypeScript or JSX directly. `npm run dev` handles this while you work, and `npm run build` creates files that any web host can serve.
 
+## Backend Module Notes
+
+A backend receives requests, works with data and sends responses. The examples come from the three backend projects:
+
+| Project | Data | What it adds |
+| --- | --- | --- |
+| [Tasks API](../backend/) | Array in memory | Routes, middleware, controllers, status codes |
+| [Books API](../backend-mongodb/) | MongoDB | Mongoose schemas, `async`/`await`, `.env` |
+| [Expense Tracker API](../expense-tracker-api/) | MongoDB | Filters, totals, an API key, deployment |
+
+### CRUD and HTTP Methods
+CRUD means create, read, update and delete. Each one has its own HTTP method:
+
+| Action | Method | Example | Success status |
+| --- | --- | --- | --- |
+| Create | POST | `/api/books` | 201 |
+| Read | GET | `/api/books` or `/api/books/:id` | 200 |
+| Update | PATCH | `/api/books/:id` | 200 |
+| Delete | DELETE | `/api/books/:id` | 204 |
+
+Statuses starting with 4 mean the request was wrong: 400 invalid input, 401 missing or wrong key, 404 not found. Those starting with 5 mean the server failed.
+
+### Express Routes
+A route connects a method and a URL to a function. `req` is the request and `res` is the response:
+
+```ts
+app.get("/api/tasks", (req, res) => {
+  res.json(tasks);
+});
+```
+
+- `req.params` holds parts of the URL, such as `:id`
+- `req.query` holds filters, such as `?category=food`
+- `req.body` holds the JSON that was sent, once `express.json()` has read it
+
+Express checks routes in order, so put `/summary` before `/:id`. Otherwise it treats "summary" as an id.
+
+### Middleware
+Middleware runs before the final function. It either sends a response or calls `next()` to continue. The Expense Tracker API uses it to check the API key:
+
+```ts
+export function requireApiKey(req: Request, res: Response, next: NextFunction): void {
+  const key = process.env.API_KEY;
+  if (!key || req.get("x-api-key") !== key) {
+    res.status(401).json({ error: "Missing or wrong x-api-key header" });
+    return;
+  }
+  next();
+}
+```
+
+### MongoDB and Mongoose
+MongoDB stores documents, which look like JSON objects, in collections. Mongoose adds a schema: the rules each document must follow.
+
+```ts
+const bookSchema = new Schema({
+  title: { type: String, required: true, trim: true },
+  author: { type: String, required: true, trim: true },
+  read: { type: Boolean, required: true, default: false },
+});
+
+const BookModel = model("Book", bookSchema);
+```
+
+A database takes time to answer, so wait for it with `await`:
+- **Create:** `await new BookModel({ title, author }).save()`
+- **Read:** `await BookModel.find()` or `await BookModel.findById(id)`
+- **Update:** find the document, change it with `book.set(changes)`, then `await book.save()`
+- **Delete:** `await BookModel.findByIdAndDelete(id)`
+
+### Adding Up Data
+An aggregation makes MongoDB do the maths. This gives the total spent in each category:
+
+```ts
+await ExpenseModel.aggregate([
+  { $group: { _id: "$category", total: { $sum: "$amount" } } },
+]);
+```
+
+### Settings and Secrets
+Keep passwords and keys in a `.env` file and read them with `process.env.NAME`. Git must ignore `.env`. Share a `.env.example` file with made-up values instead.
+
+### Deployment
+A hosted API can't reach a database on your own computer, so it needs an online one such as MongoDB Atlas. The host has its own settings too: changing `.env` on your computer does not change the live API.
+
+If the API works on your computer but shows a 500 error online, read the host's logs. A common cause is that Atlas only accepts connections from the IP addresses in its **Network Access** list.
+
 ## Best Practices
 
 ### HTML
@@ -382,6 +469,12 @@ Browsers can't run TypeScript or JSX directly. `npm run dev` handles this while 
 - Keep state in the closest parent that needs it
 - Never change state directly
 - Give list items stable keys
+
+### Backend
+- Check everything a client sends, even when using TypeScript
+- Use the right status code for each response
+- Never commit passwords or keys
+- Don't send internal error details to the client
 
 ### General
 - Keep code clean and well-commented

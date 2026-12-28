@@ -27,6 +27,7 @@ Contains notes and documentation from the web development course, including:
 - CSS module notes
 - JavaScript module notes
 - React module notes
+- Backend module notes (Express, MongoDB, API keys, deployment)
 - Best practices and guidelines
 
 ### resources.md
@@ -34,6 +35,7 @@ A comprehensive collection of external learning resources:
 - HTML resources and documentation
 - CSS resources and tutorials
 - JavaScript learning materials
+- Backend documentation and tools
 - Web development tools
 - Design resources
 - Learning platforms
@@ -115,6 +117,11 @@ When adding new documentation to this folder:
 ### Need Help With JavaScript or React?
 → Check `course-notes.md` JavaScript and React sections
 → Open the lessons in `javaScript/` or the app in `React/todo-app/`
+
+### Need Help With the Backend?
+→ Check `course-notes.md` Backend section
+→ Read the README in `backend/` (no database), `backend-mongodb/` (MongoDB) or `expense-tracker-api/` (MongoDB, deployed)
+→ Browse `resources.md` Backend resources
 
 ### Need Learning Materials?
 → Read ebooks in `ebooks/` folder
