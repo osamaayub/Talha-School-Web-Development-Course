@@ -1,8 +1,8 @@
 # Web Development Course
 
-A hands-on web development course repository: HTML, CSS, JavaScript and React taught through real, deployable projects, from a first tribute page to an animated portfolio, a car showroom with a finance calculator and a React todo app.
+A hands-on web development course repository: HTML, CSS, JavaScript, React and backend basics taught through real projects, from a first tribute page to an animated portfolio, a car showroom with a finance calculator, a React todo app and a REST API.
 
-**Live demo:** https://talh-webdevelopmentcourse.netlify.app/
+**Live demo:** https://osamaayub.github.io/Talha-School-Web-Development-Course/
 
 ## 📋 Contents
 
@@ -10,9 +10,10 @@ A hands-on web development course repository: HTML, CSS, JavaScript and React ta
 - [Live Projects](#-live-projects-github-pages)
 - [Project Structure](#️-project-structure)
 - [Getting Started](#-getting-started)
-- [Modules](#-modules): [HTML](#html), [CSS](#css), [JavaScript](#javascript), [React](#react)
+- [Modules](#-modules): [HTML](#html), [CSS](#css), [JavaScript](#javascript), [React](#react), [Backend](#backend)
 - [Technologies Used](#️-technologies-used)
 - [Deployment](#-deployment)
+- [Learning Outcomes](#-learning-outcomes)
 
 ## 🧭 Course Path
 
@@ -24,6 +25,7 @@ Work through the modules in order. Each one builds on the one before.
 | 2 | [CSS](#css) | Box model, Flexbox, Grid, responsive layouts, animations, themes | Car Showroom, Restaurant, Aurora Coffee |
 | 3 | [JavaScript](#javascript) | Variables to objects, errors, DOM, events, saved data | Urban Plants, Color Generator |
 | 4 | [React](#react) | Components, props, state, custom hooks, TypeScript, Tailwind CSS | Daystack todo app |
+| 5 | [Backend](#backend) | Node.js, Express, REST routes, CRUD, validation, status codes | Tasks API |
 
 ## 🌐 Live Projects (GitHub Pages)
 
@@ -71,6 +73,8 @@ Every push to `main` is published automatically (see [Deployment](#-deployment))
 | --- | --- | --- |
 | ✅ **Daystack** | [`/React/todo-app/live/`](https://osamaayub.github.io/Talha-School-Web-Development-Course/React/todo-app/live/) | React + TypeScript + Tailwind todo app: tasks stack up against an 8-hour day, drag to reorder, undo, themes |
 
+The [backend](#backend) is not listed here because GitHub Pages only serves static files. Run it on your own computer instead.
+
 ## 🗂️ Project Structure
 
 ```
@@ -104,7 +108,7 @@ WebDevelopmentCourse/
 ├── javaScript/                        # JavaScript fundamentals module
 │   ├── index.html                     # Interactive JavaScript lessons
 │   ├── script.js                      # Lesson and quiz examples
-│   ├── styles.css                    # Module presentation
+│   ├── styles.css                     # Module presentation
 │   ├── README.md                      # JavaScript module notes
 │   ├── exercises/                     # Interactive coding exercises
 │   │   ├── basic-calculator/          # Arithmetic operators practice
@@ -125,6 +129,14 @@ WebDevelopmentCourse/
 │   └── todo-app/                      # Daystack todo app (React, TypeScript, Tailwind)
 │       ├── src/                       # Source code: edit this
 │       └── live/                      # Built app that GitHub Pages serves
+├── backend/                           # Backend module: Tasks API (Node.js, Express, TypeScript)
+│   ├── README.md                      # Setup, endpoints and examples
+│   ├── server.ts                      # Starts the app and connects everything
+│   ├── routes/                        # Which URL and method runs which function
+│   ├── middleware/                    # Finds tasks, checks input, handles errors
+│   ├── controllers/                   # Create, read, update and delete logic
+│   ├── data/                          # In-memory array used instead of a database
+│   └── types/                         # Shared TypeScript types
 └── docs/                              # Course documentation
     ├── README.md                      # Documentation overview and guide
     ├── course-notes.md                # Course notes and learning materials
@@ -144,7 +156,7 @@ WebDevelopmentCourse/
 ### Prerequisites
 - A modern web browser (Chrome, Edge, Firefox or Safari)
 - A code editor (VS Code recommended)
-- Node.js 22.12 or newer (required for the React app, optional for a local server elsewhere)
+- Node.js 22.18 or newer (required for the React app and the backend, optional for a local server elsewhere)
 
 ### Run a project locally
 1. Clone the repository:
@@ -172,6 +184,16 @@ npm run dev
 ```
 
 Then open the address shown in the terminal.
+
+### Run the backend locally
+
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+Then open `http://localhost:3000/api/tasks` to see the sample tasks.
 
 ## 📖 Modules
 
@@ -245,6 +267,20 @@ Start with the [interactive lessons](javaScript/) ([module notes](javaScript/REA
 
 It practises components, props, state, custom hooks and typed React with TypeScript. See the [app README](React/todo-app/README.md) for commands and code layout.
 
+### Backend
+
+The [Tasks API](backend/) is a small REST API built with Node.js, Express and TypeScript. It keeps tasks in an array in memory instead of a database, so there is nothing else to set up. The data resets when the server restarts.
+
+| Action | Request | Example body |
+| --- | --- | --- |
+| Create | `POST /api/tasks` | `{ "title": "Buy milk" }` |
+| Read all | `GET /api/tasks` | |
+| Read one | `GET /api/tasks/1` | |
+| Update | `PATCH /api/tasks/1` | `{ "done": true }` |
+| Delete | `DELETE /api/tasks/1` | |
+
+It practises routing, middleware, controllers, input validation, HTTP status codes and typed request handling. It is a separate exercise: Daystack saves its tasks in the browser and does not use this API. See the [backend README](backend/README.md) for the folder structure and commands to try.
+
 ## 🛠️ Technologies Used
 
 - **HTML5**: semantic markup, accessible forms
@@ -252,17 +288,18 @@ It practises components, props, state, custom hooks and typed React with TypeScr
 - **JavaScript (ES6+)**: DOM APIs, `IntersectionObserver`, `requestAnimationFrame`, event delegation
 - **React and TypeScript**: components, hooks, strict typing, Motion animations
 - **Tailwind CSS v4**: utility classes, theme tokens, dark mode
+- **Node.js and Express 5**: REST API, middleware, JSON request handling
 - **Tooling**: Git and GitHub, GitHub Actions (Pages), Vite, Prettier
 
 ## 🚢 Deployment
 
-The repository root is deployed three ways:
+The front-end projects are set up for three static hosts. The backend is not deployed.
 
 | Host | Config | Notes |
 | --- | --- | --- |
 | **GitHub Pages** | [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) | Runs on every push to `main` and publishes the whole repository, so each project is reachable at its folder path. The React app is served from its committed build in `React/todo-app/live/`; run `npm run build` in `React/todo-app` before pushing changes. If a fresh fork shows 404, enable *Settings → Pages → Source: GitHub Actions*. |
-| **Netlify** | [`netlify.toml`](netlify.toml) | Publishes `CSS/ShopCards` as the site root. |
-| **Vercel** | [`vercel.json`](vercel.json) | Rewrites the site root to `CSS/ShopCards`. |
+| **Netlify** | [`netlify.toml`](netlify.toml) | Publishes `CSS/ShopCards` as the site root, plus the JavaScript module at `/javaScript/`. |
+| **Vercel** | [`vercel.json`](vercel.json) | Serves `CSS/ShopCards` at the site root. |
 
 To make a different project the homepage, point the redirect in the root `index.html` (and the paths in `netlify.toml` / `vercel.json`) at its folder.
 
@@ -306,11 +343,12 @@ By working through this repository you will:
 - Learn JavaScript from variables and loops to objects, errors and the DOM
 - Add interactivity with vanilla JavaScript (filters, calculators, validation, themes)
 - Build a typed React app with Tailwind CSS and saved state
+- Build a REST API with Node.js, Express and TypeScript
 - Deploy static sites to GitHub Pages, Netlify and Vercel
 
 ## 📞 Support
 
-For questions or issues, refer to the module-specific README files in `docs/` or open an issue on GitHub.
+For questions or issues, see the README in each module's folder, the guides in [`docs/`](docs/), or open an issue on GitHub.
 
 ---
 
