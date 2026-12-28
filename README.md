@@ -25,7 +25,7 @@ Work through the modules in order. Each one builds on the one before.
 | 2 | [CSS](#css) | Box model, Flexbox, Grid, responsive layouts, animations, themes | Car Showroom, Restaurant, Aurora Coffee |
 | 3 | [JavaScript](#javascript) | Variables to objects, errors, DOM, events, saved data | Urban Plants, Color Generator |
 | 4 | [React](#react) | Components, props, state, custom hooks, TypeScript, Tailwind CSS | Daystack todo app |
-| 5 | [Backend](#backend) | Node.js, Express, REST routes, CRUD, validation, status codes, MongoDB | Tasks API, Books API |
+| 5 | [Backend](#backend) | Node.js, Express, REST routes, CRUD, validation, status codes, MongoDB, API keys, deployment | Tasks API, Books API, Expense Tracker API |
 
 ## 🌐 Live Projects (GitHub Pages)
 
@@ -146,6 +146,15 @@ WebDevelopmentCourse/
 │   ├── controllers/                   # Create, read, update and delete logic
 │   ├── models/                        # What a book looks like and its rules
 │   └── middleware/                    # Turns errors into JSON responses
+├── expense-tracker-api/               # Backend module: Expense Tracker API (filters, summary, API key)
+│   ├── README.md                      # Setup, endpoints, examples and deployment
+│   ├── .env.example                   # Settings to copy into .env
+│   ├── server.ts                      # Connects to MongoDB, then starts the app
+│   ├── config/                        # The database connection
+│   ├── routes/                        # Which URL and method runs which function
+│   ├── middleware/                    # Checks the API key, handles errors
+│   ├── controllers/                   # CRUD, filters and summary
+│   └── models/                        # What an expense looks like and its rules
 └── docs/                              # Course documentation
     ├── README.md                      # Documentation overview and guide
     ├── course-notes.md                # Course notes and learning materials
@@ -166,7 +175,7 @@ WebDevelopmentCourse/
 - A modern web browser (Chrome, Edge, Firefox or Safari)
 - A code editor (VS Code recommended)
 - Node.js 22.18 or newer (required for the React app and the backend projects, optional for a local server elsewhere)
-- MongoDB, on your computer or on MongoDB Atlas (only for the Books API)
+- MongoDB, on your computer or on MongoDB Atlas (only for the Books API and the Expense Tracker API)
 
 ### Run a project locally
 1. Clone the repository:
@@ -205,7 +214,7 @@ npm run dev
 
 Then open `http://localhost:3000/api/tasks` to see the sample tasks.
 
-The Books API also needs MongoDB and a `.env` file. Follow the steps in its [README](backend-mongodb/README.md#run-it).
+The Books API and the Expense Tracker API also need MongoDB and a `.env` file. Follow the steps in the [Books README](backend-mongodb/README.md#run-it) or the [Expense Tracker README](expense-tracker-api/README.md#run-it).
 
 ## 📖 Modules
 
@@ -298,6 +307,10 @@ It practises routing, middleware, controllers, input validation, HTTP status cod
 #### 2. Books API (MongoDB)
 
 The [Books API](backend-mongodb/) has the same five CRUD operations at `/api/books`, but stores its data in MongoDB, so books are still there after a restart. It practises connecting to a database, Mongoose schemas and models, `async`/`await`, and keeping settings in a `.env` file. See its [README](backend-mongodb/README.md) for setup and a comparison with the Tasks API.
+
+#### 3. Expense Tracker API (MongoDB, set up for Vercel)
+
+The [Expense Tracker API](expense-tracker-api/) records what you spend. On top of CRUD, it filters expenses by category and date, adds up totals per category with a MongoDB aggregation, and only answers requests that send a secret API key. See its [README](expense-tracker-api/README.md) for the endpoints and how to deploy it.
 
 ## 🛠️ Technologies Used
 
